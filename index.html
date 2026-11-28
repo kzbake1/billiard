@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>kazbilliard — бильярдные турниры Казахстана</title>
-<meta name="description" content="Первая казахстанская платформа бильярдных турниров: сетка, счёт и столы онлайн.">
-<meta property="og:title" content="kazbilliard — бильярдные турниры">
-<meta property="og:description" content="Первая казахстанская платформа бильярдных турниров: сетка, счёт и столы онлайн.">
+<title>kazbilliard — турниры по русскому бильярду в Казахстане</title>
+<meta name="description" content="Турниры по русскому бильярду в Казахстане: сетки и счёт онлайн, результаты, рейтинг игроков, клубы и тренеры. Первая казахстанская платформа бильярдных турниров.">
+<meta property="og:title" content="kazbilliard — турниры по русскому бильярду в Казахстане">
+<meta property="og:description" content="Турниры по русскому бильярду в Казахстане: сетки и счёт онлайн, результаты, рейтинг игроков, клубы и тренеры. Первая казахстанская платформа бильярдных турниров.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="kazbilliard">
 <meta property="og:image" content="https://kazbilliard.com/og.png">
@@ -1194,6 +1194,18 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
  .cp-a{margin-top:10px;gap:8px}.cp-a .btn{height:48px!important}.cp-a>a:not(.btn){width:48px;height:48px;background:var(--soft)}
  .co-2{gap:20px}.co-ab{padding:14px 16px;font-size:14px}.co-st{padding:2px 14px}
 }
+
+.co-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.co-ul li{position:relative;padding-left:16px}.co-ul li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+@media(max-width:640px){
+ .co-v .ch{grid-template-columns:84px minmax(0,1fr);gap:0 12px;padding:16px}
+ .co-v .ch-ph{width:84px;aspect-ratio:1/1;border-radius:14px}.co-v .ch-ph img{object-position:50% 12%}
+ .co-v .ch-hd{padding-top:0}.co-v .ch-hd h1{font-size:19px;line-height:1.2;margin:0 0 7px}
+ .co-v .ch-fc{margin-top:8px}.co-v .ch-fc li{align-items:center}
+ .co-v .ch-pr{margin-top:16px;padding-top:14px}.co-v .cp-t{margin-bottom:4px}.co-v .cp-r{padding:6px 0}
+ .cp-a{margin-top:12px}
+ .co-2{margin-top:4px}.co-2 .co-h{font-size:15px;margin:0 0 8px}.co-ab{font-size:14px;line-height:1.45}.co-ul{gap:7px}
+ .co-pg .co-back{margin:0 0 12px}
+}
 </style>
 </head>
 <body>
@@ -1662,16 +1674,16 @@ const P2H=p=>{p=p.replace(/\/$/,'')||'/';let m;if(p==='/')return'';if(p==='/club
 function syncPath(){try{const h=location.hash.slice(1),pth=location.pathname;if(P2H(pth)===null)return;
   const want=H2P(h)||'/';if(pth!==want)history.replaceState(history.state,'',want+location.search+location.hash)}catch(e){}}
 (function(){try{const h=P2H(location.pathname);if(h&&!location.hash)history.replaceState(null,'',location.pathname.replace(/\/$/,'')+'#'+h);syncPath()}catch(e){}})();
-const META0={t:'kazbilliard — бильярдные турниры Казахстана',d:'Первая казахстанская платформа бильярдных турниров: сетка, счёт и столы онлайн.'};
+const META0={t:'kazbilliard — турниры по русскому бильярду в Казахстане',d:'Турниры по русскому бильярду в Казахстане: сетки и счёт онлайн, результаты, рейтинг игроков, клубы и тренеры. Первая казахстанская платформа бильярдных турниров.'};
 (function(){try{if(!/^(www\.)?kazbilliard\.com$/.test(location.hostname)&&/^https?:$/.test(location.protocol)){const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}}catch(e){}})();
 function setMeta(h){try{let t='',d='';
-  if(h==='clubs'){t='Бильярдные клубы Казахстана';d='Бильярдные клубы Казахстана: адреса, телефоны, столы и ближайшие турниры.'}
-  else if(h==='coaches'){t='Тренеры по бильярду в Казахстане';d='Тренеры по бильярду в Казахстане: звания, стоимость занятий, воспитанники и контакты.'}
-  else if(h==='rating'){t='Рейтинг игроков в бильярд — Казахстан';d='Рейтинг игроков Казахстана по результатам рейтинговых турниров на kazbilliard.'}
-  else if(h.startsWith('c-')){const c=S.clubs.find(x=>x.id===h.slice(2));if(c&&c.name){t=`${c.name} — бильярдный клуб${c.city?', '+c.city:''}`;d=[`Бильярдный клуб ${c.name}`,[c.city,c.address].filter(Boolean).join(', '),c.tables?c.tables+' стол'+plural(c.tables):'','турниры и контакты'].filter(Boolean).join(' · ')}}
-  else if(h.startsWith('co-')){const c=(S.coaches||[]).find(x=>x.id===h.slice(3));if(c){t=`${c.name} — тренер по бильярду${c.city?', '+c.city:''}`;d=[`${c.name} — тренер по бильярду`,c.rank&&c.rank!=='б/р'?c.rank:'',c.city,'стоимость занятий, воспитанники и контакты'].filter(Boolean).join(' · ')}}
-  else if(h.startsWith('t-')){const T=tById(h.slice(2));if(T&&isPub(T)&&T.title){t=T.title;const c=club(T.clubId)||{};d=[c.name,T.date?fdate(T.date):'',T.discipline,'сетка, результаты и участники'].filter(Boolean).join(' · ')}}
-  document.title=t?t+' — kazbilliard':META0.t;const m=document.querySelector('meta[name=description]');if(m)m.setAttribute('content',d||META0.d);
+  if(h==='clubs'){t='Бильярдные клубы Казахстана — адреса и турниры';d='Бильярдные клубы Казахстана по городам: адреса, телефоны, количество столов и ближайшие турниры по русскому бильярду.'}
+  else if(h==='coaches'){t='Тренеры по бильярду в Казахстане';d='Тренеры по русскому бильярду в Казахстане: звания, стоимость занятий, воспитанники и контакты для записи.'}
+  else if(h==='rating'){t='Рейтинг игроков в русский бильярд — Казахстан';d='Рейтинг игроков Казахстана по результатам рейтинговых турниров по русскому бильярду: места, очки и сыгранные турниры.'}
+  else if(h.startsWith('c-')){const c=S.clubs.find(x=>x.id===h.slice(2));if(c&&c.name){t=`${c.name} — бильярдный клуб${c.city?', '+c.city:''}`;d=[`Бильярдный клуб ${c.name}`+(c.city?', '+c.city:''),[c.address?'адрес':'',c.phone?'телефон':'',c.tables?c.tables+' стол'+plural(c.tables):''].filter(Boolean).join(', ')].filter(Boolean).join(': ')+'. Турниры клуба — сетки, результаты и ближайшие игры.'}}
+  else if(h.startsWith('co-')){const c=(S.coaches||[]).find(x=>x.id===h.slice(3));if(c){t=`${c.name} — тренер по бильярду${c.city?', '+c.city:''}`;const f=[c.ind?'индивидуальные':'',c.grp?'групповые':''].filter(Boolean).join(' и ');d=[`${c.name} — тренер по русскому бильярду`,c.rank&&c.rank!=='б/р'?c.rank:'',c.city].filter(Boolean).join(', ')+'. '+(f?f[0].toUpperCase()+f.slice(1)+' занятия, стоимость':'Стоимость занятий')+', воспитанники и контакты.'}}
+  else if(h.startsWith('t-')){const T=tById(h.slice(2));if(T&&isPub(T)&&T.title){const c=club(T.clubId)||{};t=T.title+(T.match?'':' — турнир по бильярду')+(c.name?', '+c.name:'');d=[[c.name,c.city].filter(Boolean).join(', '),T.date?fdate(T.date):'',T.discipline].filter(Boolean).join(' · ')+'. Сетка, результаты и участники турнира.'}}
+  document.title=t?t+' | kazbilliard':META0.t;const m=document.querySelector('meta[name=description]');if(m)m.setAttribute('content',d||META0.d);
   const cn=document.getElementById('canon');if(cn)cn.setAttribute('href','https://kazbilliard.com'+(H2P(h)||'/'))}catch(e){}}
 // пока идёт заставка, ничего не рисуем поверх неё (реклама и галочки догружаются и зовут render раньше времени)
 let BOOTING=true;
@@ -1860,7 +1872,7 @@ function renderCoach(id){if(S.coaches===undefined){loadCoaches();return'<div cla
   const soc=(c.instagram?`<a href="${esc(instaLink(c.instagram))}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${IC.ig}</a>`:'')+(c.tiktok?`<a href="${esc(ttLink(c.tiktok))}" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">${IC.tt}</a>`:'');
   const side=prices||c.phone||soc?`<aside class="ch-pr">${prices?`<div class="cp-t">Стоимость занятий</div>${prices}`:''}${c.phone||soc?`<div class="cp-a">${c.phone?`<a class="btn blue" href="${waLink(c.phone)}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>`:''}${soc}</div>`:''}</aside>`:'';
   const st=c.students.map(x=>({...x,s:ps[x.id]||{n:0,w:0}})).sort((a,b)=>b.s.n-a.s.n||a.name.localeCompare(b.name,'ru'));
-  const secs=[c.about?`<section><h2 class="co-h">О тренере</h2><div class="co-ab">${esc(c.about).split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${x}</p>`).join('')}</div></section>`:'',
+  const secs=[c.about?`<section><h2 class="co-h">О тренере</h2><div class="co-ab">${(a=>a.length>1?`<ul class="co-ul">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${a[0]||''}</p>`)(esc(c.about).split(/\n+/).map(x=>x.trim().replace(/[.;]$/,'')).filter(Boolean))}</div></section>`:'',
     st.length?`<section><h2 class="co-h">Воспитанники <span>${st.length}</span></h2><p class="muted co-note">В таблице только матчи турниров, которые прошли на kazbilliard. Игры на других турнирах сюда не входят.</p><div class="co-st"><div class="co-sh"><span>Игрок</span><span>Матчи</span><span>Победы</span><span>%&nbsp;побед</span></div>${st.map(x=>`<div class="co-sr"><span class="co-sn"><i>${esc(ini(x.name))}</i><span><b>${esc(x.name)}</b><small>${esc([x.rank==='б/р'?'':x.rank,x.city].filter(Boolean).join(' · '))}</small></span></span><span>${x.s.n||'—'}</span><span>${x.s.n?x.s.w:'—'}</span><span>${x.s.n?Math.round(x.s.w*100/x.s.n):'—'}</span></div>`).join('')}</div></section>`:''].filter(Boolean);
   return`<div class="co-pg"><a class="back co-back" href="#coaches"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все тренеры</a>
   <div class="co-v${secs.length?'':' solo'}"><div class="ch"><i class="ch-ph">${coAv(c)}</i><div class="ch-hd"><h1>${esc(c.name)}</h1>${chips?`<div class="ch-ch">${chips}</div>`:''}</div>${facts?`<ul class="ch-fc">${facts}</ul>`:''}${side}</div>
