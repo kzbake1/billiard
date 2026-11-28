@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg.route('**/supabase-js@*/**',lambda r:r.fulfill(body=mock,content_type='application/javascript'))
     pg.goto('file:///home/claude/site_t/index.html#cabinet');pg.wait_for_timeout(600)
     pg.fill('#lg-email','club@x.kz');pg.fill('#lg-pass','12345678');pg.press('#lg-pass','Enter');pg.wait_for_timeout(1200)
-    pg.evaluate("S.pwOk=true;location.hash='#create'");pg.wait_for_timeout(300);pg.click('[data-act=wSave]');pg.wait_for_timeout(400)
+    pg.evaluate("S.pwOk=true;location.hash='#create'");pg.wait_for_timeout(300);pg.fill('[data-w=title]','XSS тест');pg.click('[data-act=wSave]');pg.wait_for_timeout(400)
     # inject raw (bypassing UI) as if written via API, then reload through tFromRow path
     pg.evaluate("""(P)=>{const T=CUR.T;const raw=JSON.parse(JSON.stringify(tData(T)));raw.title=P;raw.discipline=P;raw.orgName=P;raw.video='javascript:__h(2)';raw.link='javascript:__h(3)';raw.category=P;
       raw.players=[...Array(8)].map((_,i)=>({id:'x'+i,name:P+i,first:P,last:P,city:P,club:P,rank:P,birth:'1990',no:i+1,lvl:P,sex:P}));raw.drawn=true;raw.format='se';raw.status='live';raw.pub=true;raw.results={};
