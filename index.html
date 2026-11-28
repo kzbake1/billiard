@@ -1216,6 +1216,7 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
  .co-v .ch-ch{gap:6px}.co-v .ch-ch em{font-size:12px;padding:4px 9px}
  .co-v .ch-fc{margin-top:10px}.co-v .ch-fc li{align-items:flex-start;font-size:13.5px;line-height:1.35}.co-v .ch-fc li svg{margin-top:1px}
 }
+.hh-cl{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}.hh-cl:hover{text-decoration-color:#fff}
 </style>
 </head>
 <body>
@@ -1738,9 +1739,9 @@ function renderHome(){
   const soon=all.filter(x=>x.T.status==='reg').sort((x,y)=>(x.T.date||'').localeCompare(y.T.date||''));
   const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
   const more=UI.homeMore;const dn=more?done:done.slice(0,4);
-  const nClubs=new Set(all.map(x=>x.T.clubId)).size;
+  const nClubs=S.clubs.filter(c=>c.name&&!testHidden(c.id)).length;
   const sec=(t,n,body,extra='')=>`<section class="hs"><div class="hs-h"><h2>${t}</h2>${n?`<span>${n}</span>`:''}${extra}</div>${body}</section>`;
-  const stats=[live.length?`<span><b>${live.length}</b> ${live.length===1?'идёт сейчас':'идут сейчас'}</span>`:'',soon.length?`<span><b>${soon.length}</b> скоро</span>`:'',nClubs?`<span><b>${nClubs}</b> клуб${plural(nClubs)}</span>`:''].join('');
+  const stats=[live.length?`<span><b>${live.length}</b> ${live.length===1?'идёт сейчас':'идут сейчас'}</span>`:'',soon.length?`<span><b>${soon.length}</b> скоро</span>`:'',nClubs?`<a class="hh-cl" href="#clubs"><b>${nClubs}</b> клуб${plural(nClubs)}</a>`:''].join('');
   const hero=`<section class="hhero"><div class="hh-ey">kazbilliard · турнирная платформа</div><h1>Бильярдные турниры<br>Казахстана</h1><p>Сетка, счёт и столы — онлайн. Найдите себя и узнайте свой следующий матч.</p>
   <div class="hf-in"><input id="pq" class="search" type="search" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Игрок, турнир или клуб" value="${esc(UI.pq||'')}">${S.session?`<button class="btn white" data-act="newT">${IC.plus}Новый турнир</button>`:''}</div><div id="find-res"></div>${stats?`<div class="hh-st">${stats}</div>`:''}</section>`;
   const join=`<section class="hjoin"><div><b>Проводите бильярдные турниры?</b><p>Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.</p></div><a class="btn blue" href="https://wa.me/77764308322" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a></section>`;
