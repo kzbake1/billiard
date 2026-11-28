@@ -1113,6 +1113,48 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 @media(max-width:640px) and (min-width:360px){.cc-b span{display:inline}.cc-b{font-size:13px;gap:6px;padding:0 8px}}@media(max-width:640px){.cc-acts .cc-b.opt{flex:0 0 44px;padding:0}.cc-acts .cc-b.opt span{display:none}.cc-acts .cc-b.ico{flex:0 0 44px}}
 .cl-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;background:var(--accent);color:#fff;border-radius:14px;padding:22px}.cl-cta>div{display:flex;flex-direction:column;gap:4px}.cl-cta b{font-size:17px}.cl-cta span{opacity:.85;font-size:14px}
 .rt-soon{background:#fff;border:1px solid var(--line);border-radius:14px;padding:40px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:560px;margin:0 auto}.rt-soon b{font-size:20px;font-weight:600}.rt-soon span{color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:8px}.rt-ic{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:6px}.rt-ic svg{width:26px;height:26px}
+
+/* тренеры */
+body:has(.co-g),body:has(.co-pg){background:var(--bg-deep)}
+.co-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.co-c{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:16px;color:inherit;text-decoration:none;transition:transform .15s}
+.co-c:hover{transform:translateY(-2px)}.co-c>svg{flex:none;color:var(--muted)}
+.co-ph{flex:none;width:96px;height:96px;border-radius:16px;overflow:hidden;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:26px}
+.co-ph img,.co-big img{width:100%;height:100%;object-fit:cover;display:block}
+.co-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.co-n{font-size:19px;font-weight:600;line-height:1.25}.co-m{font-size:14px;color:var(--sub)}
+.co-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.co-ch em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:3px 9px}
+.co-pr{font-size:14px;font-weight:600;margin-top:2px}
+.co-back{display:inline-block;margin:4px 0 16px;font-weight:600;color:var(--ink);text-decoration:none}
+.co-pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.co-card{background:#fff;border-radius:20px;padding:24px;display:flex;gap:24px}
+.co-big{flex:none;width:220px;height:220px;border-radius:16px;overflow:hidden;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:56px;align-self:flex-start}
+.co-inf{flex:1;min-width:0}.co-inf h1{font-size:28px;line-height:1.15;margin:0 0 12px}
+.co-f{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}.co-f li{display:flex;gap:10px;align-items:flex-start;font-size:15px}.co-f li svg{flex:none;color:var(--accent);margin-top:1px}.co-f a{color:inherit}
+.co-pp{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}.co-pp div{display:flex;flex-direction:column;gap:2px}.co-pp span{font-size:13px;color:var(--muted)}.co-pp b{font-size:22px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}.co-pp small{font-size:13px;font-weight:500;color:var(--muted)}
+.co-acts{display:flex;gap:8px;margin-top:18px;align-items:center}.co-acts .btn{display:inline-flex;align-items:center;gap:8px}
+.co-acts .cc-i{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.co-h{font-size:18px;font-weight:600;margin:28px 0 12px}.co-r .co-h{margin-top:0}.co-h span{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.co-ab{background:#fff;border-radius:20px;padding:22px 24px;font-size:15px;line-height:1.6}
+.co-st{background:#fff;border-radius:20px;padding:6px 20px}
+.co-sh,.co-sr{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 64px;gap:8px;align-items:center;text-align:center}
+.co-sh{font-size:12px;color:var(--muted);padding:12px 0;border-bottom:1px solid var(--line)}.co-sh span:first-child,.co-sr>span:first-child{text-align:left}
+.co-sr{padding:12px 0;font-size:15px;font-variant-numeric:tabular-nums}.co-sr+.co-sr{border-top:1px solid var(--line)}
+.co-sn{display:flex;gap:12px;align-items:center;min-width:0}.co-sn i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.co-sn>span{display:flex;flex-direction:column;min-width:0}.co-sn b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.co-sn small{font-size:13px;color:var(--muted)}
+.co-note{font-size:13px;margin:10px 4px 0}
+@media(max-width:980px){.co-pg{grid-template-columns:1fr}}
+@media(max-width:640px){.co-g{grid-template-columns:1fr}.co-ph{width:72px;height:72px;font-size:20px;border-radius:14px}.co-n{font-size:17px}
+ .co-card{flex-direction:column;padding:18px;gap:16px}.co-big{width:100%;height:auto;aspect-ratio:1/1;max-width:none}.co-inf h1{font-size:24px}
+ .co-st{padding:4px 14px}.co-sh,.co-sr{grid-template-columns:minmax(0,1fr) 52px 54px 56px;gap:4px;font-size:14px}.co-sh{font-size:11px}.co-sn i{display:none}.co-big:not(:has(img)){width:96px;height:96px;font-size:30px;aspect-ratio:auto}}
+
+.co-ed{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}.co-ed .panel{background:#fff;border-radius:16px;padding:22px}
+.co-ph-ed{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.co-dc{display:flex;flex-wrap:wrap;gap:0 18px}.co-dc label.chk{text-transform:none;letter-spacing:normal;font-size:14px;font-weight:400;color:var(--ink)}.co-dc .chk{margin:2px 0 8px}
+.co-prs{display:grid;grid-template-columns:1fr 1fr;gap:16px}.co-prs .chk{margin-bottom:8px}
+.co-pick{display:flex;flex-direction:column;gap:2px;margin-top:6px}.co-pick button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:var(--soft);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}.co-pick button:hover{background:var(--accent-soft)}.co-pick button span,.co-me span,.co-sl small{font-size:13px;color:var(--muted)}
+.co-me{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--soft);border-radius:10px;padding:10px 12px}
+.co-sl>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.co-sl>div+div{border-top:1px solid var(--line)}.co-sl span{display:flex;flex-direction:column}
+@media(max-width:900px){.co-ed{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1350,8 +1392,9 @@ async function loadPlayers(){const out=[];for(let from=0;;from+=1000){const r=aw
 const pub=p=>({id:p.id,first:p.first,last:p.last,name:p.name,city:normCity(p.city),rank:p.rank,birth:String(p.birth||'').slice(0,4),sex:p.sex||'',country:p.country||'',club:p.club||'',lvl:p.lvl||''});
 function tData(T){const d=Object.assign({},T);delete d.id;delete d.clubId;return d}
 /* защита от подмены данных в обход сайта: чистим всё, что пришло из базы */
-const SAFE_NUM=new Set(['tables','raceTo','race','sa','sb','table','no','seed','n','count','advance','ts','start','end','pauseAt','pausedMs','closedAt','k','final','ser','turn','stopAt','fa','ff','ba','bb']);
+const SAFE_NUM=new Set(['p_ind','p_grp','tables','raceTo','race','sa','sb','table','no','seed','n','count','advance','ts','start','end','pauseAt','pausedMs','closedAt','k','final','ser','turn','stopAt','fa','ff','ba','bb']);
 const SAFE_URL=new Set(['video','link']);
+const PHOTO_RE=/^https:\/\/dhsrklircobualygdacz\.supabase\.co\/storage\/v1\/object\/public\/coach-photo\/[a-z0-9]{1,12}\/photo\.webp(\?v=[0-9]{1,16})?$/;
 const LOGO_RE=/^https:\/\/dhsrklircobualygdacz\.supabase\.co\/storage\/v1\/object\/public\/club-logo\/[0-9a-f-]{36}\/logo\.webp(\?v=[0-9]{1,16})?$/;
 const avHTML=c=>c&&c.logo?`<img src="${esc(c.logo)}" alt="" loading="lazy">`:esc(ini((c||{}).name));
 function cleanData(v,k){
@@ -1361,6 +1404,7 @@ function cleanData(v,k){
   if(typeof v!=='string')return v;
   if(SAFE_NUM.has(k)){const n=Number(v);return Number.isFinite(n)?n:0}
   if(k==='logo')return LOGO_RE.test(v)?v:'';
+  if(k==='photo')return PHOTO_RE.test(v)?v:'';
   if(SAFE_URL.has(k))return/^https?:\/\/[^\s"'<>`]+$/i.test(v)?v:'';
   if(k==='date'||k==='dateEnd')return/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
   if(k==='time')return/^\d{1,2}:\d{2}$/.test(v)?v:'';
@@ -1586,8 +1630,8 @@ function render(){if(BOOTING)return;RENDER_N++;syncPath();setTimeout(()=>{tabsIn
   nav.innerHTML=`${me?`<div class="acc-w"><button class="acc" data-act="accMenu" aria-expanded="${UI.acc?'true':'false'}"><i class="${me.logo?'im':''}">${avHTML(me)}</i><span class="acc-t">${esc(me.name)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${UI.acc?`<div class="acc-dd"><a href="#cabinet" data-act="accGo" data-to="">Профиль клуба</a><button class="r" data-act="logout">Выйти</button></div>`:''}</div>`:`<a href="${S.admin?'#admin':'#cabinet'}" class="cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg><span>${S.admin?'Админ<span class="lg">истратор</span>':'Вход<span class="lg"> для клубов</span>'}</span></a>`}`;
   if(ADM){nav.innerHTML='';const lg=document.querySelector('a.logo');if(lg)lg.setAttribute('href','#admin')}
   renderTicker(false);
-  {const pt=document.getElementById('ptabs');const cur=(h===''||h==='home')?'home':h;const on=!ADM&&['home','rating','clubs'].includes(cur);
-   pt.innerHTML=on?`<div class="ptabs-in">${[['home','Турниры'],['clubs','Клубы'],['rating','Рейтинг']].map(([k,t])=>`<a href="#${k}" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''}>${t}</a>`).join('')}</div>`:'';pt.style.display=on?'':'none'}
+  {const pt=document.getElementById('ptabs');const cur=(h===''||h==='home')?'home':h;const on=!ADM&&['home','rating','clubs','coaches'].includes(cur);
+   pt.innerHTML=on?`<div class="ptabs-in">${[['home','Турниры'],['clubs','Клубы'],['coaches','Тренеры'],['rating','Рейтинг']].map(([k,t])=>`<a href="#${k}" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''}>${t}</a>`).join('')}</div>`:'';pt.style.display=on?'':'none'}
   const app=document.getElementById('app');
   document.body.classList.remove('gonly','sbd','ctb','obs','admv');document.documentElement.classList.remove('obs');
   if(h.startsWith('tablo-')){app.innerHTML=renderObs(h.slice(6));setTimeout(fitObs,0);return}
@@ -1597,6 +1641,8 @@ function render(){if(BOOTING)return;RENDER_N++;syncPath();setTimeout(()=>{tabsIn
   if(h.startsWith('c-')){const c=S.clubs.find(x=>x.id===h.slice(2));if(c){app.innerHTML=renderClub(c);return}}
   if(h==='rating'){app.innerHTML=renderRating();return}
   if(h==='clubs'){app.innerHTML=renderClubs();return}
+  if(h==='coaches'){app.innerHTML=renderCoaches();return}
+  if(h.startsWith('co-')){app.innerHTML=renderCoach(h.slice(3));return}
   if(h==='price'){app.innerHTML=renderPrice();loadPlans();return}
   if(h==='schet'){app.innerHTML=renderCounter();ctWake();return}
   if(/access_token=|type=recovery/.test(h)){app.innerHTML='<div class="empty">Открываем смену пароля…</div>';return}
@@ -1725,6 +1771,45 @@ function clubCard(c){const ts=S.tournaments.filter(t=>t.clubId===c.id&&!t.parent
   ${c.address||c.city?`<a class="cc-ad" href="${gisLink(c)}" target="_blank" rel="noopener">${IC.pin}<span>${esc([c.city,c.address].filter(Boolean).join(', '))}</span></a>`:''}
   ${nx?`<a class="cc-nx ${nx.status==='live'?'live':''}" href="#t-${nx.id}"><em>${nx.status==='live'?'<i></i>Идёт':'Скоро'}</em><span>${esc(nx.title)}</span><small>${esc(fdate(nx.date))}</small></a>`:''}
   ${c.phone||c.instagram||c.address?`<div class="cc-acts">${c.phone?`<a class="cc-wa" href="${waLink(c.phone)}" target="_blank" rel="noopener">${IC.wa}<span>WhatsApp</span></a><a class="cc-i" href="${tel}" aria-label="Позвонить" title="Позвонить">${IC.phone}</a>`:''}${c.address?`<a class="cc-i cc-2g" href="${gisLink(c)}" target="_blank" rel="noopener" aria-label="Открыть в 2ГИС" title="Открыть в 2ГИС">2ГИС</a>`:''}${c.instagram?`<a class="cc-i" href="${esc(instaLink(c.instagram))}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${IC.ig}</a>`:''}</div>`:''}</div>`}
+/* ===== Тренеры ===== */
+const CIC=(()=>{const w=p=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;return{
+  award:w('<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>'),
+  user:w('<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+  cap:w('<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'),
+  store:w('<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>'),
+  chev:w('<path d="m9 18 6-6-6-6"/>')}})();
+function coClean(r){const d=cleanData(r.data||{});const st=Array.isArray(d.students)?d.students.filter(x=>x&&x.id).slice(0,200).map(x=>({id:String(x.id),name:String(x.name||''),rank:String(x.rank||''),city:String(x.city||'')})):[];
+  return{id:String(r.id).replace(/[^a-z0-9]/g,''),player_id:r.player_id||'',hidden:!!r.hidden,sort:+r.sort||0,name:String(d.name||''),city:String(d.city||''),rank:String(d.rank||''),club_id:String(d.club_id||''),
+    disc:Array.isArray(d.disc)?d.disc.filter(x=>DISC.includes(x)):[],ind:!!d.ind,grp:!!d.grp,p_ind:+d.p_ind||0,p_grp:+d.p_grp||0,about:String(d.about||'').slice(0,2000),phone:String(d.phone||''),instagram:String(d.instagram||''),photo:d.photo||'',students:st}}
+async function loadCoaches(){if(!sb||S.coLoading)return;S.coLoading=true;try{const r=await sb.from('coach').select('id,player_id,data,sort,hidden').is('deleted_at',null).order('sort').order('created_at');if(!r.error)S.coaches=(r.data||[]).filter(x=>!x.hidden).map(coClean);else S.coaches=S.coaches||[]}catch(e){S.coaches=S.coaches||[]}S.coLoading=false;if(/^#co/.test(location.hash))render()}
+let PST=null,PST_N=-1;function pStats(){if(PST&&PST_N===RENDER_N)return PST;PST={};PST_N=RENDER_N;
+  S.tournaments.forEach(T=>{if(!isPub(T)||T.pair||T.status==='reg')return;let b;try{b=build(T)}catch(e){return}b.all.forEach(m=>{if(m.state!=='done'||!m.res||m.res.tp)return;[m.a,m.b].forEach(x=>{if(!x||x.t!=='p')return;const o=PST[x.id]=PST[x.id]||{n:0,w:0};o.n++;if(m.winner&&m.winner.id===x.id)o.w++})})});return PST}
+const fMoney=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const coAv=c=>c.photo?`<img src="${esc(c.photo)}" alt="" loading="lazy">`:`<span>${esc(ini(c.name))}</span>`;
+const plW=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+function coPrice(c){const a=[c.ind&&c.p_ind?c.p_ind:0,c.grp&&c.p_grp?c.p_grp:0].filter(Boolean);return a.length?'от '+fMoney(Math.min(...a))+' / час':''}
+function coachCard(c){const fm=[c.ind?'Индивидуально':'',c.grp?'Группы':''].filter(Boolean);const ns=c.students.length;const pr=coPrice(c);
+  return`<a class="co-c" href="#co-${c.id}"><i class="co-ph">${coAv(c)}</i><span class="co-b"><b class="co-n">${esc(c.name)}</b><span class="co-m">${esc([c.rank,c.city].filter(Boolean).join(' · '))}</span>
+  ${fm.length||ns?`<span class="co-ch">${fm.map(x=>`<em>${x}</em>`).join('')}${ns?`<em>${ns} ${plW(ns,['воспитанник','воспитанника','воспитанников'])}</em>`:''}</span>`:''}${pr?`<span class="co-pr">${esc(pr)}</span>`:''}</span>${CIC.chev}</a>`}
+function renderCoaches(){if(S.coaches===undefined){loadCoaches();return`<div class="pg-h"><h1>Тренеры</h1></div><div class="empty" role="status">Загружаем тренеров…</div>`}
+  const all=S.coaches;const cities=[...new Set(all.map(c=>c.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));const cf=UI.cocity&&cities.includes(UI.cocity)?UI.cocity:'';const cs=all.filter(c=>!cf||c.city===cf);
+  return`<div class="pg-h"><h1>Тренеры</h1><p class="muted">Тренеры по бильярду в Казахстане</p></div>
+  ${cities.length>1?`<div class="ch-row">${['',...cities].map(x=>`<button class="chip ${cf===x?'on':''}" data-act="coCity" data-v="${esc(x)}">${x?esc(x):'Все города'}</button>`).join('')}</div>`:''}
+  ${cs.length?`<div class="co-g">${cs.map(coachCard).join('')}</div>`:'<div class="panel empty">Тренеров пока нет</div>'}
+  <div class="cl-cta"><div><b>Вы тренер?</b><span>Расскажите о себе и своих воспитанниках — добавим вашу карточку.</span></div><a class="btn light" href="https://wa.me/77764308322" target="_blank" rel="noopener">${IC.wa||''}Написать в WhatsApp</a></div>`}
+function renderCoach(id){if(S.coaches===undefined){loadCoaches();return'<div class="empty" role="status">Загружаем…</div>'}
+  const c=S.coaches.find(x=>x.id===id);if(!c)return'<div class="empty">Тренер не найден. <a href="#coaches">Все тренеры</a></div>';
+  const ps=pStats();const cl=c.club_id?club(c.club_id):null;const own=c.player_id&&ps[c.player_id];
+  const li=(ic,t)=>`<li>${ic}<span>${t}</span></li>`;const fm=[c.ind?'Индивидуально':'',c.grp?'Группы':''].filter(Boolean).join(' · ');
+  const facts=[c.city?li(IC.pin,esc(c.city)):'',c.rank?li(CIC.award,esc(c.rank)):'',fm?li(CIC.user,fm):'',cl&&cl.name?li(CIC.store,`<a href="#c-${cl.id}">${esc(cl.name)}</a>`):'',c.disc.length?li(IC.target,c.disc.map(esc).join(', ')):'',c.students.length?li(CIC.cap,c.students.length+' '+plW(c.students.length,['воспитанник','воспитанника','воспитанников'])):'',own&&own.n?li(IC.trophy,`На kazbilliard: ${own.n} ${plW(own.n,['матч','матча','матчей'])} · ${Math.round(own.w*100/own.n)}% побед`):''].join('');
+  const prices=[c.ind&&c.p_ind?`<div><span>Персональная</span><b>${fMoney(c.p_ind)}<small> / час</small></b></div>`:'',c.grp&&c.p_grp?`<div><span>Групповая</span><b>${fMoney(c.p_grp)}<small> / час</small></b></div>`:''].join('');
+  const acts=c.phone||c.instagram?`<div class="co-acts">${c.phone?`<a class="btn blue" href="${waLink(c.phone)}" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a>`:''}${c.instagram?`<a class="cc-i" href="${esc(instaLink(c.instagram))}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${IC.ig}</a>`:''}</div>`:'';
+  const st=c.students.map(x=>({...x,s:ps[x.id]||{n:0,w:0}})).sort((a,b)=>b.s.n-a.s.n||a.name.localeCompare(b.name,'ru'));
+  const tbl=st.length?`<div class="co-st"><div class="co-sh"><span>Игрок</span><span>Матчи</span><span>Победы</span><span>%&nbsp;побед</span></div>${st.map(x=>`<div class="co-sr"><span class="co-sn"><i>${esc(ini(x.name))}</i><span><b>${esc(x.name)}</b><small>${esc([x.rank,x.city].filter(Boolean).join(' · '))}</small></span></span><span>${x.s.n||'—'}</span><span>${x.s.n?x.s.w:'—'}</span><span>${x.s.n?Math.round(x.s.w*100/x.s.n):'—'}</span></div>`).join('')}</div><p class="muted co-note">Матчи считаются по турнирам на kazbilliard.</p>`:'<div class="panel empty">Воспитанники пока не добавлены</div>';
+  return`<a class="back co-back" href="#coaches"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все тренеры</a>
+  <div class="co-pg"><div class="co-l"><div class="co-card"><i class="co-big">${coAv(c)}</i><div class="co-inf"><h1>${esc(c.name)}</h1><ul class="co-f">${facts}</ul>${prices?`<div class="co-pp">${prices}</div>`:''}${acts}</div></div>
+  ${c.about?`<h2 class="co-h">О тренере</h2><div class="co-ab">${esc(c.about).replace(/\n/g,'<br>')}</div>`:''}</div>
+  <div class="co-r"><h2 class="co-h">Воспитанники${st.length?` <span>${st.length}</span>`:''}</h2>${tbl}</div></div>`}
 // порядок клубов: Chimba первым, дальше — кто раньше подключился
 const CHIMBA='2232f5f8-8bc4-4486-9187-def4c532a528';const clubOrd=a=>[...a].sort((x,y)=>(y.id===CHIMBA)-(x.id===CHIMBA)||String(x.created_at||'9').localeCompare(String(y.created_at||'9')));
 function renderClubs(){const all=clubOrd(S.clubs.filter(c=>c.name&&!testHidden(c.id)));const cities=[...new Set(all.map(c=>c.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
@@ -2435,7 +2520,7 @@ function remindLink(c,s){const r=AD.sub[c.id]||{};if(!r.contact_phone)return'';c
    :s.trial?`${hi} Бесплатный период kazbilliard для клуба «${c.name}» заканчивается ${fds(s.end)}. Подскажу тарифы и продлю — просто ответьте на это сообщение.`
    :`${hi} Подписка kazbilliard для клуба «${c.name}» заканчивается ${fds(s.end)}. Чтобы не прерываться, продлите её — просто ответьте на это сообщение.`;
   return waLink(r.contact_phone)+'?text='+encodeURIComponent(t)}
-function adTop(cur){const T=[['','Обзор'],['clubs','Клубы'],['pays','Оплаты'],['money','Деньги'],['plans','Тарифы'],['promo','Промокоды'],['tours','Турниры'],['players','Игроки'],['ads','Реклама']];
+function adTop(cur){const T=[['','Обзор'],['clubs','Клубы'],['pays','Оплаты'],['money','Деньги'],['plans','Тарифы'],['promo','Промокоды'],['tours','Турниры'],['players','Игроки'],['coaches','Тренеры'],['ads','Реклама']];
   AD.nav=`<nav class="adm-tabs">${T.map(([k,l])=>`<a href="#admin${k?'/'+k:''}" class="${cur===k?'on':''}${k==='ads'?' rk':''}">${l}</a>`).join('')}</nav><div class="adm-me"><span>${esc(S.email)}</span><button class="btn sm ghost" data-act="logout">Выйти</button></div>`;return''}
 function renderAdmin(){
   if(!S.admin){
@@ -2453,6 +2538,8 @@ function renderAdmin(){
   if(sub==='tours')return adTop('tours')+adToursPage();
   if(sub==='promo')return adTop('promo')+adPromosPage();
   if(sub==='ads')return adTop('ads')+adAdsPage();
+  if(sub==='coaches')return adTop('coaches')+adCoachesPage();
+  if(sub.startsWith('co-'))return adTop('coaches')+adCoachEdit(sub.slice(3));
   return adTop('')+adOverview()}
 function svKpi(t,k,SV){const L=AD.sv;if(!L)return'';const nf=x=>x.toLocaleString('ru-RU');
   const back=n=>new Date(new Date(t+'T00:00:00Z').getTime()-(n-1)*864e5).toISOString().slice(0,10);
@@ -2674,6 +2761,50 @@ function adPlanHTML(id){const p=AD.plans.find(x=>x.id===id)||{title:'',months:1,
   ${id==='trial'?'':`<label class="chk"><input type="checkbox" id="pl-a" ${p.active?'checked':''}><span>Показывать в окне «Продлить»</span></label>`}
   <button class="btn blue big" style="width:100%" data-act="adPlanSave" data-id="${esc(id)}">Сохранить</button><div class="err" id="pl-err"></div>`}
 const pNorm=p=>pTok((p.last||'')+' '+(p.first||'')).sort().join(' ');
+/* ===== Админка: тренеры ===== */
+async function adLoadCoaches(){if(AD.coLoading)return;AD.coLoading=true;const r=await sb.from('coach').select('id,player_id,data,sort,hidden').is('deleted_at',null).order('sort').order('created_at');AD.coLoading=false;AD.coaches=r.error?[]:(r.data||[]).map(coClean);if(/^#admin\/co/.test(location.hash))render()}
+function adCoachesPage(){if(!AD.coaches){adLoadCoaches();return'<div class="empty" role="status">Загружаем тренеров…</div>'}
+  return`<div class="adm-h"><h1>Тренеры</h1><a class="btn blue" href="#admin/co-new">${IC.plus}Новый тренер</a></div>
+  ${AD.coaches.length?`<div class="co-g">${AD.coaches.map(c=>`<a class="co-c" href="#admin/co-${c.id}"><i class="co-ph">${coAv(c)}</i><span class="co-b"><b class="co-n">${esc(c.name)}</b><span class="co-m">${esc([c.rank,c.city].filter(Boolean).join(' · '))}</span><span class="co-ch">${c.hidden?'<em>скрыт</em>':''}<em>${c.students.length} ${plW(c.students.length,['воспитанник','воспитанника','воспитанников'])}</em></span></span>${CIC.chev}</a>`).join('')}</div>`:'<div class="panel empty">Тренеров пока нет</div>'}`}
+const coNewId=()=>{const a='abcdefghijkmnpqrstuvwxyz23456789';let x='';for(let i=0;i<8;i++)x+=a[Math.floor(Math.random()*a.length)];return x};
+const coPName=p=>p.name||((p.last||'')+' '+(p.first||'')).trim();
+function adCoachEdit(id){if(!AD.coaches){adLoadCoaches();return'<div class="empty" role="status">Загружаем…</div>'}
+  if(!AD.co||AD.co._k!==id){const c=id==='new'?coClean({id:'',data:{}}):AD.coaches.find(x=>x.id===id);if(!c)return'<div class="empty">Тренер не найден. <a href="#admin/coaches">Все тренеры</a></div>';AD.co={...JSON.parse(JSON.stringify(c)),_k:id,_new:id==='new'};if(AD.co._new)AD.co.id=coNewId()}
+  const c=AD.co;const me=c.player_id&&(AD.players||[]).find(p=>p.id===c.player_id);
+  const cb=(k,t)=>`<label class="chk"><input type="checkbox" id="co-${k}" ${c[k]?'checked':''}><span>${t}</span></label>`;
+  return`<div class="adm-h"><h1>${c._new?'Новый тренер':esc(c.name)}</h1><a class="btn ghost" href="#admin/coaches">К списку</a></div>
+  <div class="co-ed">
+  <div class="panel"><div class="co-ph-ed"><i class="co-ph">${coAv(c)}</i><div><label class="btn ghost sm" style="cursor:pointer">${c.photo?'Заменить фото':'Загрузить фото'}<input type="file" accept="image/*" id="co-photo" hidden></label><p class="muted" style="font-size:13px;margin:6px 0 0">Квадратное фото, лицо по центру. JPG или PNG.</p></div></div>
+  <div class="field"><label>Фамилия и имя</label><input id="co-name" value="${esc(c.name)}" maxlength="80" placeholder="Например: Чимбаев Ернар"></div>
+  <div class="field"><label>Игрок в базе <span class="muted">(для его статистики)</span></label>${me?`<div class="co-me"><b>${esc(coPName(me))}</b><span>${esc([me.rank,me.city].filter(Boolean).join(' · '))}</span><button class="lnk" data-act="coMe" data-id="">Отвязать</button></div>`:`<input id="co-pq" type="search" autocomplete="off" placeholder="Начните вводить фамилию"><div id="co-pr" class="co-pick"></div>`}</div>
+  <div class="field"><label>Город</label>${citySel('co-city',c.city)}</div>
+  <div class="field"><label>Звание</label><select id="co-rank"><option value="">—</option>${RANKS.map(r=>`<option${r===c.rank?' selected':''}>${r}</option>`).join('')}</select></div>
+  <div class="field"><label>Клуб, где тренирует</label><select id="co-club"><option value="">—</option>${(AD.clubs||[]).filter(x=>x.name).map(x=>`<option value="${esc(x.id)}"${x.id===c.club_id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+  <div class="field"><label>Дисциплины</label><div class="co-dc">${DISC.map(d=>`<label class="chk"><input type="checkbox" data-codisc="${esc(d)}" ${c.disc.includes(d)?'checked':''}><span>${esc(d)}</span></label>`).join('')}</div></div>
+  <div class="co-prs"><div>${cb('ind','Индивидуально')}<div class="field"><label>Цена, ₸ / час</label><input id="co-p_ind" inputmode="numeric" value="${c.p_ind||''}"></div></div><div>${cb('grp','Группы')}<div class="field"><label>Цена, ₸ / час</label><input id="co-p_grp" inputmode="numeric" value="${c.p_grp||''}"></div></div></div>
+  <div class="field"><label>О тренере</label><textarea id="co-about" rows="6" maxlength="2000" placeholder="Опыт, достижения, как проходят занятия">${esc(c.about)}</textarea></div>
+  <div class="field"><label>WhatsApp тренера</label><input id="co-phone" type="tel" value="${esc(c.phone)}" placeholder="+7 7__ ___ __ __"></div>
+  <div class="field"><label>Instagram</label><input id="co-instagram" value="${esc(c.instagram)}" placeholder="@username"></div>
+  ${cb('hidden','Скрыть с сайта')}
+  <div class="bar"><button class="btn blue" data-act="coSave">Сохранить</button>${c._new?'':AD.coDel?`<span class="muted">Удалить тренера?</span><button class="btn ghost" data-act="coDel" data-v="1">Да, удалить</button><button class="btn ghost" data-act="coDel" data-v="0">Нет</button>`:`<button class="btn ghost" data-act="coDel" data-v="ask">Удалить</button>`}</div><div class="err" id="co-err"></div></div>
+  <div class="panel"><h2 class="co-h" style="margin-top:0">Воспитанники <span>${c.students.length}</span></h2>
+  <div class="field"><input id="co-sq" type="search" autocomplete="off" placeholder="Добавить: начните вводить фамилию"><div id="co-sr" class="co-pick"></div></div>
+  ${c.students.length?`<div class="co-sl">${c.students.map(x=>`<div><span><b>${esc(x.name)}</b><small>${esc([x.rank,x.city].filter(Boolean).join(' · '))}</small></span><button class="lnk" data-act="coDelSt" data-id="${esc(x.id)}">Убрать</button></div>`).join('')}</div>`:'<p class="muted">Пока никого. Найдите игрока в базе и нажмите на него.</p>'}</div>
+  </div>`}
+function coCollect(){const c=AD.co;if(!c)return;const g=id=>document.getElementById(id);if(!g('co-name'))return;
+  c.name=g('co-name').value.trim();c.city=normCity(g('co-city').value);c.rank=g('co-rank').value;c.club_id=g('co-club').value;
+  c.disc=[...document.querySelectorAll('[data-codisc]')].filter(x=>x.checked).map(x=>x.dataset.codisc);c.ind=g('co-ind').checked;c.grp=g('co-grp').checked;c.hidden=g('co-hidden').checked;
+  c.p_ind=+(g('co-p_ind').value.replace(/\D/g,''))||0;c.p_grp=+(g('co-p_grp').value.replace(/\D/g,''))||0;c.about=g('co-about').value.trim().slice(0,2000);c.phone=g('co-phone').value.trim();c.instagram=g('co-instagram').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'')}
+function coPickList(q,act,skip){const P=AD.players||[];if(!q.trim())return'';const L=P.filter(p=>!skip.includes(p.id)&&pMatch(p,q)).slice(0,8);
+  return L.length?L.map(p=>`<button data-act="${act}" data-id="${esc(p.id)}"><b>${esc(coPName(p))}</b><span>${esc([byear(p),p.rank,p.city].filter(Boolean).join(' · '))}</span></button>`).join(''):'<p class="muted">Не найдено в базе</p>'}
+document.addEventListener('input',e=>{const t=e.target;if(!AD.co)return;if(t.id==='co-sq'){const r=document.getElementById('co-sr');if(r)r.innerHTML=coPickList(t.value,'coAddSt',AD.co.students.map(x=>x.id))}else if(t.id==='co-pq'){const r=document.getElementById('co-pr');if(r)r.innerHTML=coPickList(t.value,'coMe',[])}});
+document.addEventListener('change',e=>{if(e.target.id==='co-photo')coPhoto(e.target)});
+async function coPhoto(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f||!sb||!AD.co)return;coCollect();toast('Загружаем фото…');
+  try{const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Не удалось открыть картинку'));i.src=u});
+    const S2=640,cv=document.createElement('canvas');cv.width=cv.height=S2;const x=cv.getContext('2d');const k=Math.max(S2/img.width,S2/img.height),w=img.width*k,h=img.height*k;x.imageSmoothingQuality='high';x.drawImage(img,(S2-w)/2,(S2-h)/2,w,h);
+    const b=await new Promise((ok,no)=>cv.toBlob(z=>z?ok(z):no(new Error('Не удалось обработать картинку')),'image/webp',.88));
+    const path=AD.co.id+'/photo.webp';const up=await sb.storage.from('coach-photo').upload(path,b,{upsert:true,contentType:'image/webp',cacheControl:'3600'});if(up.error)throw new Error('Не удалось загрузить');
+    AD.co.photo=sb.storage.from('coach-photo').getPublicUrl(path).data.publicUrl+'?v='+Date.now();toast('Фото загружено — не забудьте сохранить');render()}catch(e){toast(e.message||'Не удалось загрузить')}}
 function adToursPage(){const q=(AD.tQ||'').toLowerCase().trim();const cn=id=>(club(id)||{}).name||'—';
   const all=S.tournaments.filter(T=>!T.parent&&!TESTC.has(T.clubId)&&T.pub!==false);
   const L=all.filter(T=>!q||(T.title+' '+cn(T.clubId)).toLowerCase().includes(q)).sort((a,b)=>(RATED.has(b.id)-RATED.has(a.id))||(b.date||'').localeCompare(a.date||''));
@@ -3381,6 +3512,18 @@ const A={
     const r=await sb.from('player').update({data:pub(n)}).eq('id',p.id).select('id');el.disabled=false;if(r.error||!r.data||!r.data.length){e.textContent='Не получилось сохранить';return}
     Object.assign(p,n);closeModal();render();toast('Игрок сохранён')},
   cCity(el){UI.ccity=el.dataset.v;render()},
+  coCity(el){UI.cocity=el.dataset.v;render()},
+  coMe(el){coCollect();AD.co.player_id=el.dataset.id||'';const p=(AD.players||[]).find(x=>x.id===AD.co.player_id);if(p){if(!AD.co.name)AD.co.name=coPName(p);if(!AD.co.city&&p.city)AD.co.city=p.city;if(!AD.co.rank&&p.rank&&RANKS.includes(p.rank))AD.co.rank=p.rank}render()},
+  coAddSt(el){coCollect();const p=(AD.players||[]).find(x=>x.id===el.dataset.id);if(!p||AD.co.students.some(x=>x.id===p.id))return;AD.co.students.push({id:p.id,name:coPName(p),rank:p.rank||'',city:normCity(p.city||'')});render();setTimeout(()=>{const i=document.getElementById('co-sq');if(i)i.focus()},0)},
+  coDelSt(el){coCollect();AD.co.students=AD.co.students.filter(x=>x.id!==el.dataset.id);render()},
+  async coSave(){coCollect();const c=AD.co,er=document.getElementById('co-err');if(!c.name){er.textContent='Укажите фамилию и имя';return}
+    const data={name:c.name,city:c.city,rank:c.rank,club_id:c.club_id,disc:c.disc,ind:c.ind,grp:c.grp,p_ind:c.p_ind,p_grp:c.p_grp,about:c.about,phone:c.phone,instagram:c.instagram,photo:c.photo,students:c.students};
+    const row={player_id:c.player_id||null,data,hidden:c.hidden};
+    const r=c._new?await sb.from('coach').insert({id:c.id,...row,sort:(AD.coaches.length+1)*10}):await sb.from('coach').update(row).eq('id',c.id);
+    if(r.error){er.textContent='Не получилось сохранить. Попробуйте ещё раз.';return}
+    AD.co=null;AD.coaches=null;S.coaches=undefined;toast('Сохранено');location.hash='#admin/coaches'},
+  async coDel(el){const v=el.dataset.v;if(v==='ask'){coCollect();AD.coDel=true;render();return}if(v==='0'){coCollect();AD.coDel=false;render();return}
+    const r=await sb.from('coach').update({deleted_at:new Date().toISOString()}).eq('id',AD.co.id);AD.coDel=false;if(r.error){toast('Не получилось удалить');return}AD.co=null;AD.coaches=null;S.coaches=undefined;toast('Тренер удалён');location.hash='#admin/coaches'},
   rrView(el){UI.rrv=el.dataset.v;render()},
   async adVf(el){const id=el.dataset.id,on=!VF.has(id);el.disabled=true;const r=await sb.rpc('admin_verify_player',{p_id:id,p_on:on});el.disabled=false;
     if(r.error){toast('Не получилось: '+(r.error.message||''));return}on?VF.add(id):VF.delete(id);render();toast(on?'Игрок подтверждён':'Галочка снята')},
