@@ -3554,8 +3554,10 @@ window.addEventListener('error',e=>errReport(e.error||e.message));window.addEven
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;const href=a.getAttribute('href');if(href.length<2||href!==location.hash)return;
   e.preventDefault();try{closeModal()}catch(_){}try{render();window.scrollTo(0,0)}catch(err){errReport(err);location.reload()}});
 // переход по адресу: если экран не смог отрисоваться — не оставляем человека на старой странице, перезагружаем
-window.addEventListener('hashchange',()=>{try{closeModal()}catch(e){errReport(e)}UI.confirm=null;
-  try{render()}catch(e){errReport(e);setTimeout(()=>location.reload(),300);return}window.scrollTo(0,0)});
+// адрес турнира — /t/<id>: при «Назад» с /t/x на / Chrome шлёт только popstate (без hashchange), поэтому слушаем оба
+let NAV_URL=location.href;function onNav(){if(location.href===NAV_URL)return;NAV_URL=location.href;try{closeModal()}catch(e){errReport(e)}UI.confirm=null;
+  try{render()}catch(e){errReport(e);setTimeout(()=>location.reload(),300);return}NAV_URL=location.href;window.scrollTo(0,0)}
+window.addEventListener('hashchange',onNav);window.addEventListener('popstate',()=>setTimeout(onNav,0));
 Object.assign(A,CT_ACTS);
 boot();
 </script>
