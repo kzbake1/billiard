@@ -229,7 +229,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .m-meta>span:first-child{display:inline-flex;align-items:center;gap:5px}
 .mst.live{color:var(--live-ink);font-weight:600}.mst.ok{color:var(--ok);font-weight:600}
 .mk{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:6px;color:#fff;font-size:10px;font-weight:700;line-height:1;font-style:normal}.mk.g{background:var(--ok)}.mk.b{background:var(--accent)}
-.go{cursor:pointer}span.go{color:var(--accent-ink);text-decoration:underline;text-decoration-color:rgba(22,103,255,.35);text-underline-offset:2px}.m.go-hl{border-color:var(--accent);outline:1px solid var(--accent)}.go-svg{position:fixed;left:0;top:0;pointer-events:none;z-index:60}.go-svg path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}.go-svg circle{fill:var(--accent)}@keyframes goFl{0%,60%{border-color:var(--accent);outline:2px solid var(--accent)}100%{outline:2px solid transparent}}.m.go-fl{animation:goFl 1.6s ease-out}
+.go{cursor:pointer}span.go{color:var(--accent-ink);text-decoration:underline;text-decoration-color:rgba(22,103,255,.35);text-underline-offset:2px}.m.go-hl{border-color:var(--accent);outline:1px solid var(--accent)}.go-svg{position:fixed;left:0;top:0;pointer-events:none;z-index:60}.go-svg path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}.go-svg path.go-ar{fill:var(--accent);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}@keyframes goFl{0%,60%{border-color:var(--accent);outline:2px solid var(--accent)}100%{outline:2px solid transparent}}.m.go-fl{animation:goFl 1.6s ease-out}
 .cap{display:flex;align-items:center;gap:5px}.cap i{width:6px}.cap b:not(.mk){color:var(--ink);font-weight:600}
 .capd .slot{padding:26px 0}
 .final-box .mw{margin-top:22px}
@@ -1997,7 +1997,7 @@ const UNI_X={};
     const dx=Math.max(40,Math.abs(bx-sx)*.5);
     svg=document.createElementNS(NS,'svg');svg.setAttribute('class','go-svg');svg.setAttribute('width',innerWidth);svg.setAttribute('height',innerHeight);
     const pth=document.createElementNS(NS,'path');pth.setAttribute('d',`M${sx},${sy} C${sx},${sy+Math.min(60,Math.abs(by-sy)/2+20)} ${bx+(right?-dx:dx)},${by} ${bx},${by}`);
-    const c1=document.createElementNS(NS,'circle');c1.setAttribute('cx',bx);c1.setAttribute('cy',by);c1.setAttribute('r',4);
+    const c1=document.createElementNS(NS,'path');const q=right?-1:1;c1.setAttribute('d',`M${bx},${by} L${bx+q*10},${by-5.5} L${bx+q*10},${by+5.5} Z`);c1.setAttribute('class','go-ar');
     svg.append(pth,c1);document.body.appendChild(svg)};
   const hov=()=>!window.matchMedia||matchMedia('(hover:hover)').matches;
   document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-go]');if(!el||!hov())return;draw(el)});
