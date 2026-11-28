@@ -2321,7 +2321,7 @@ function renderCreate(){
   const more=w.more!==undefined?w.more:!!(w.dateEnd||w.orgName||w.orgPhone||w.video||w.cat!=='Клубный');
   return`<div class="wz"><div class="wz-head"><div><h1>${w.match?'Новая встреча':w.pair?'Новый парный турнир':'Новый турнир'}</h1><span class="muted">${w.match?'Игроков добавите после сохранения':'Участников и сетку настроите после сохранения'}</span></div></div><div class="panel wz-card">
     ${w.match||w.pair?`<div class="wz-kind"><span>${w.match?'Встреча двух игроков':'Парный турнир'}</span><button class="x" data-act="wKind" data-v="" aria-label="Обычный турнир" title="Вернуться к обычному турниру">×</button></div>`:''}
-    <div class="field"><label>Название <small>необязательно</small></label><input data-w="title" value="${esc(w.title)}" placeholder="${w.match?'Назовём по фамилиям игроков':'Назовём по дисциплине и дате'}"></div>
+    <div class="field"><label>Название${w.match?' <small>необязательно</small>':''}</label><input data-w="title" value="${esc(w.title)}" maxlength="120" placeholder="${w.match?'Назовём по фамилиям игроков':'Например: Кубок клуба · декабрь'}"></div>
     <div class="field"><label>Дисциплина</label><select data-w="disc">${DISC.map(d=>`<option ${w.disc===d?'selected':''}>${d}</option>`).join('')}</select></div>
     <div class="wz-row2"><div class="field"><label>Дата</label><input type="date" data-w="date" value="${w.date}"></div><div class="field"><label>Время начала <small>необязательно</small></label><input type="time" data-w="time" value="${esc(w.time)}"></div></div>
     ${w.match?`<div class="field"><label>Игра до побед</label><input type="number" min="1" max="50" inputmode="numeric" data-w="mRace" value="${esc(w.mRace||8)}" style="max-width:140px"><p class="muted" style="font-size:13px;margin:6px 0 0">Сколько партий нужно выиграть, чтобы победить в матче.</p></div>`:''}
@@ -3196,10 +3196,11 @@ const A={
   wMatch(el){UI.wiz.match=el.dataset.v==='1';render()},
   wKind(el){const v=el.dataset.v;UI.wiz.match=v==='match';UI.wiz.pair=v==='pair';render();window.scrollTo({top:0,behavior:'smooth'})},
   wSave(){const w=UI.wiz;const e=document.getElementById('w-err');const er=tErr(w.date,w.dateEnd,w.link,w.video)||phErr(w.orgPhone);if(er){e.textContent=er;return}
+    if(!w.match&&!w.title.trim()){e.textContent='Введите название турнира';const i=document.querySelector('[data-w=title]');if(i){i.focus();i.scrollIntoView({block:'center'})}return}
     if(!w.title.trim()){w.title=(w.match?'Встреча':w.disc)+' · '+fdate(w.date).replace(/ \d{4}$/,'');if(w.match)w.autoTitle=true}w.format='de';w.playoff='auto';w.players=[];
     const T=wizMake('reg');UI.tab[T.id]='people';go('t-'+T.id);toast(T.match?'Встреча сохранена':'Турнир сохранён')},
   wDrop(){UI.wiz=null;go('cabinet')},
-  wNext(){const w=UI.wiz;if(w.step===1){const e=document.getElementById('w-err');const er=tErr(w.date,w.dateEnd,w.link,w.video);if(er){e.textContent=er;return}}if(w.step===1&&!w.title.trim())w.title=w.disc+' · '+fdate(w.date).replace(/ \d{4}$/,'');w.step++;render();window.scrollTo(0,0)},
+  wNext(){const w=UI.wiz;if(w.step===1){const e=document.getElementById('w-err');const er=tErr(w.date,w.dateEnd,w.link,w.video)||(!w.match&&!w.title.trim()?'Введите название турнира':'');if(er){e.textContent=er;return}}if(w.step===1&&!w.title.trim())w.title=w.disc+' · '+fdate(w.date).replace(/ \d{4}$/,'');w.step++;render();window.scrollTo(0,0)},
   wBack(){UI.wiz.step--;render();window.scrollTo(0,0)},
   wAddR(el){const w=UI.wiz;const p=club(S.session).roster.find(x=>x.id===el.dataset.id);if(p)w.players.push(Object.assign({},p));render();const q=document.getElementById('wq');q&&q.focus()},
   async wAddP(){const w=UI.wiz,c=club(S.session);const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('wn-err');
