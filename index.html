@@ -1953,7 +1953,7 @@ function setZoom(z,cx,cy){z=Math.round(Math.min(1.5,Math.max(.4,z))*100)/100;if(
     if(e.classList.contains('zt')){e.style.transform='scale('+z+')';ztFit(e)}else e.style.zoom=z;const e2=e.getBoundingClientRect();p.scrollLeft+=e2.left+dx*r-fx;if(fy!=null){if(vs)p.scrollTop+=e2.top+dy*r-fy;else window.scrollBy(0,e2.top+dy*r-fy)}});
   document.querySelectorAll('.zoomer .zv').forEach(e=>e.textContent=Math.round(z*100)+'%');try{localStorage.setItem('kb-zoom',z)}catch(e){}}
 (function(){const inB=e=>e.target&&e.target.closest&&e.target.closest('.bracket,.uni');
-  document.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!inB(e))return;e.preventDefault();setZoom(ZOOM*Math.exp(-e.deltaY*.01),e.clientX,e.clientY)},{passive:false});
+  document.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();if(!inB(e))return;setZoom(ZOOM*Math.exp(-e.deltaY*.01),e.clientX,e.clientY)},{passive:false});
   let P=null,touch=false;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
   const end=()=>{if(!P)return;const p=P;P=null;if(p.el.classList.contains('zt'))p.el.parentElement.style.overflow='';if(p.u)p.u.style.minHeight='';p.el.style.transform=p.el.classList.contains('zt')?'scale('+p.z0+')':'';p.el.style.transformOrigin='';p.el.style.willChange='';setZoom(p.z0*p.k,p.cx,p.cy)};
   document.addEventListener('touchstart',e=>{touch=true;const b=inB(e);if(e.touches.length===2&&b){const el=b.classList.contains('zm')?b:(b.querySelector('.zm')||b.closest('.zm'));if(!el)return;
