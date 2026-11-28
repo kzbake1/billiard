@@ -1156,19 +1156,19 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 @media(max-width:900px){.co-ed{grid-template-columns:1fr}}
 
 .co-pg{display:block;max-width:1120px;margin:0 auto}
-.ch{background:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:200px minmax(0,1fr) 320px;grid-template-rows:auto 1fr;grid-template-areas:"ph hd pr" "ph fc pr";gap:0 28px;align-items:start}
-.ch.nopr{grid-template-columns:200px minmax(0,1fr);grid-template-areas:"ph hd" "ph fc"}
-.ch-ph{grid-area:ph;width:200px;height:200px;border-radius:16px;overflow:hidden;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:52px}.ch-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ch-hd{grid-area:hd;padding-top:4px}.ch-ey{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ch-hd h1{font-size:32px;line-height:1.15;margin:6px 0 12px}
+.co-v{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}.co-v.solo{grid-template-columns:minmax(0,380px);justify-content:center}.co-pg:has(.co-v.solo){max-width:380px}
+.ch{background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.ch-ph{width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:64px}.ch-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-ey{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ch-hd h1{font-size:26px;line-height:1.15;margin:4px 0 10px}
 .ch-ch{display:flex;flex-wrap:wrap;gap:6px}.ch-ch em{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px;background:var(--soft);color:var(--ink)}.ch-ch em.rk{background:var(--accent-soft);color:var(--accent-ink)}.ch-ch svg{width:14px;height:14px}
-.ch-fc{grid-area:fc;list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}.ch-fc li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--sub)}.ch-fc li svg{flex:none;color:var(--muted);margin-top:1px}.ch-fc a{color:var(--ink);font-weight:600;text-underline-offset:3px}
-.ch-pr{grid-area:pr;background:var(--bg);border-radius:16px;padding:18px}.cp-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.cp-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0}.cp-r+.cp-r{border-top:1px solid var(--line)}.cp-r span{font-size:14px;color:var(--sub)}.cp-r b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.cp-r small{font-size:13px;font-weight:500;color:var(--muted)}
-.ch-pr .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;height:48px;margin-top:10px}.ch-pr>.btn:first-child{margin-top:0}
+.ch-fc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.ch-fc li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--sub)}.ch-fc li svg{flex:none;color:var(--muted);margin-top:1px}.ch-fc a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.ch-pr{background:var(--bg);border-radius:16px;padding:16px}.cp-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cp-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0}.cp-r+.cp-r{border-top:1px solid var(--line)}.cp-r span{font-size:14px;color:var(--sub)}.cp-r b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.cp-r small{font-size:13px;font-weight:500;color:var(--muted)}
+.ch-pr .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;height:48px;margin-top:8px}.ch-pr>.btn:first-child{margin-top:0}
 .cp-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:8px}.cp-s a{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}.cp-s a:hover{color:var(--accent-ink)}
-.co-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}.co-2.one{grid-template-columns:minmax(0,1fr)}.co-2 .co-h{margin:0 0 12px}
-@media(max-width:1000px){.ch{grid-template-columns:160px minmax(0,1fr);grid-template-areas:"ph hd" "ph fc" "pr pr"}.ch-ph{width:160px;height:160px}.ch-pr{margin-top:20px}.co-2{grid-template-columns:1fr}}
-@media(max-width:640px){.ch,.ch.nopr{grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"ph hd" "fc fc" "pr pr";padding:16px;gap:0 14px;align-items:center}.ch-ph{width:84px;height:84px;border-radius:14px;font-size:26px}.ch-hd{padding:0}.ch-hd h1{font-size:22px;margin:2px 0 8px}.ch-ey{font-size:11px}.ch-ch em{font-size:12px;padding:4px 9px}.ch-fc{margin-top:16px}.ch-pr{margin-top:16px;padding:16px}}
+.co-2{display:flex;flex-direction:column;gap:28px;min-width:0}.co-2 .co-h{margin:0 0 12px}
+@media(max-width:860px){.co-v{grid-template-columns:1fr}.co-pg{max-width:480px}}
+@media(max-width:640px){.ch{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px;align-items:center}.ch-ph{width:84px;border-radius:14px;font-size:26px}.ch-hd h1{font-size:22px;margin:2px 0 8px}.ch-ey{font-size:11px}.ch-ch em{font-size:12px;padding:4px 9px}.ch-fc,.ch-pr{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1825,8 +1825,8 @@ function renderCoach(id){if(S.coaches===undefined){loadCoaches();return'<div cla
   const secs=[c.about?`<section><h2 class="co-h">О тренере</h2><div class="co-ab">${esc(c.about).replace(/\n/g,'<br>')}</div></section>`:'',
     st.length?`<section><h2 class="co-h">Воспитанники <span>${st.length}</span></h2><div class="co-st"><div class="co-sh"><span>Игрок</span><span>Матчи</span><span>Победы</span><span>%&nbsp;побед</span></div>${st.map(x=>`<div class="co-sr"><span class="co-sn"><i>${esc(ini(x.name))}</i><span><b>${esc(x.name)}</b><small>${esc([x.rank,x.city].filter(Boolean).join(' · '))}</small></span></span><span>${x.s.n||'—'}</span><span>${x.s.n?x.s.w:'—'}</span><span>${x.s.n?Math.round(x.s.w*100/x.s.n):'—'}</span></div>`).join('')}</div><p class="muted co-note">Матчи считаются по турнирам на kazbilliard.</p></section>`:''].filter(Boolean);
   return`<div class="co-pg"><a class="back co-back" href="#coaches"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все тренеры</a>
-  <div class="ch${side?'':' nopr'}"><i class="ch-ph">${coAv(c)}</i><div class="ch-hd"><span class="ch-ey">Тренер</span><h1>${esc(c.name)}</h1>${chips?`<div class="ch-ch">${chips}</div>`:''}</div>${facts?`<ul class="ch-fc">${facts}</ul>`:''}${side}</div>
-  ${secs.length?`<div class="co-2${secs.length===1?' one':''}">${secs.join('')}</div>`:''}</div>`}
+  <div class="co-v${secs.length?'':' solo'}"><div class="ch"><i class="ch-ph">${coAv(c)}</i><div class="ch-hd"><span class="ch-ey">Тренер</span><h1>${esc(c.name)}</h1>${chips?`<div class="ch-ch">${chips}</div>`:''}</div>${facts?`<ul class="ch-fc">${facts}</ul>`:''}${side}</div>
+  ${secs.length?`<div class="co-2">${secs.join('')}</div>`:''}</div></div>`}
 // порядок клубов: Chimba первым, дальше — кто раньше подключился
 const CHIMBA='2232f5f8-8bc4-4486-9187-def4c532a528';const clubOrd=a=>[...a].sort((x,y)=>(y.id===CHIMBA)-(x.id===CHIMBA)||String(x.created_at||'9').localeCompare(String(y.created_at||'9')));
 function renderClubs(){const all=clubOrd(S.clubs.filter(c=>c.name&&!testHidden(c.id)));const cities=[...new Set(all.map(c=>c.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
