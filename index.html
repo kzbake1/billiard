@@ -1174,6 +1174,14 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 .co-g .co-c{flex-direction:column;align-items:stretch;gap:14px;padding:14px 14px 18px}.co-g .co-c>svg{display:none}
 .co-g .co-ph{width:100%;height:auto;aspect-ratio:3/4;font-size:48px}.co-g .co-b{padding:0 4px}.co-g .co-pr{margin-top:6px}
 @media(max-width:640px){.co-g{grid-template-columns:1fr 1fr;gap:10px}.co-g .co-c{padding:10px 10px 14px;gap:10px;border-radius:16px}.co-g .co-ph{width:100%;height:auto;border-radius:12px;font-size:32px}.co-g .co-n{font-size:15px}.co-g .co-m{font-size:13px}.co-g .co-ch em{font-size:11px;padding:2px 7px}.co-g .co-pr{font-size:13px}}
+
+.co-v{grid-template-columns:300px minmax(0,640px);gap:20px}.co-v.solo{grid-template-columns:minmax(0,300px)}
+.co-v .ch{padding:16px;gap:14px}.co-v .ch-hd h1{font-size:22px;margin:3px 0 8px}.co-v .ch-ch em{font-size:12px;padding:4px 9px}.co-v .ch-fc{gap:6px}.co-v .ch-fc li{font-size:14px}
+.co-v .ch-pr{padding:14px}.co-v .cp-r{padding:8px 0}.co-v .cp-r b{font-size:15px}.co-v .cp-r span{font-size:13px}.co-v .cp-r small{font-size:12px}.co-v .cp-r{gap:6px}.co-note{font-size:12.5px;margin:-4px 0 10px}.co-v .ch-pr .btn{height:44px}.co-v .cp-s a{height:40px}
+.co-2{gap:22px}.co-2 .co-h{font-size:16px;margin:0 0 10px}.co-ab{padding:16px 20px;font-size:14.5px;line-height:1.55;border-radius:16px}
+.co-st{padding:2px 16px;border-radius:16px}.co-sh{padding:9px 0}.co-sr{padding:8px 0;font-size:14px}.co-sn{gap:10px}.co-sn i{width:32px;height:32px;font-size:12px}.co-sn small{font-size:12px}
+.co-sh,.co-sr{grid-template-columns:minmax(0,1fr) 56px 56px 60px}
+@media(max-width:860px){.co-v,.co-v.solo{grid-template-columns:minmax(0,480px)}}@media(max-width:640px){.co-v,.co-v.solo{grid-template-columns:1fr}.co-sh,.co-sr{grid-template-columns:minmax(0,1fr) 50px 52px 54px}}
 </style>
 </head>
 <body>
@@ -1828,7 +1836,7 @@ function renderCoach(id){if(S.coaches===undefined){loadCoaches();return'<div cla
   const side=prices||c.phone||soc?`<aside class="ch-pr">${prices?`<div class="cp-t">Стоимость занятий</div>${prices}`:''}${c.phone?`<a class="btn blue" href="${waLink(c.phone)}" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a>`:''}${soc?`<div class="cp-s">${soc}</div>`:''}</aside>`:'';
   const st=c.students.map(x=>({...x,s:ps[x.id]||{n:0,w:0}})).sort((a,b)=>b.s.n-a.s.n||a.name.localeCompare(b.name,'ru'));
   const secs=[c.about?`<section><h2 class="co-h">О тренере</h2><div class="co-ab">${esc(c.about).replace(/\n/g,'<br>')}</div></section>`:'',
-    st.length?`<section><h2 class="co-h">Воспитанники <span>${st.length}</span></h2><p class="muted co-note">В таблице только матчи турниров, которые прошли на kazbilliard. Игры на других турнирах сюда не входят.</p><div class="co-st"><div class="co-sh"><span>Игрок</span><span>Матчи</span><span>Победы</span><span>%&nbsp;побед</span></div>${st.map(x=>`<div class="co-sr"><span class="co-sn"><i>${esc(ini(x.name))}</i><span><b>${esc(x.name)}</b><small>${esc([x.rank,x.city].filter(Boolean).join(' · '))}</small></span></span><span>${x.s.n||'—'}</span><span>${x.s.n?x.s.w:'—'}</span><span>${x.s.n?Math.round(x.s.w*100/x.s.n):'—'}</span></div>`).join('')}</div></section>`:''].filter(Boolean);
+    st.length?`<section><h2 class="co-h">Воспитанники <span>${st.length}</span></h2><p class="muted co-note">В таблице только матчи турниров, которые прошли на kazbilliard. Игры на других турнирах сюда не входят.</p><div class="co-st"><div class="co-sh"><span>Игрок</span><span>Матчи</span><span>Победы</span><span>%&nbsp;побед</span></div>${st.map(x=>`<div class="co-sr"><span class="co-sn"><i>${esc(ini(x.name))}</i><span><b>${esc(x.name)}</b><small>${esc([x.rank==='б/р'?'':x.rank,x.city].filter(Boolean).join(' · '))}</small></span></span><span>${x.s.n||'—'}</span><span>${x.s.n?x.s.w:'—'}</span><span>${x.s.n?Math.round(x.s.w*100/x.s.n):'—'}</span></div>`).join('')}</div></section>`:''].filter(Boolean);
   return`<div class="co-pg"><a class="back co-back" href="#coaches"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все тренеры</a>
   <div class="co-v${secs.length?'':' solo'}"><div class="ch"><i class="ch-ph">${coAv(c)}</i><div class="ch-hd"><span class="ch-ey">Тренер</span><h1>${esc(c.name)}</h1>${chips?`<div class="ch-ch">${chips}</div>`:''}</div>${facts?`<ul class="ch-fc">${facts}</ul>`:''}${side}</div>
   ${secs.length?`<div class="co-2">${secs.join('')}</div>`:''}</div></div>`}
