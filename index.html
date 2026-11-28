@@ -1115,7 +1115,6 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 .rt-soon{background:#fff;border:1px solid var(--line);border-radius:14px;padding:40px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:560px;margin:0 auto}.rt-soon b{font-size:20px;font-weight:600}.rt-soon span{color:var(--muted);font-size:15px;line-height:1.5;margin-bottom:8px}.rt-ic{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:6px}.rt-ic svg{width:26px;height:26px}
 
 /* тренеры */
-body:has(.co-g),body:has(.co-pg){background:var(--bg-deep)}
 .co-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
 .co-c{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:16px;color:inherit;text-decoration:none;transition:transform .15s}
 .co-c:hover{transform:translateY(-2px)}.co-c>svg{flex:none;color:var(--muted)}
@@ -1155,6 +1154,21 @@ body:has(.co-g),body:has(.co-pg){background:var(--bg-deep)}
 .co-me{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--soft);border-radius:10px;padding:10px 12px}
 .co-sl>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.co-sl>div+div{border-top:1px solid var(--line)}.co-sl span{display:flex;flex-direction:column}
 @media(max-width:900px){.co-ed{grid-template-columns:1fr}}
+
+.co-pg{display:block;max-width:1120px;margin:0 auto}
+.ch{background:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:200px minmax(0,1fr) 320px;grid-template-rows:auto 1fr;grid-template-areas:"ph hd pr" "ph fc pr";gap:0 28px;align-items:start}
+.ch.nopr{grid-template-columns:200px minmax(0,1fr);grid-template-areas:"ph hd" "ph fc"}
+.ch-ph{grid-area:ph;width:200px;height:200px;border-radius:16px;overflow:hidden;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:52px}.ch-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-hd{grid-area:hd;padding-top:4px}.ch-ey{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ch-hd h1{font-size:32px;line-height:1.15;margin:6px 0 12px}
+.ch-ch{display:flex;flex-wrap:wrap;gap:6px}.ch-ch em{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px;background:var(--soft);color:var(--ink)}.ch-ch em.rk{background:var(--accent-soft);color:var(--accent-ink)}.ch-ch svg{width:14px;height:14px}
+.ch-fc{grid-area:fc;list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}.ch-fc li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--sub)}.ch-fc li svg{flex:none;color:var(--muted);margin-top:1px}.ch-fc a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.ch-pr{grid-area:pr;background:var(--bg);border-radius:16px;padding:18px}.cp-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cp-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0}.cp-r+.cp-r{border-top:1px solid var(--line)}.cp-r span{font-size:14px;color:var(--sub)}.cp-r b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.cp-r small{font-size:13px;font-weight:500;color:var(--muted)}
+.ch-pr .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;height:48px;margin-top:10px}.ch-pr>.btn:first-child{margin-top:0}
+.cp-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:8px}.cp-s a{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}.cp-s a:hover{color:var(--accent-ink)}
+.co-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}.co-2.one{grid-template-columns:minmax(0,1fr)}.co-2 .co-h{margin:0 0 12px}
+@media(max-width:1000px){.ch{grid-template-columns:160px minmax(0,1fr);grid-template-areas:"ph hd" "ph fc" "pr pr"}.ch-ph{width:160px;height:160px}.ch-pr{margin-top:20px}.co-2{grid-template-columns:1fr}}
+@media(max-width:640px){.ch,.ch.nopr{grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"ph hd" "fc fc" "pr pr";padding:16px;gap:0 14px;align-items:center}.ch-ph{width:84px;height:84px;border-radius:14px;font-size:26px}.ch-hd{padding:0}.ch-hd h1{font-size:22px;margin:2px 0 8px}.ch-ey{font-size:11px}.ch-ch em{font-size:12px;padding:4px 9px}.ch-fc{margin-top:16px}.ch-pr{margin-top:16px;padding:16px}}
 </style>
 </head>
 <body>
@@ -1799,17 +1813,20 @@ function renderCoaches(){if(S.coaches===undefined){loadCoaches();return`<div cla
   <div class="cl-cta"><div><b>Вы тренер?</b><span>Расскажите о себе и своих воспитанниках — добавим вашу карточку.</span></div><a class="btn light" href="https://wa.me/77764308322" target="_blank" rel="noopener">${IC.wa||''}Написать в WhatsApp</a></div>`}
 function renderCoach(id){if(S.coaches===undefined){loadCoaches();return'<div class="empty" role="status">Загружаем…</div>'}
   const c=S.coaches.find(x=>x.id===id);if(!c)return'<div class="empty">Тренер не найден. <a href="#coaches">Все тренеры</a></div>';
-  const ps=pStats();const cl=c.club_id?club(c.club_id):null;const own=c.player_id&&ps[c.player_id];
-  const li=(ic,t)=>`<li>${ic}<span>${t}</span></li>`;const fm=[c.ind?'Индивидуально':'',c.grp?'Группы':''].filter(Boolean).join(' · ');
-  const facts=[c.city?li(IC.pin,esc(c.city)):'',c.rank?li(CIC.award,esc(c.rank)):'',fm?li(CIC.user,fm):'',cl&&cl.name?li(CIC.store,`<a href="#c-${cl.id}">${esc(cl.name)}</a>`):'',c.disc.length?li(IC.target,c.disc.map(esc).join(', ')):'',c.students.length?li(CIC.cap,c.students.length+' '+plW(c.students.length,['воспитанник','воспитанника','воспитанников'])):'',own&&own.n?li(IC.trophy,`На kazbilliard: ${own.n} ${plW(own.n,['матч','матча','матчей'])} · ${Math.round(own.w*100/own.n)}% побед`):''].join('');
-  const prices=[c.ind&&c.p_ind?`<div><span>Персональная</span><b>${fMoney(c.p_ind)}<small>${c.unit==='курс'?' за курс':' / '+c.unit}</small></b></div>`:'',c.grp&&c.p_grp?`<div><span>Групповая</span><b>${fMoney(c.p_grp)}<small>${c.unit==='курс'?' за курс':' / '+c.unit}</small></b></div>`:''].join('');
-  const acts=c.phone||c.instagram||c.tiktok?`<div class="co-acts">${c.phone?`<a class="btn blue" href="${waLink(c.phone)}" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a>`:''}${c.instagram?`<a class="cc-i" href="${esc(instaLink(c.instagram))}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${IC.ig}</a>`:''}${c.tiktok?`<a class="cc-i" href="${esc(ttLink(c.tiktok))}" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">${IC.tt}</a>`:''}</div>`:'';
+  const ps=pStats();const cl=c.club_id?club(c.club_id):null;const own=c.player_id&&ps[c.player_id];const u=c.unit==='курс'?' за курс':' / '+c.unit;
+  const li=(ic,t)=>`<li>${ic}<span>${t}</span></li>`;
+  const chips=[c.rank?`<em class="rk">${CIC.award}${esc(c.rank)}</em>`:'',c.ind?'<em>Индивидуально</em>':'',c.grp?'<em>Группы</em>':''].join('');
+  const facts=[c.city?li(IC.pin,esc(c.city)):'',cl&&cl.name?li(CIC.store,`Клуб <a href="#c-${cl.id}">${esc(cl.name)}</a>`):'',c.disc.length?li(IC.target,c.disc.map(esc).join(', ')):'',c.students.length?li(CIC.cap,c.students.length+' '+plW(c.students.length,['воспитанник','воспитанника','воспитанников'])):'',own&&own.n?li(IC.trophy,`${own.n} ${plW(own.n,['матч','матча','матчей'])} на kazbilliard · ${Math.round(own.w*100/own.n)}% побед`):''].join('');
+  const pr=(l,v)=>`<div class="cp-r"><span>${l}</span><b>${fMoney(v)}<small>${u}</small></b></div>`;
+  const prices=(c.ind&&c.p_ind?pr('Персональная',c.p_ind):'')+(c.grp&&c.p_grp?pr('Групповая',c.p_grp):'');
+  const soc=(c.instagram?`<a href="${esc(instaLink(c.instagram))}" target="_blank" rel="noopener">${IC.ig}Instagram</a>`:'')+(c.tiktok?`<a href="${esc(ttLink(c.tiktok))}" target="_blank" rel="noopener">${IC.tt}TikTok</a>`:'');
+  const side=prices||c.phone||soc?`<aside class="ch-pr">${prices?`<div class="cp-t">Стоимость занятий</div>${prices}`:''}${c.phone?`<a class="btn blue" href="${waLink(c.phone)}" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a>`:''}${soc?`<div class="cp-s">${soc}</div>`:''}</aside>`:'';
   const st=c.students.map(x=>({...x,s:ps[x.id]||{n:0,w:0}})).sort((a,b)=>b.s.n-a.s.n||a.name.localeCompare(b.name,'ru'));
-  const tbl=st.length?`<div class="co-st"><div class="co-sh"><span>Игрок</span><span>Матчи</span><span>Победы</span><span>%&nbsp;побед</span></div>${st.map(x=>`<div class="co-sr"><span class="co-sn"><i>${esc(ini(x.name))}</i><span><b>${esc(x.name)}</b><small>${esc([x.rank,x.city].filter(Boolean).join(' · '))}</small></span></span><span>${x.s.n||'—'}</span><span>${x.s.n?x.s.w:'—'}</span><span>${x.s.n?Math.round(x.s.w*100/x.s.n):'—'}</span></div>`).join('')}</div><p class="muted co-note">Матчи считаются по турнирам на kazbilliard.</p>`:'<div class="panel empty">Воспитанники пока не добавлены</div>';
-  return`<a class="back co-back" href="#coaches"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все тренеры</a>
-  <div class="co-pg"><div class="co-l"><div class="co-card"><i class="co-big">${coAv(c)}</i><div class="co-inf"><h1>${esc(c.name)}</h1><ul class="co-f">${facts}</ul>${prices?`<div class="co-pp">${prices}</div>`:''}${acts}</div></div>
-  ${c.about?`<h2 class="co-h">О тренере</h2><div class="co-ab">${esc(c.about).replace(/\n/g,'<br>')}</div>`:''}</div>
-  <div class="co-r"><h2 class="co-h">Воспитанники${st.length?` <span>${st.length}</span>`:''}</h2>${tbl}</div></div>`}
+  const secs=[c.about?`<section><h2 class="co-h">О тренере</h2><div class="co-ab">${esc(c.about).replace(/\n/g,'<br>')}</div></section>`:'',
+    st.length?`<section><h2 class="co-h">Воспитанники <span>${st.length}</span></h2><div class="co-st"><div class="co-sh"><span>Игрок</span><span>Матчи</span><span>Победы</span><span>%&nbsp;побед</span></div>${st.map(x=>`<div class="co-sr"><span class="co-sn"><i>${esc(ini(x.name))}</i><span><b>${esc(x.name)}</b><small>${esc([x.rank,x.city].filter(Boolean).join(' · '))}</small></span></span><span>${x.s.n||'—'}</span><span>${x.s.n?x.s.w:'—'}</span><span>${x.s.n?Math.round(x.s.w*100/x.s.n):'—'}</span></div>`).join('')}</div><p class="muted co-note">Матчи считаются по турнирам на kazbilliard.</p></section>`:''].filter(Boolean);
+  return`<div class="co-pg"><a class="back co-back" href="#coaches"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все тренеры</a>
+  <div class="ch${side?'':' nopr'}"><i class="ch-ph">${coAv(c)}</i><div class="ch-hd"><span class="ch-ey">Тренер</span><h1>${esc(c.name)}</h1>${chips?`<div class="ch-ch">${chips}</div>`:''}</div>${facts?`<ul class="ch-fc">${facts}</ul>`:''}${side}</div>
+  ${secs.length?`<div class="co-2${secs.length===1?' one':''}">${secs.join('')}</div>`:''}</div>`}
 // порядок клубов: Chimba первым, дальше — кто раньше подключился
 const CHIMBA='2232f5f8-8bc4-4486-9187-def4c532a528';const clubOrd=a=>[...a].sort((x,y)=>(y.id===CHIMBA)-(x.id===CHIMBA)||String(x.created_at||'9').localeCompare(String(y.created_at||'9')));
 function renderClubs(){const all=clubOrd(S.clubs.filter(c=>c.name&&!testHidden(c.id)));const cities=[...new Set(all.map(c=>c.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
