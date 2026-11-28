@@ -82,6 +82,7 @@ h3{font-family:Inter,sans-serif;font-size:17px;margin:0 0 10px;font-weight:600;l
 .hrow{display:flex;align-items:center;gap:18px;padding:16px 20px;text-decoration:none;color:inherit}.hrow+.hrow{border-top:1px solid var(--line)}.hrow:hover{background:#F7F7F7}
 .hl-d{flex:0 0 40px;text-align:center}.hl-d b{display:block;font-size:22px;font-weight:500;line-height:1.1;letter-spacing:-.02em}.hl-d span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .hl-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-left:18px;border-left:1px solid var(--line)}.hl-m b{font-size:16px;font-weight:600;line-height:1.3}.hl-m span{font-size:13.5px;color:var(--muted)}
+.zt{position:relative}.bk-mid{position:absolute;left:0;height:1px;background:var(--line);pointer-events:none;z-index:-1}
 .hpr{display:flex;flex-direction:column;gap:5px;width:100%;max-width:230px}.hrow-o .hl-r:has(.hpr){align-self:stretch;justify-content:center;align-items:stretch}.hpr-b{height:6px;border-radius:999px;background:var(--soft);overflow:hidden}.hpr-b i{display:block;height:100%;background:var(--accent);border-radius:999px}.hpr-t{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 @media(max-width:760px){.hrow-o .hrow .hl-r:has(.hpr){flex:1 1 100%;margin-left:0;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left;padding-left:0}.hrow-o .hpr{width:100%;flex:0 0 100%;flex-direction:row;align-items:center;gap:10px}.hrow-o .hpr-b{flex:1}}
 .hl-r{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}.hl-r em{font-style:normal;font-size:14px;color:var(--ink)}.hl-r span{font-size:13px;color:var(--muted)}
@@ -1964,7 +1965,17 @@ function flow(T){const key=T.id+'|'+T.players.map(p=>p.id+(p.seat?':'+p.seat:'')
   return FLOW[T.id]={key,w,l,full:!b.all.some(m=>m.state==='bye')}}
 const UNI_X={};
 let ZTQ=0;function ztQ(){if(ZTQ)return;ZTQ=requestAnimationFrame(()=>{ZTQ=0;document.querySelectorAll('.zt').forEach(ztFit)})}
-function ztFit(e){const w=e.parentElement;if(!w||!w.classList.contains('uni-sz'))return;const z=+(String(e.style.transform).match(/scale\(([\d.]+)\)/)||[0,1])[1];w.style.width=e.offsetWidth*z+'px';w.style.height=e.offsetHeight*z+'px'}
+// тонкая линия ровно посередине сетки — делит верхнюю и нижнюю половины, доходит до колонки финала
+function midLine(e){let ln=e.querySelector(':scope>.bk-mid');const rs=[...e.querySelectorAll('.round')];const fin=rs[rs.length-1];
+  const card=fin&&fin.querySelectorAll('.slot').length===1&&fin.querySelector('.sw')&&fin.querySelector('.sw').firstElementChild;
+  if(rs.length<3||!card||!e.offsetWidth){if(ln)ln.remove();return}
+  const er=e.getBoundingClientRect(),z=er.width/e.offsetWidth||1,cr=card.getBoundingClientRect(),fr=fin.getBoundingClientRect();
+  if(!ln){ln=document.createElement('div');ln.className='bk-mid';ln.setAttribute('aria-hidden','true');e.prepend(ln)}
+  // середина — между верхней и нижней половиной первой колонки с чётным числом встреч (иначе — центр финала)
+  let y=cr.top+cr.height/2;const r0=rs.find(r=>r.querySelectorAll('.slot').length>=2&&r.querySelectorAll('.slot').length%2===0);
+  if(r0){const sl=[...r0.querySelectorAll('.slot')],h=sl.length/2,a=sl[h-1].getBoundingClientRect(),b2=sl[h].getBoundingClientRect();y=(a.bottom+b2.top)/2}
+  ln.style.top=Math.round((y-er.top)/z)+'px';ln.style.width=Math.max(0,Math.round((fr.left-er.left)/z)-6)+'px'}
+function ztFit(e){const w=e.parentElement;if(!w||!w.classList.contains('uni-sz'))return;midLine(e);const z=+(String(e.style.transform).match(/scale\(([\d.]+)\)/)||[0,1])[1];w.style.width=e.offsetWidth*z+'px';w.style.height=e.offsetHeight*z+'px'}
 function uniInit(){const el=document.querySelector('.uni');if(!el)return;el.querySelectorAll('.uni .bracket').forEach(bk=>{const rs=[...bk.children].filter(c=>c.classList.contains('round'));if(rs.length)bk.style.width=(rs.reduce((x,c)=>x+c.offsetWidth,0)+28*(rs.length-1))+'px'});el.querySelectorAll('.zt').forEach(ztFit);const k=el.dataset.id;if(UNI_X[k]==null){const ub=el.querySelector('.ub');UNI_X[k]=Math.max(0,ub.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft-130*ZOOM)}el.scrollLeft=UNI_X[k];el.onscroll=()=>{UNI_X[k]=el.scrollLeft}}
 function uniHTML(T,b){const f=flow(T);const L=b.lb.length;const pl=[];let p=b.K+1;for(let i=L-1;i>=0;i--){const n=b.lb[i].matches.length;pl[i]=n>1?p+'–'+(p+n-1):''+p;p+=n}
   const dests=new Set();b.wb.forEach((rd,i)=>{if(i>=1)rd.matches.forEach(m=>{if(f.l[m.no])dests.add(f.l[m.no])})});
