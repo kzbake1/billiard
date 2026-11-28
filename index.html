@@ -1147,7 +1147,7 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
  .co-st{padding:4px 14px}.co-sh,.co-sr{grid-template-columns:minmax(0,1fr) 52px 54px 56px;gap:4px;font-size:14px}.co-sh{font-size:11px}.co-sn i{display:none}.co-big:not(:has(img)){width:96px;height:96px;font-size:30px;aspect-ratio:auto}}
 
 .co-ed{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}.co-ed .panel{background:#fff;border-radius:16px;padding:22px}
-.co-ph-ed{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.co-ph-ed .co-ph{width:84px;height:112px}.co-ph-ed{display:flex;gap:16px;align-items:center;margin-bottom:18px}
 .co-dc{display:flex;flex-wrap:wrap;gap:0 18px}.co-dc label.chk{text-transform:none;letter-spacing:normal;font-size:14px;font-weight:400;color:var(--ink)}.co-dc .chk{margin:2px 0 8px}
 .co-prs{display:grid;grid-template-columns:1fr 1fr;gap:16px}.co-prs .chk{margin-bottom:8px}
 .co-pick{display:flex;flex-direction:column;gap:2px;margin-top:6px}.co-pick button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:var(--soft);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}.co-pick button:hover{background:var(--accent-soft)}.co-pick button span,.co-me span,.co-sl small{font-size:13px;color:var(--muted)}
@@ -1158,7 +1158,7 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 .co-pg{display:block}
 .co-v{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}.co-v.solo{grid-template-columns:minmax(0,340px)}
 .ch{background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px}
-.ch-ph{width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:64px}.ch-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-ph{width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:64px}.ch-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ch-ey{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ch-hd h1{font-size:26px;line-height:1.15;margin:4px 0 10px}
 .ch-ch{display:flex;flex-wrap:wrap;gap:6px}.ch-ch em{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px;background:var(--soft);color:var(--ink)}.ch-ch em.rk{background:var(--accent-soft);color:var(--accent-ink)}.ch-ch svg{width:14px;height:14px}
 .ch-fc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.ch-fc li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--sub)}.ch-fc li svg{flex:none;color:var(--muted);margin-top:1px}.ch-fc a{color:var(--ink);font-weight:600;text-underline-offset:3px}
@@ -1172,7 +1172,7 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 
 .co-g{grid-template-columns:repeat(auto-fill,minmax(230px,260px))}
 .co-g .co-c{flex-direction:column;align-items:stretch;gap:14px;padding:14px 14px 18px}.co-g .co-c>svg{display:none}
-.co-g .co-ph{width:100%;height:auto;aspect-ratio:1/1;font-size:48px}.co-g .co-b{padding:0 4px}.co-g .co-pr{margin-top:6px}
+.co-g .co-ph{width:100%;height:auto;aspect-ratio:3/4;font-size:48px}.co-g .co-b{padding:0 4px}.co-g .co-pr{margin-top:6px}
 @media(max-width:640px){.co-g{grid-template-columns:1fr 1fr;gap:10px}.co-g .co-c{padding:10px 10px 14px;gap:10px;border-radius:16px}.co-g .co-ph{width:100%;height:auto;border-radius:12px;font-size:32px}.co-g .co-n{font-size:15px}.co-g .co-m{font-size:13px}.co-g .co-ch em{font-size:11px;padding:2px 7px}.co-g .co-pr{font-size:13px}}
 </style>
 </head>
@@ -2796,7 +2796,7 @@ function adCoachEdit(id){if(!AD.coaches){adLoadCoaches();return'<div class="empt
   const cb=(k,t)=>`<label class="chk"><input type="checkbox" id="co-${k}" ${c[k]?'checked':''}><span>${t}</span></label>`;
   return`<div class="adm-h"><h1>${c._new?'Новый тренер':esc(c.name)}</h1><a class="btn ghost" href="#admin/coaches">К списку</a></div>
   <div class="co-ed">
-  <div class="panel"><div class="co-ph-ed"><i class="co-ph">${coAv(c)}</i><div><label class="btn ghost sm" style="cursor:pointer">${c.photo?'Заменить фото':'Загрузить фото'}<input type="file" accept="image/*" id="co-photo" hidden></label><p class="muted" style="font-size:13px;margin:6px 0 0">Квадратное фото, лицо по центру. JPG или PNG.</p></div></div>
+  <div class="panel"><div class="co-ph-ed"><i class="co-ph">${coAv(c)}</i><div><label class="btn ghost sm" style="cursor:pointer">${c.photo?'Заменить фото':'Загрузить фото'}<input type="file" accept="image/*" id="co-photo" hidden></label><p class="muted" style="font-size:13px;margin:6px 0 0">Портретное фото 3:4, над головой немного места. JPG или PNG.</p></div></div>
   <div class="field"><label>Фамилия и имя</label><input id="co-name" value="${esc(c.name)}" maxlength="80" placeholder="Например: Чимбаев Ернар"></div>
   <div class="field"><label>Игрок в базе <span class="muted">(для его статистики)</span></label>${me?`<div class="co-me"><b>${esc(coPName(me))}</b><span>${esc([me.rank,me.city].filter(Boolean).join(' · '))}</span><button class="lnk" data-act="coMe" data-id="">Отвязать</button></div>`:`<input id="co-pq" type="search" autocomplete="off" placeholder="Начните вводить фамилию"><div id="co-pr" class="co-pick"></div>`}</div>
   <div class="field"><label>Город</label>${citySel('co-city',c.city)}</div>
@@ -2825,7 +2825,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!AD.co)return;if(t.id=
 document.addEventListener('change',e=>{if(e.target.id==='co-photo')coPhoto(e.target)});
 async function coPhoto(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f||!sb||!AD.co)return;coCollect();toast('Загружаем фото…');
   try{const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Не удалось открыть картинку'));i.src=u});
-    const S2=640,cv=document.createElement('canvas');cv.width=cv.height=S2;const x=cv.getContext('2d');const k=Math.max(S2/img.width,S2/img.height),w=img.width*k,h=img.height*k;x.imageSmoothingQuality='high';x.drawImage(img,(S2-w)/2,(S2-h)/2,w,h);
+    const CW=600,CH=800,cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const x=cv.getContext('2d');const k=Math.max(CW/img.width,CH/img.height),w=img.width*k,h=img.height*k;x.imageSmoothingQuality='high';x.drawImage(img,(CW-w)/2,(CH-h)/2,w,h);
     const b=await new Promise((ok,no)=>cv.toBlob(z=>z?ok(z):no(new Error('Не удалось обработать картинку')),'image/webp',.88));
     const path=AD.co.id+'/photo.webp';const up=await sb.storage.from('coach-photo').upload(path,b,{upsert:true,contentType:'image/webp',cacheControl:'3600'});if(up.error)throw new Error('Не удалось загрузить');
     AD.co.photo=sb.storage.from('coach-photo').getPublicUrl(path).data.publicUrl+'?v='+Date.now();toast('Фото загружено — не забудьте сохранить');render()}catch(e){toast(e.message||'Не удалось загрузить')}}
