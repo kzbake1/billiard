@@ -1404,7 +1404,7 @@ function cleanData(v,k){
   if(typeof v!=='string')return v;
   if(SAFE_NUM.has(k)){const n=Number(v);return Number.isFinite(n)?n:0}
   if(k==='logo')return LOGO_RE.test(v)?v:'';
-  if(k==='photo')return PHOTO_RE.test(v)?v:'';
+  if(k==='photo')return PHOTO_RE.test(v)||/^\/img\/coach\/[a-z0-9]{1,12}\.webp$/.test(v)?v:'';
   if(SAFE_URL.has(k))return/^https?:\/\/[^\s"'<>`]+$/i.test(v)?v:'';
   if(k==='date'||k==='dateEnd')return/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
   if(k==='time')return/^\d{1,2}:\d{2}$/.test(v)?v:'';
