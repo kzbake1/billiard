@@ -1182,6 +1182,11 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 .co-st{padding:2px 16px;border-radius:16px}.co-sh{padding:9px 0}.co-sr{padding:8px 0;font-size:14px}.co-sn{gap:10px}.co-sn i{width:32px;height:32px;font-size:12px}.co-sn small{font-size:12px}
 .co-sh,.co-sr{grid-template-columns:minmax(0,1fr) 56px 56px 60px}
 @media(max-width:860px){.co-v,.co-v.solo{grid-template-columns:minmax(0,480px)}}@media(max-width:640px){.co-v,.co-v.solo{grid-template-columns:1fr}.co-sh,.co-sr{grid-template-columns:minmax(0,1fr) 50px 52px 54px}}
+
+.co-v .ch-ph{aspect-ratio:4/5}.co-v .ch-ph img{object-position:50% 0}.co-v .ch-hd h1{margin:0 0 8px}.co-v .ch{gap:12px}
+.cp-a{display:flex;gap:6px;margin-top:8px}.cp-a .btn{flex:1;margin:0!important;height:42px!important;min-width:0}.cp-a>a:not(.btn){flex:none;width:42px;height:42px;border-radius:12px;background:#fff;color:var(--ink);display:grid;place-items:center}.cp-a>a:not(.btn):hover{color:var(--accent-ink)}
+.co-v .ch-pr{padding:12px 14px 14px}.co-v .cp-r{padding:6px 0}
+@media(max-width:640px){.co-v .ch-ph{aspect-ratio:3/4}}
 </style>
 </head>
 <body>
@@ -1829,16 +1834,16 @@ function renderCoach(id){if(S.coaches===undefined){loadCoaches();return'<div cla
   const ps=pStats();const cl=c.club_id?club(c.club_id):null;const own=c.player_id&&ps[c.player_id];const u=c.unit==='курс'?' за курс':' / '+c.unit;
   const li=(ic,t)=>`<li>${ic}<span>${t}</span></li>`;
   const chips=[c.rank?`<em class="rk">${CIC.award}${esc(c.rank)}</em>`:'',c.ind?'<em>Индивидуально</em>':'',c.grp?'<em>Группы</em>':''].join('');
-  const facts=[c.city?li(IC.pin,esc(c.city)):'',cl&&cl.name?li(CIC.store,`Клуб <a href="#c-${cl.id}">${esc(cl.name)}</a>`):'',c.disc.length?li(IC.target,c.disc.map(esc).join(', ')):'',c.students.length?li(CIC.cap,c.students.length+' '+plW(c.students.length,['воспитанник','воспитанника','воспитанников'])):'',own&&own.n?li(IC.trophy,`${own.n} ${plW(own.n,['матч','матча','матчей'])} на kazbilliard · ${Math.round(own.w*100/own.n)}% побед`):''].join('');
+  const facts=[c.city||(cl&&cl.name)?li(IC.pin,[c.city?esc(c.city):'',cl&&cl.name?`клуб <a href="#c-${cl.id}">${esc(cl.name)}</a>`:''].filter(Boolean).join(' · ')):'',c.disc.length?li(IC.target,c.disc.map(esc).join(', ')):'',own&&own.n?li(IC.trophy,`${own.n} ${plW(own.n,['матч','матча','матчей'])} на kazbilliard · ${Math.round(own.w*100/own.n)}% побед`):''].join('');
   const pr=(l,v)=>`<div class="cp-r"><span>${l}</span><b>${fMoney(v)}<small>${u}</small></b></div>`;
   const prices=(c.ind&&c.p_ind?pr('Персональная',c.p_ind):'')+(c.grp&&c.p_grp?pr('Групповая',c.p_grp):'');
-  const soc=(c.instagram?`<a href="${esc(instaLink(c.instagram))}" target="_blank" rel="noopener">${IC.ig}Instagram</a>`:'')+(c.tiktok?`<a href="${esc(ttLink(c.tiktok))}" target="_blank" rel="noopener">${IC.tt}TikTok</a>`:'');
-  const side=prices||c.phone||soc?`<aside class="ch-pr">${prices?`<div class="cp-t">Стоимость занятий</div>${prices}`:''}${c.phone?`<a class="btn blue" href="${waLink(c.phone)}" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a>`:''}${soc?`<div class="cp-s">${soc}</div>`:''}</aside>`:'';
+  const soc=(c.instagram?`<a href="${esc(instaLink(c.instagram))}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${IC.ig}</a>`:'')+(c.tiktok?`<a href="${esc(ttLink(c.tiktok))}" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">${IC.tt}</a>`:'');
+  const side=prices||c.phone||soc?`<aside class="ch-pr">${prices?`<div class="cp-t">Стоимость занятий</div>${prices}`:''}${c.phone||soc?`<div class="cp-a">${c.phone?`<a class="btn blue" href="${waLink(c.phone)}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>`:''}${soc}</div>`:''}</aside>`:'';
   const st=c.students.map(x=>({...x,s:ps[x.id]||{n:0,w:0}})).sort((a,b)=>b.s.n-a.s.n||a.name.localeCompare(b.name,'ru'));
   const secs=[c.about?`<section><h2 class="co-h">О тренере</h2><div class="co-ab">${esc(c.about).replace(/\n/g,'<br>')}</div></section>`:'',
     st.length?`<section><h2 class="co-h">Воспитанники <span>${st.length}</span></h2><p class="muted co-note">В таблице только матчи турниров, которые прошли на kazbilliard. Игры на других турнирах сюда не входят.</p><div class="co-st"><div class="co-sh"><span>Игрок</span><span>Матчи</span><span>Победы</span><span>%&nbsp;побед</span></div>${st.map(x=>`<div class="co-sr"><span class="co-sn"><i>${esc(ini(x.name))}</i><span><b>${esc(x.name)}</b><small>${esc([x.rank==='б/р'?'':x.rank,x.city].filter(Boolean).join(' · '))}</small></span></span><span>${x.s.n||'—'}</span><span>${x.s.n?x.s.w:'—'}</span><span>${x.s.n?Math.round(x.s.w*100/x.s.n):'—'}</span></div>`).join('')}</div></section>`:''].filter(Boolean);
   return`<div class="co-pg"><a class="back co-back" href="#coaches"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все тренеры</a>
-  <div class="co-v${secs.length?'':' solo'}"><div class="ch"><i class="ch-ph">${coAv(c)}</i><div class="ch-hd"><span class="ch-ey">Тренер</span><h1>${esc(c.name)}</h1>${chips?`<div class="ch-ch">${chips}</div>`:''}</div>${facts?`<ul class="ch-fc">${facts}</ul>`:''}${side}</div>
+  <div class="co-v${secs.length?'':' solo'}"><div class="ch"><i class="ch-ph">${coAv(c)}</i><div class="ch-hd"><h1>${esc(c.name)}</h1>${chips?`<div class="ch-ch">${chips}</div>`:''}</div>${facts?`<ul class="ch-fc">${facts}</ul>`:''}${side}</div>
   ${secs.length?`<div class="co-2">${secs.join('')}</div>`:''}</div></div>`}
 // порядок клубов: Chimba первым, дальше — кто раньше подключился
 const CHIMBA='2232f5f8-8bc4-4486-9187-def4c532a528';const clubOrd=a=>[...a].sort((x,y)=>(y.id===CHIMBA)-(x.id===CHIMBA)||String(x.created_at||'9').localeCompare(String(y.created_at||'9')));
