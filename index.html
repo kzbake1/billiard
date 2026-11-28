@@ -1156,9 +1156,12 @@ const tpOf=(r,side)=>r&&r.tp&&(r.tp==='both'||r.tp===side);
 const scTxt=(r,side)=>r&&r.tp?(tpOf(r,side)?'<em class="tp">ТП</em>':''):(r?r['s'+side]:'');
 function nextPow2(n){let p=1;while(p<n)p*=2;return p}
 function seedOrder(N){let a=[1];while(a.length<N){const L=a.length*2,b=[];for(const x of a)b.push(x,L+1-x);a=b}return a}
+// посев как у Tournament Service (новые турниры, bv≥2): 1–16, 9–8, 5–12, 13–4, 3–14…
+function seedOrderTS(N){let a=[1];while(a.length<N){const L=a.length*2,b=[];a.forEach((x,i)=>i%2===0?b.push(x,L+1-x):b.push(L+1-x,x));a=b}return a}
+const sOrd=(N,ts)=>ts?seedOrderTS(N):seedOrder(N);
 // опоздавшие: игрок с seat встаёт в свободное место сетки (номер посева), остальные — по порядку списка
 function seatSlots(T){const base=T.players.filter(p=>!p.seat).map(p=>P(p.id));T.players.filter(p=>p.seat).forEach(p=>{base[p.seat-1]=P(p.id)});for(let i=0;i<base.length;i++)if(!base[i])base[i]=BYE;return base}
-function placeSeeds(slots){const N=nextPow2(Math.max(2,slots.length));return seedOrder(N).map(s=>slots[s-1]||BYE)}
+function placeSeeds(slots,ts){const N=nextPow2(Math.max(2,slots.length));return sOrd(N,ts).map(s=>slots[s-1]||BYE)}
 
 function mk(ctx,id,a,b,meta){
   const no=++ctx.no;const m={id,no,a,b,meta:meta||{}};
@@ -1186,10 +1189,19 @@ function buildSE(ctx,slots,prefix){
   return{rounds,champ:cur[0],third};
 }
 function playoffK(T,n){const N=nextPow2(Math.max(2,n));let K=T.playoff==null?0:T.playoff;if(K==='auto')K=N>=32?8:4;K=+K||0;while(K>N/2)K/=2;return K>=4?K:0}
+// разводка как у Tournament Service (сверено встреча за встречей 28.11.2026). Ключ: размер|выход в плей-офф|сжатая (24/48/12).
+// d[k] — в какую встречу нижней сетки падают проигравшие k-го круга верхней (индекс встречи верхней по порядку); p — кто из нижней сетки встречает i-го победителя верхней в плей-офф
+const TSMAP={'8|4|0':{d:{2:[1,0]},p:[0,1]},'16|4|1':{d:{2:[3,2,1,0],3:[0,1]},p:[1,0]},'16|4|0':{d:{2:[3,2,1,0],3:[0,1]},p:[1,0]},'16|8|0':{d:{2:[3,2,1,0]},p:[1,0,3,2]},
+ '32|4|1':{d:{2:[7,6,5,4,3,2,1,0],3:[1,0,3,2],4:[1,0]},p:[0,1]},'32|8|1':{d:{2:[7,6,5,4,3,2,1,0],3:[1,0,3,2]},p:[2,3,0,1]},'32|16|1':{d:{2:[7,6,5,4,3,2,1,0]},p:[3,2,1,0,7,6,5,4]},
+ '32|8|0':{d:{2:[7,6,5,4,3,2,1,0],3:[1,0,3,2]},p:[2,3,0,1]},'32|16|0':{d:{2:[7,6,5,4,3,2,1,0]},p:[3,2,1,0,7,6,5,4]},
+ '64|16|1':{d:{2:[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0],3:[3,2,1,0,7,6,5,4]},p:[4,5,6,7,0,1,2,3]},'64|8|0':{d:{2:[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0],3:[3,2,1,0,7,6,5,4],4:[2,3,0,1]},p:[3,2,1,0]},
+ '64|16|0':{d:{2:[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0],3:[3,2,1,0,7,6,5,4]},p:[4,5,6,7,0,1,2,3]},'64|32|0':{d:{2:[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0]},p:[7,6,5,4,3,2,1,0,15,14,13,12,11,10,9,8]},
+ '4|0|0':{d:{2:[0]}},'8|0|0':{d:{2:[1,0],3:[0]}},'16|0|0':{d:{2:[3,2,1,0],3:[0,1],4:[0]}},'32|0|0':{d:{2:[7,6,5,4,3,2,1,0],3:[1,0,3,2],4:[1,0],5:[0]}},
+ '64|0|0':{d:{2:[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0],3:[2,3,0,1,6,7,4,5],4:[0,1,2,3],5:[1,0],6:[0]}}};
 function buildDE(ctx,ids){
-  const slots=placeSeeds(seatSlots(ctx.T));const N=slots.length,R=Math.log2(N);const K=playoffK(ctx.T,ids.length);
+  const TSV=ctx.T.bv>=2;const slots=placeSeeds(seatSlots(ctx.T),TSV);const N=slots.length,R=Math.log2(N);const K=playoffK(ctx.T,ids.length);
   const Wr=K?R-Math.log2(K)+1:R;
-  const compact=N>=16&&ids.length<=N*3/4,sd=seedOrder(N),kept=[];
+  const compact=N>=16&&ids.length<=N*3/4,sd=sOrd(N,TSV),kept=[];const tsm=TSV?TSMAP[N+'|'+K+'|'+(compact?1:0)]:null;
   const wb=[],losers=[];let cur=slots;
   for(let r=1;r<=Wr;r++){const ms=[],nx=[],ls=[];
     for(let i=0;i<cur.length;i+=2){
@@ -1201,7 +1213,7 @@ function buildDE(ctx,ids){
     const run=(a,pairs)=>{lr++;const ms=[],nx=[];for(let i=0;i<pairs.length;i++){const m=mk(ctx,'l'+lr+'-'+i,pairs[i][0],pairs[i][1]);ms.push(m);nx.push(m.winner)}lb.push({title:'Раунд '+(lb.length+1),matches:ms});return nx};
     const pairUp=arr=>{const p=[];for(let i=0;i<arr.length;i+=2)p.push([arr[i],arr[i+1]]);return p};
     if(compact){lr=1;lc=kept}else lc=run(0,pairUp(losers[0]));
-    for(let k=2;k<=Wr;k++){const drop=losers[k-1].slice();if(k%2===0)drop.reverse();
+    for(let k=2;k<=Wr;k++){let drop=losers[k-1].slice();const tp=tsm&&tsm.d[k];if(tp&&tp.length===drop.length)drop=tp.map(j=>losers[k-1][j]);else if(k%2===0)drop.reverse();
       lc=run(0,lc.map((s,i)=>[s,drop[i]]));
       if(k<Wr)lc=run(0,pairUp(lc));}
     if(!K)lb[lb.length-1].title='Финал нижней';
@@ -1210,7 +1222,7 @@ function buildDE(ctx,ids){
   if(K){const h=K/2,sh=h/2;const ps=[];const T=ctx.T;
     const perm=T.draw&&Array.isArray(T.poPerm)&&T.poPerm.length===h?T.poPerm:null;
     // po2: с 28.11.2026 победители нижней сетки в плей-офф разводятся «через четверть» (как у Tournament Service): при 1/8 — №33→№44, №34→№43…; у старых турниров — прежняя схема
-    const xo=T.po2&&h>=8?h/2-1:1;for(let i=0;i<h;i++){ps.push(cur[i],T.draw?(perm?lc[perm[i]]:TBD('По жребию')):lc[h===2&&Wr%2===0?i:i^xo])}
+    const xo=T.po2&&h>=8?h/2-1:1,tp=tsm&&tsm.p&&tsm.p.length===h?tsm.p:null;for(let i=0;i<h;i++){ps.push(cur[i],T.draw?(perm?lc[perm[i]]:TBD('По жребию')):lc[tp?tp[i]:h===2&&Wr%2===0?i:i^xo])}
     const se=buildSE(ctx,ps,'p');if(T.stopAt&&+T.stopAt<K){const cut=Math.round(Math.log2(K/+T.stopAt));const rs=se.rounds.slice(0,cut);const drop=new Set(se.rounds.slice(cut).flatMap(r=>r.matches));if(se.third)drop.add(se.third);for(let i=ctx.all.length-1;i>=0;i--)if(drop.has(ctx.all[i]))ctx.all.splice(i,1);return{wb,lb,rounds:rs,champ:BYE,third:null,K,stop:true,q:rs[rs.length-1].matches.map(m=>m.winner),stopN:+T.stopAt,name:(compact?N*3/4:N)+'-'+K,draw:!!T.draw,drawn:!!perm,up:cur,low:lc}}return{wb,lb,rounds:se.rounds,champ:se.champ,third:se.third,K,name:(compact?N*3/4:N)+'-'+K,draw:!!T.draw,drawn:!!perm,up:cur,low:lc}}
   const wbChamp=cur[0],lbChamp=lc[0];
   const gf=mk(ctx,'gf',wbChamp,lbChamp);let final=gf,gf2=null;
@@ -1281,7 +1293,7 @@ function build(T){
   const ctx={T,no:0,all:[]};const out={all:ctx.all,match:!!T.match};
   if(T.status==='reg'){out.finished=false;return out}
   const ids=T.players.map(p=>p.id);
-  if(T.format==='se'){const se=buildSE(ctx,placeSeeds(seatSlots(T)),'s');out.rounds=se.rounds;out.champ=se.champ;out.third=se.third;out.finished=se.champ.t==='p'}
+  if(T.format==='se'){const se=buildSE(ctx,placeSeeds(seatSlots(T),T.bv>=2),'s');out.rounds=se.rounds;out.champ=se.champ;out.third=se.third;out.finished=se.champ.t==='p'}
   else if(T.format==='de'){Object.assign(out,buildDE(ctx,ids));out.finished=out.stop?(out.q||[...out.up,...out.low]).every(s=>s.t==='p'):out.K?out.champ.t==='p':out.final.winner.t==='p'}
   else if(T.format==='rr'){const g=buildRR(ctx,ids,'r');out.groups=[Object.assign({name:'Таблица'},g)];out.finished=g.complete}
   else{Object.assign(out,buildGP(ctx,T,ids));out.finished=out.champ.t==='p'}
@@ -1871,7 +1883,7 @@ function qLeft(t){const b=build(t);if(!b.stop||b.finished)return[];return b.all.
 function qSrc(T){return S.tournaments.filter(t=>t.id!==T.id&&t.clubId===T.clubId&&t.stopAt&&!t.parent&&!t.deleted&&t.status!=='reg'&&(stQuals(t).length||t.closed||qLeft(t).length<=4)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6)}
 function finQuals(T){const ids=[];stKids(T).forEach(t=>{const b=build(t);if(b.stop)[...b.up,...b.low].forEach(s=>{if(s.t==='p')ids.push(s.id)})});return ids.map(id=>T.players.find(p=>p.id===id)).filter(Boolean)}
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function kidT(T,x){return Object.assign({id:uid(),po2:1,parent:T.id,clubId:T.clubId,city:T.city,discipline:T.discipline,date:T.date,time:T.time||'',dateEnd:T.dateEnd||'',category:T.category,status:'live',results:{},applications:[],seedMode:'list',groups:{count:4,advance:2},drawn:true,createdAt:Date.now()},x)}
+function kidT(T,x){return Object.assign({id:uid(),po2:1,bv:2,parent:T.id,clubId:T.clubId,city:T.city,discipline:T.discipline,date:T.date,time:T.time||'',dateEnd:T.dateEnd||'',category:T.category,status:'live',results:{},applications:[],seedMode:'list',groups:{count:4,advance:2},drawn:true,createdAt:Date.now()},x)}
 const FREE={k:'',v:true};
 function hasFree(T){const k=T.id+'|'+RENDER_N;if(FREE.k!==k){const c=club(T.clubId);FREE.k=k;FREE.v=(c.tables||6)>blockedT(T).size}return FREE.v}
 function mCard(T,m,mk){
@@ -2876,7 +2888,7 @@ function addPlayer(T,c,first,last,birth,city,rank,x,pre){
   if(p){if(T.players.some(q=>q.id===p.id))return'Этот игрок уже в турнире';Object.assign(p,Object.fromEntries(Object.entries(x||{}).filter(([k,v])=>v)))}
   else{p=mkPlayer(first,last,birth,city,rank,x);c.roster=c.roster||[];c.roster.push(p)}
   T.players.push(pub(Object.assign({},p,{city:city||p.city,rank:rank||p.rank})));return''}
-function wizMake(status){if(subBlocked())return;const w=UI.wiz;const T={id:uid(),po2:1,title:w.title.trim(),clubId:S.session,city:w.city,discipline:w.disc,format:w.format,playoff:w.format==='de'?w.playoff:undefined,raceTo:/продолжением/i.test(w.disc||'')&&w.race<10?50:w.race,date:w.date,time:w.time||'',dateEnd:w.dateEnd&&w.dateEnd!==w.date?w.dateEnd:'',category:w.cat,link:normUrl(w.link),video:normUrl(w.video),pub:w.pub,orgName:(w.orgName||'').trim().slice(0,80),orgPhone:(w.orgPhone||'').trim().slice(0,30),status,players:w.players.map(pub),applications:[],results:{},seedMode:w.seed,groups:{count:w.gc,advance:w.ga},createdAt:Date.now()};if(w.match){T.match=true;T.format='se';T.raceTo=Math.max(1,Math.min(50,Math.round(+w.mRace||8)));if(w.autoTitle)T.autoTitle=true}else if(w.pair)T.pair=true;S.tournaments.unshift(T);UI.wiz=null;save();return T}
+function wizMake(status){if(subBlocked())return;const w=UI.wiz;const T={id:uid(),po2:1,bv:2,title:w.title.trim(),clubId:S.session,city:w.city,discipline:w.disc,format:w.format,playoff:w.format==='de'?w.playoff:undefined,raceTo:/продолжением/i.test(w.disc||'')&&w.race<10?50:w.race,date:w.date,time:w.time||'',dateEnd:w.dateEnd&&w.dateEnd!==w.date?w.dateEnd:'',category:w.cat,link:normUrl(w.link),video:normUrl(w.video),pub:w.pub,orgName:(w.orgName||'').trim().slice(0,80),orgPhone:(w.orgPhone||'').trim().slice(0,30),status,players:w.players.map(pub),applications:[],results:{},seedMode:w.seed,groups:{count:w.gc,advance:w.ga},createdAt:Date.now()};if(w.match){T.match=true;T.format='se';T.raceTo=Math.max(1,Math.min(50,Math.round(+w.mRace||8)));if(w.autoTitle)T.autoTitle=true}else if(w.pair)T.pair=true;S.tournaments.unshift(T);UI.wiz=null;save();return T}
 /* ============ pult ============ */
 function renderPult(T){
   const b=build(T);CUR={T,b};const c=club(T.clubId);const n=c.tables||6;
@@ -3408,7 +3420,7 @@ const A={
     const raceTo=Math.max(1,Math.floor(+g('f-race')||0));if(!raceTo){e.textContent='Укажите, до скольких побед игра';return}
     const format=document.querySelector('input[name=fmt]:checked').value;
     const gc=Math.max(2,Math.floor(+g('f-gc')||2)),ga=Math.max(1,Math.floor(+g('f-ga')||1));
-    const T={id:uid(),po2:1,title,clubId:S.session,city:g('f-city'),discipline:g('f-disc'),format,raceTo,date:g('f-date'),status:'reg',players:[],applications:[],results:{},seedMode:'list',groups:{count:gc,advance:ga},createdAt:Date.now()};
+    const T={id:uid(),po2:1,title,clubId:S.session,bv:2,city:g('f-city'),discipline:g('f-disc'),format,raceTo,date:g('f-date'),status:'reg',players:[],applications:[],results:{},seedMode:'list',groups:{count:gc,advance:ga},createdAt:Date.now()};
     S.tournaments.unshift(T);save();UI.tab[T.id]='people';go('t-'+T.id);toast('Турнир создан — добавьте игроков')},
   async addP(){const T=CUR.T,c=club(T.clubId);if(T.status!=='reg'){toast('Турнир уже идёт — состав менять нельзя');return}const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('np-err');
     const last=v('np-last'),first=v('np-first'),birth=v('np-birth'),y=+birth;
