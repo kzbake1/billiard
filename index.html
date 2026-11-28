@@ -1970,12 +1970,12 @@ let ZTQ=0;function ztQ(){if(ZTQ)return;ZTQ=requestAnimationFrame(()=>{ZTQ=0;docu
 function midLine(e){let ln=e.querySelector(':scope>.bk-mid');const rs=[...e.querySelectorAll('.round')];const fin=rs[rs.length-1];
   const card=fin&&fin.querySelectorAll('.slot').length===1&&fin.querySelector('.sw')&&fin.querySelector('.sw').firstElementChild;
   if(rs.length<3||!card||!e.offsetWidth){if(ln)ln.remove();return}
-  const er=e.getBoundingClientRect(),z=er.width/e.offsetWidth||1,cr=card.getBoundingClientRect(),fr=fin.getBoundingClientRect();
+  const er=e.getBoundingClientRect(),z=+(String(e.style.transform).match(/scale\(([\d.]+)\)/)||[0,1])[1]||1,cr=card.getBoundingClientRect(),fr=fin.getBoundingClientRect();
   if(!ln){ln=document.createElement('div');ln.className='bk-mid';ln.setAttribute('aria-hidden','true');e.prepend(ln)}
   // середина — между верхней и нижней половиной первой колонки с чётным числом встреч (иначе — центр финала)
-  let y=cr.top+cr.height/2;const r0=rs.find(r=>r.querySelectorAll('.slot').length>=2&&r.querySelectorAll('.slot').length%2===0);
-  if(r0){const sl=[...r0.querySelectorAll('.slot')],h=sl.length/2,a=sl[h-1].getBoundingClientRect(),b2=sl[h].getBoundingClientRect();y=(a.bottom+b2.top)/2}
-  ln.style.top=Math.round((y-er.top)/z)+'px';ln.style.width=Math.max(0,Math.round((fr.left-er.left)/z)-6)+'px'}
+  // на высоте входа в финал — чтобы линия продолжала отвод к карточке финала без ступеньки
+  const sr=fin.querySelector('.slot').getBoundingClientRect(),y=sr.top+sr.height/2;
+  ln.style.top=((y-er.top)/z-.5).toFixed(1)+'px';ln.style.width=Math.max(0,Math.round((cr.left-er.left)/z))+'px'}
 function ztFit(e){const w=e.parentElement;if(!w||!w.classList.contains('uni-sz'))return;midLine(e);const z=+(String(e.style.transform).match(/scale\(([\d.]+)\)/)||[0,1])[1];w.style.width=e.offsetWidth*z+'px';w.style.height=e.offsetHeight*z+'px'}
 function uniInit(){const el=document.querySelector('.uni');if(!el)return;el.querySelectorAll('.uni .bracket').forEach(bk=>{const rs=[...bk.children].filter(c=>c.classList.contains('round'));if(rs.length)bk.style.width=(rs.reduce((x,c)=>x+c.offsetWidth,0)+28*(rs.length-1))+'px'});el.querySelectorAll('.zt').forEach(ztFit);const k=el.dataset.id;if(UNI_X[k]==null){const ub=el.querySelector('.ub');UNI_X[k]=Math.max(0,ub.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft-130*ZOOM)}el.scrollLeft=UNI_X[k];el.onscroll=()=>{UNI_X[k]=el.scrollLeft}}
 function uniHTML(T,b){const f=flow(T);const L=b.lb.length;const pl=[];let p=b.K+1;for(let i=L-1;i>=0;i--){const n=b.lb[i].matches.length;pl[i]=n>1?p+'–'+(p+n-1):''+p;p+=n}
