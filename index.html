@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>kazbilliard — бильярдные турниры</title>
+<title>kazbilliard — бильярдные турниры Казахстана</title>
 <meta name="description" content="Первая казахстанская платформа бильярдных турниров: сетка, счёт и столы онлайн.">
 <meta property="og:title" content="kazbilliard — бильярдные турниры">
 <meta property="og:description" content="Первая казахстанская платформа бильярдных турниров: сетка, счёт и столы онлайн.">
@@ -13,12 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="kazbilliard — бильярдные турниры">
-<meta property="og:description" content="Первая казахстанская платформа бильярдных турниров: сетка, счёт и столы онлайн.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://kazbilliard.com/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Бильярдные турниры: сетки, счёт и столы в реальном времени.">
+<link rel="canonical" id="canon" href="https://kazbilliard.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -1662,13 +1657,26 @@ const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="c
 function addEyes(){document.querySelectorAll('input[type=password]:not([data-eye])').forEach(i=>{i.dataset.eye='1';const w=document.createElement('span');w.className='pw-w';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='pw-eye';b.setAttribute('aria-label','Показать пароль');b.innerHTML=EYE;b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const sh=i.type==='password';i.type=sh?'text':'password';b.innerHTML=sh?EYEOFF:EYE;b.setAttribute('aria-label',sh?'Скрыть пароль':'Показать пароль')});w.appendChild(b)})}
 function tabsIntoView(){const t=document.querySelector('.tabs .on');if(t&&t.parentElement.scrollWidth>t.parentElement.clientWidth){const p=t.parentElement;p.scrollLeft=Math.max(0,t.offsetLeft-p.clientWidth/2+t.offsetWidth/2)}}
 // адрес страницы турнира — kazbilliard.com/t/<id>: его можно скопировать из адресной строки, WhatsApp покажет карточку турнира
-function syncPath(){try{const h=location.hash.slice(1),pth=location.pathname;if(pth!=='/'&&!pth.startsWith('/t/'))return;
-  const m=/^t-([a-z0-9]+)$/.exec(h),want=m?'/t/'+m[1]:'/';if(pth!==want)history.replaceState(history.state,'',want+location.search+location.hash)}catch(e){}}
-(function(){try{const m=/^\/t\/([a-z0-9]+)\/?$/.exec(location.pathname);if(m&&!location.hash)history.replaceState(null,'','/t/'+m[1]+'#t-'+m[1]);syncPath()}catch(e){}})();
+const H2P=h=>{h=h||'home';let m;if(h==='home')return'/';if(h==='clubs'||h==='coaches'||h==='rating')return'/'+h;if(m=/^t-([a-z0-9]+)$/.exec(h))return'/t/'+m[1];if(m=/^c-([a-z0-9-]+)$/.exec(h))return'/club/'+m[1];if(m=/^co-([a-z0-9]+)$/.exec(h))return'/coach/'+m[1];return null};
+const P2H=p=>{p=p.replace(/\/$/,'')||'/';let m;if(p==='/')return'';if(p==='/clubs'||p==='/coaches'||p==='/rating')return p.slice(1);if(m=/^\/t\/([a-z0-9]+)$/.exec(p))return't-'+m[1];if(m=/^\/club\/([a-z0-9-]+)$/.exec(p))return'c-'+m[1];if(m=/^\/coach\/([a-z0-9]+)$/.exec(p))return'co-'+m[1];return null};
+function syncPath(){try{const h=location.hash.slice(1),pth=location.pathname;if(P2H(pth)===null)return;
+  const want=H2P(h)||'/';if(pth!==want)history.replaceState(history.state,'',want+location.search+location.hash)}catch(e){}}
+(function(){try{const h=P2H(location.pathname);if(h&&!location.hash)history.replaceState(null,'',location.pathname.replace(/\/$/,'')+'#'+h);syncPath()}catch(e){}})();
+const META0={t:'kazbilliard — бильярдные турниры Казахстана',d:'Первая казахстанская платформа бильярдных турниров: сетка, счёт и столы онлайн.'};
+(function(){try{if(!/^(www\.)?kazbilliard\.com$/.test(location.hostname)&&/^https?:$/.test(location.protocol)){const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}}catch(e){}})();
+function setMeta(h){try{let t='',d='';
+  if(h==='clubs'){t='Бильярдные клубы Казахстана';d='Бильярдные клубы Казахстана: адреса, телефоны, столы и ближайшие турниры.'}
+  else if(h==='coaches'){t='Тренеры по бильярду в Казахстане';d='Тренеры по бильярду в Казахстане: звания, стоимость занятий, воспитанники и контакты.'}
+  else if(h==='rating'){t='Рейтинг игроков в бильярд — Казахстан';d='Рейтинг игроков Казахстана по результатам рейтинговых турниров на kazbilliard.'}
+  else if(h.startsWith('c-')){const c=S.clubs.find(x=>x.id===h.slice(2));if(c&&c.name){t=`${c.name} — бильярдный клуб${c.city?', '+c.city:''}`;d=[`Бильярдный клуб ${c.name}`,[c.city,c.address].filter(Boolean).join(', '),c.tables?c.tables+' стол'+plural(c.tables):'','турниры и контакты'].filter(Boolean).join(' · ')}}
+  else if(h.startsWith('co-')){const c=(S.coaches||[]).find(x=>x.id===h.slice(3));if(c){t=`${c.name} — тренер по бильярду${c.city?', '+c.city:''}`;d=[`${c.name} — тренер по бильярду`,c.rank&&c.rank!=='б/р'?c.rank:'',c.city,'стоимость занятий, воспитанники и контакты'].filter(Boolean).join(' · ')}}
+  else if(h.startsWith('t-')){const T=tById(h.slice(2));if(T&&isPub(T)&&T.title){t=T.title;const c=club(T.clubId)||{};d=[c.name,T.date?fdate(T.date):'',T.discipline,'сетка, результаты и участники'].filter(Boolean).join(' · ')}}
+  document.title=t?t+' — kazbilliard':META0.t;const m=document.querySelector('meta[name=description]');if(m)m.setAttribute('content',d||META0.d);
+  const cn=document.getElementById('canon');if(cn)cn.setAttribute('href','https://kazbilliard.com'+(H2P(h)||'/'))}catch(e){}}
 // пока идёт заставка, ничего не рисуем поверх неё (реклама и галочки догружаются и зовут render раньше времени)
 let BOOTING=true;
 function render(){if(BOOTING)return;RENDER_N++;syncPath();setTimeout(()=>{tabsIntoView();addEyes();undoBar()},0);
-  const h=location.hash.slice(1)||'home';
+  const h=location.hash.slice(1)||'home';setMeta(h);
   const nav=document.getElementById('nav');
   const me=S.session?club(S.session):null;
   nav.innerHTML=`${me?`<div class="acc-w"><button class="acc" data-act="accMenu" aria-expanded="${UI.acc?'true':'false'}"><i class="${me.logo?'im':''}">${avHTML(me)}</i><span class="acc-t">${esc(me.name)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${UI.acc?`<div class="acc-dd"><a href="#cabinet" data-act="accGo" data-to="">Профиль клуба</a><button class="r" data-act="logout">Выйти</button></div>`:''}</div>`:`<a href="${S.admin?'#admin':'#cabinet'}" class="cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg><span>${S.admin?'Админ<span class="lg">истратор</span>':'Вход<span class="lg"> для клубов</span>'}</span></a>`}`;

@@ -43,6 +43,34 @@
       "destination": "/api/t?id=:id"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/robots"
+    },
+    {
+      "source": "/clubs",
+      "destination": "/api/page?k=clubs"
+    },
+    {
+      "source": "/coaches",
+      "destination": "/api/page?k=coaches"
+    },
+    {
+      "source": "/rating",
+      "destination": "/api/page?k=rating"
+    },
+    {
+      "source": "/club/:id",
+      "destination": "/api/page?k=club&id=:id"
+    },
+    {
+      "source": "/coach/:id",
+      "destination": "/api/page?k=coach&id=:id"
+    },
+    {
       "source": "/((?!api/|.*\\.).+)",
       "destination": "/index.html"
     }
@@ -52,6 +80,9 @@
       "includeFiles": "{og/**,logo-white.svg,pattern-blue.svg}"
     },
     "api/t.js": {
+      "includeFiles": "index.html"
+    },
+    "api/page.js": {
       "includeFiles": "index.html"
     }
   }
