@@ -1187,6 +1187,18 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 .cp-a{display:flex;gap:6px;margin-top:8px}.cp-a .btn{flex:1;margin:0!important;height:42px!important;min-width:0}.cp-a>a:not(.btn){flex:none;width:42px;height:42px;border-radius:12px;background:#fff;color:var(--ink);display:grid;place-items:center}.cp-a>a:not(.btn):hover{color:var(--accent-ink)}
 .co-v .ch-pr{padding:12px 14px 14px}.co-v .cp-r{padding:6px 0}
 @media(max-width:640px){.co-v .ch-ph{aspect-ratio:3/4}}
+
+.co-ab p{margin:0}.co-ab p+p{margin-top:8px}
+@media(max-width:640px){
+ .co-v .ch{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"ph hd" "ph fc" "pr pr";grid-template-rows:auto 1fr;gap:0 14px;padding:14px;align-items:start}
+ .co-v .ch-ph{grid-area:ph;width:96px;aspect-ratio:3/4;border-radius:12px}
+ .co-v .ch-hd{grid-area:hd;padding-top:2px}.co-v .ch-hd h1{font-size:20px;margin:0 0 8px}.co-v .ch-ch{gap:5px}.co-v .ch-ch em{font-size:11.5px;padding:3px 8px}
+ .co-v .ch-fc{grid-area:fc;margin-top:10px}.co-v .ch-fc li{font-size:13.5px;gap:6px}.co-v .ch-fc li svg{width:16px;height:16px}
+ .co-v .ch-pr{grid-area:pr;margin-top:14px;padding:12px 0 0;background:none;border-radius:0;border-top:1px solid var(--line)}
+ .co-v .cp-t{font-size:11px}.co-v .cp-r{padding:7px 0}.co-v .cp-r+.cp-r{border-top:0}.co-v .cp-r span{font-size:14px}.co-v .cp-r b{font-size:16px}
+ .cp-a{margin-top:10px;gap:8px}.cp-a .btn{height:48px!important}.cp-a>a:not(.btn){width:48px;height:48px;background:var(--soft)}
+ .co-2{gap:20px}.co-ab{padding:14px 16px;font-size:14px}.co-st{padding:2px 14px}
+}
 </style>
 </head>
 <body>
@@ -1840,7 +1852,7 @@ function renderCoach(id){if(S.coaches===undefined){loadCoaches();return'<div cla
   const soc=(c.instagram?`<a href="${esc(instaLink(c.instagram))}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${IC.ig}</a>`:'')+(c.tiktok?`<a href="${esc(ttLink(c.tiktok))}" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">${IC.tt}</a>`:'');
   const side=prices||c.phone||soc?`<aside class="ch-pr">${prices?`<div class="cp-t">Стоимость занятий</div>${prices}`:''}${c.phone||soc?`<div class="cp-a">${c.phone?`<a class="btn blue" href="${waLink(c.phone)}" target="_blank" rel="noopener">${IC.wa}WhatsApp</a>`:''}${soc}</div>`:''}</aside>`:'';
   const st=c.students.map(x=>({...x,s:ps[x.id]||{n:0,w:0}})).sort((a,b)=>b.s.n-a.s.n||a.name.localeCompare(b.name,'ru'));
-  const secs=[c.about?`<section><h2 class="co-h">О тренере</h2><div class="co-ab">${esc(c.about).replace(/\n/g,'<br>')}</div></section>`:'',
+  const secs=[c.about?`<section><h2 class="co-h">О тренере</h2><div class="co-ab">${esc(c.about).split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${x}</p>`).join('')}</div></section>`:'',
     st.length?`<section><h2 class="co-h">Воспитанники <span>${st.length}</span></h2><p class="muted co-note">В таблице только матчи турниров, которые прошли на kazbilliard. Игры на других турнирах сюда не входят.</p><div class="co-st"><div class="co-sh"><span>Игрок</span><span>Матчи</span><span>Победы</span><span>%&nbsp;побед</span></div>${st.map(x=>`<div class="co-sr"><span class="co-sn"><i>${esc(ini(x.name))}</i><span><b>${esc(x.name)}</b><small>${esc([x.rank==='б/р'?'':x.rank,x.city].filter(Boolean).join(' · '))}</small></span></span><span>${x.s.n||'—'}</span><span>${x.s.n?x.s.w:'—'}</span><span>${x.s.n?Math.round(x.s.w*100/x.s.n):'—'}</span></div>`).join('')}</div></section>`:''].filter(Boolean);
   return`<div class="co-pg"><a class="back co-back" href="#coaches"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все тренеры</a>
   <div class="co-v${secs.length?'':' solo'}"><div class="ch"><i class="ch-ph">${coAv(c)}</i><div class="ch-hd"><h1>${esc(c.name)}</h1>${chips?`<div class="ch-ch">${chips}</div>`:''}</div>${facts?`<ul class="ch-fc">${facts}</ul>`:''}${side}</div>
