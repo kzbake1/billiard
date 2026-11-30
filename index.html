@@ -3558,7 +3558,7 @@ function obsLinksHTML(T){const c=club(T.clubId);const n=c.tables||6;const map={}
     return`<div class="obs-r${live?' live':x?' on':''}"><div class="obs-hd"><b>${esc(tlabel(c,k))}</b>${x?`<span class="tpill ${live?'live':'call'}"><i></i>${live?'Идёт':'Вызваны'}</span>`:'<span class="tpill">Свободен</span>'}${x&&x.t.id!==T.id?`<span class="obs-o">${esc(x.t.title)}</span>`:''}</div>${x?`<div class="obs-ps">${pl(x.m.a,x.m.res.sa)}${pl(x.m.b,x.m.res.sb)}</div>`:''}<div class="obs-ac"><button class="btn sm obs-cp" data-act="obsCopy" data-t="${k}">${AIC.copy}Скопировать ссылку</button><a class="btn sm ghost" data-act="ext" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(obsMsg(c,k))}">${IC.wa}Отправить в WhatsApp</a></div></div>`}).join('')}</div></div>`}
 // «Матч завершён · Отменить» — 15 секунд после завершения, на любой вкладке турнира
 function undoBar(){let e=document.getElementById('ubar');if(!e){e=document.createElement('div');e.id='ubar';document.body.appendChild(e)}
-  const u=UI.undo,left=15000-(Date.now()-(UI.undoAt||0));const on=u&&left>0&&CUR&&CUR.T&&u.tid===CUR.T.id&&isOwner(CUR.T)&&location.hash.startsWith('#t-');
+  const u=UI.undo,left=15000-(Date.now()-(UI.undoAt||0));const on=false;
   e.innerHTML=on?`<div class="undo" role="status"><span>${esc(u.text)}</span><button class="btn light" data-act="undo">Отменить</button></div>`:'';
   clearTimeout(undoBar._t);if(on)undoBar._t=setTimeout(undoBar,left+50)}
 function refreshPult(){if(!UI.pm||!CUR||!document.getElementById('modal').classList.contains('open'))return;const m=CUR.b.all.find(x=>x.id===UI.pm);if(!m||m.state==='wait'){closeModal();return}
