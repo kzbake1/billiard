@@ -726,6 +726,15 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .np-pl{flex:none;width:32px;height:32px;border-radius:999px;background:var(--accent);color:#fff;display:grid;place-items:center}
 .np-pl svg{width:18px;height:18px}
 .np-sim{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:-4px 0 14px;display:flex;flex-direction:column;gap:8px}.np-sim>b{font-size:13px;font-weight:600;color:var(--accent-ink)}.np-sr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:8px;padding:8px 10px}.np-sr span{display:flex;flex-direction:column;min-width:0}.np-sr b{font-size:14px}.np-sr small{font-size:12.5px;color:var(--muted)}.np-sr em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.pm-more{margin-top:14px;border-top:1px solid var(--line)}
+.pm-more>summary{list-style:none;cursor:pointer;padding:12px 0 2px;font-size:14px;font-weight:600;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pm-more>summary::-webkit-details-marker{display:none}
+.pm-more>summary::before{content:'';width:7px;height:7px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-45deg);transition:transform .15s;flex:none;align-self:center;margin:0 4px 0 2px}
+.pm-more[open]>summary::before{transform:rotate(45deg)}
+.pm-more>summary span{font-weight:400;font-size:13px;color:var(--muted)}
+.pm-more[open]>summary span{display:none}
+.pm-more .pm-grid{border-top:0;margin-top:4px;padding-top:8px}
+
 .pop .mb-only{display:none}
 @media(max-width:640px){.pop .mb-only{display:flex}.tband .tabs .tb-ab:not(.on){display:none}
 .tband .tabs{-webkit-mask-image:none;mask-image:none;justify-content:space-between;gap:10px}
@@ -3413,7 +3422,8 @@ function pmFoHTML(T,m,r,off){const inp=k=>`<label><span>${esc(sname(pname(T,m[k]
 function pultHTML(T,m){const r=m.res||{};const c=club(T.clubId);const n=c.tables||6;const busy=blockedT(T,m.id);
   const stg=CUR&&CUR.b?stageMap(CUR.b)[m.id]:'';
   const fo=foT(T,m);const stg2=(stg||'')+(fo?(stg?' · ':'')+'фора '+fo.txt:'');
-  const head=chip=>`<div class="pm-h"><div class="pm-ti"><b>${mNo(T,m)}</b>${stg2?`<span>${esc(stg2)}</span>`:''}</div>${chip}<button class="x" data-act="close" aria-label="Закрыть">×</button></div>`;
+  const sub=[stg2,m.state==='live'&&r.table?'стол '+r.table:'',m.state==='live'?'до '+raceW(T,mrace(T,m)):''].filter(Boolean).join(' · ');
+  const head=chip=>`<div class="pm-h"><div class="pm-ti"><b>${mNo(T,m)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>${chip}<button class="x" data-act="close" aria-label="Закрыть">×</button></div>`;
   if(m.state==='done'){const w=r.sa>r.sb?m.a:m.b;return`<div class="pm">${head('<span class="pm-chip">завершён</span>')}<div class="pm-done"><b>${esc(pname(T,w))}${vfS(T,w)}</b><span class="sc">${Math.max(r.sa,r.sb)} : ${Math.min(r.sa,r.sb)}</span><span class="mut">стол №${r.table||'—'}${mdur(r)?' · '+mdur(r):''}</span></div><div class="pm-acts"><button class="btn blue" data-act="close">Готово</button><button class="btn ghost" data-act="undo">Отменить</button></div>${pmTools(T,m,false)}</div>`}
   const rdy=m.state==='ready';const free=Array.from({length:n},(_,i)=>i+1).filter(k=>!busy.has(k));const off=rdy||r.paused;const R=mrace(T,m);
   const BM=T.balls&&!isCont(T);
@@ -3423,11 +3433,8 @@ function pultHTML(T,m){const r=m.res||{};const c=club(T.clubId);const n=c.tables
   const tbl=opts.length?`<select id="pm-t" ${rdy?'':`data-act="pmTable" data-mid="${m.id}"`}>${opts.map(k=>`<option value="${k}" ${k===r.table?'selected':''}>№${k}${tvOf(T,k)?' · ТВ':''}</option>`).join('')}</select>`:'<b class="pm-v">все заняты</b>';
   const chip=rdy?'<span class="pm-chip ok">на очереди</span>':r.paused?'<span class="pm-chip">пауза</span>':'<span class="pm-chip live">● играют</span>';
   return`<div class="pm">${head(chip)}${row('a')}${row('b')}${isCont(T)?'':pmFrames(T,m,off,rdy)}${BM&&!rdy?pmFoHTML(T,m,r,off):''}
-  <div class="pm-grid"><label><span>Стол</span>${tbl}</label><label><span>${raceL(T)}</span><input id="pm-r" type="number" inputmode="numeric" min="1" max="${isCont(T)?999:25}" value="${R}" data-act="pmRace" data-mid="${m.id}"></label>
-  ${rdy?`<label style="grid-column:1/-1"><span>Трансляция встречи</span><input id="pm-vid" type="url" inputmode="url" placeholder="https://youtube.com/…"></label>`:`<label><span>Начало</span><input type="time" value="${hhmm(mstart(r))}" data-act="pmStart" data-mid="${m.id}"></label><label><span>Длительность</span><b class="pm-v">${mdur(r)}</b></label><label style="grid-column:1/-1"><span>Трансляция встречи</span><input type="url" inputmode="url" placeholder="https://youtube.com/…" value="${esc(r.video||'')}" data-act="pmVideo" data-mid="${m.id}"></label>`}</div>
-  ${rdy?`<label class="chk sm pm-ap"><input type="checkbox" data-act="autoPr" ${T.autoPrint?'checked':''}><span>Печатать протокол при начале</span></label>`:''}
-  <div class="pm-acts">${rdy?`<button class="btn blue" data-act="startM" data-mid="${m.id}" ${free.length?'':'disabled'}>Начать встречу</button>`:`<button class="btn ghost" data-act="pauseM" data-mid="${m.id}">${r.paused?'Продолжить':'Пауза'}</button><button class="btn blue" data-act="finishM" data-mid="${m.id}">Завершить встречу</button>`}</div>
-  ${pmTools(T,m,!rdy)}</div>`}
+  ${(()=>{const G=`<div class="pm-grid"><label><span>Стол</span>${tbl}</label><label><span>${raceL(T)}</span><input id="pm-r" type="number" inputmode="numeric" min="1" max="${isCont(T)?999:25}" value="${R}" data-act="pmRace" data-mid="${m.id}"></label>
+  ${rdy?`<label style="grid-column:1/-1"><span>Трансляция встречи</span><input id="pm-vid" type="url" inputmode="url" placeholder="https://youtube.com/…"></label>`:`<label><span>Начало</span><input type="time" value="${hhmm(mstart(r))}" data-act="pmStart" data-mid="${m.id}"></label><label><span>Длительность</span><b class="pm-v">${mdur(r)}</b></label><label style="grid-column:1/-1"><span>Трансляция встречи</span><input type="url" inputmode="url" placeholder="https://youtube.com/…" value="${esc(r.video||'')}" data-act="pmVideo" data-mid="${m.id}"></label>`}</div>`;const A=`<div class="pm-acts">${rdy?`<button class="btn blue" data-act="startM" data-mid="${m.id}" ${free.length?'':'disabled'}>Начать встречу</button>`:`<button class="btn ghost" data-act="pauseM" data-mid="${m.id}">${r.paused?'Продолжить':'Пауза'}</button><button class="btn blue" data-act="finishM" data-mid="${m.id}">Завершить встречу</button>`}</div>`;const X=pmTools(T,m,!rdy);if(rdy)return G+`${rdy?`<label class="chk sm pm-ap"><input type="checkbox" data-act="autoPr" ${T.autoPrint?'checked':''}><span>Печатать протокол при начале</span></label>`:''}`+A+X;const op=UI.pmMore||UI.pmConfirm===m.id||UI.tpM===m.id;return A+`<details class="pm-more" ${op?'open':''} ontoggle="UI.pmMore=this.open"><summary>Ещё<span>стол, время, трансляция, протокол, ТП</span></summary>`+G+X+`</details>`})()}</div>`}
 function printProtos(T,mids){const b=build(T);CUR={T,b};const ms=mids.map(id=>b.all.find(x=>x.id===id)).filter(Boolean);if(!ms.length)return;
   let box=document.getElementById('printbox');if(!box){box=document.createElement('div');box.id='printbox';document.body.appendChild(box)}
   box.innerHTML=ms.map((m,i)=>`<div style="${i<ms.length-1?'page-break-after:always;break-after:page':''}">${protoHTML(T,m)}</div>`).join('');document.body.classList.add('pp');
@@ -3572,7 +3579,7 @@ function prPromo(){if(!S.session)return'';const x=S.sub||{};
   return`<section class="pr-promo"><div><b>Есть промокод?</b><span>Введите его — скидка или бесплатные месяцы применятся к подписке вашего клуба.</span></div><div class="cpr-f"><input id="cpr-in" maxlength="24" autocomplete="off" placeholder="Промокод" style="text-transform:uppercase"><button class="btn blue" data-act="cprApply">Применить</button><div class="err" id="cpr-err"></div></div>${pend}</section>`}
 /* ============ modal ============ */
 function openModal(html){const m=document.getElementById('modal');m.innerHTML=`<div class="dlg">${html}</div>`;m.classList.add('open');setTimeout(addEyes,0)}
-function closeModal(){UI.pm=null;UI.pmRace=null;UI.pmConfirm=null;UI.tpM=null;UI.tpSel=null;const m=document.getElementById('modal');m.classList.remove('open');m.innerHTML=''}
+function closeModal(){UI.pmMore=false;UI.pm=null;UI.pmRace=null;UI.pmConfirm=null;UI.tpM=null;UI.tpSel=null;const m=document.getElementById('modal');m.classList.remove('open');m.innerHTML=''}
 function viewMatchHTML(T,b,m){const r=m.res||{};const c=club(T.clubId);const sm=stageMap(b);const fo0=foT(T,m);let stg=sm[m.id]||'';stg+=(fo0?(stg?' · ':'')+'фора '+fo0.txt:'');const d=m.state==='done',lv=m.state==='live';
   const pl=id=>T.players.find(p=>p.id===id)||{};const win=d&&m.winner&&m.winner.t==='p'&&r.tp!=='both'?m.winner.id:null;
   const chip=lv?'<span class="mv-chip live">● идёт</span>':d?'<span class="mv-chip">завершён</span>':m.state==='ready'?'<span class="mv-chip ok">на очереди</span>':'';
