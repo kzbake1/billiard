@@ -726,6 +726,25 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .np-pl{flex:none;width:32px;height:32px;border-radius:999px;background:var(--accent);color:#fff;display:grid;place-items:center}
 .np-pl svg{width:18px;height:18px}
 .np-sim{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:-4px 0 14px;display:flex;flex-direction:column;gap:8px}.np-sim>b{font-size:13px;font-weight:600;color:var(--accent-ink)}.np-sr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:8px;padding:8px 10px}.np-sr span{display:flex;flex-direction:column;min-width:0}.np-sr b{font-size:14px}.np-sr small{font-size:12.5px;color:var(--muted)}.np-sr em{font-style:normal;font-size:12.5px;color:var(--muted)}
+@media(max-width:640px){
+.dlg:has(.ed){display:flex;flex-direction:column}
+.ed{display:flex;flex-direction:column;flex:1 0 auto;min-height:100%}
+.ed .pm-acts{margin-top:auto!important}
+.ed .sch-x .fpills button{min-width:56px;min-height:44px}
+.ed .err:empty{display:none}
+.ed .sch-g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;gap:12px;margin-bottom:12px;align-items:end}
+.ed .sch-g .field{margin:0}
+.ed .sch-g select{height:48px}
+.ed .sch-g+.sch-g{grid-template-columns:1fr 1fr;justify-content:stretch}
+.ed>.chk{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;min-height:52px;font-size:15px}
+.ed .sch-sum{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:0 0 12px;font-size:14px;color:var(--ink)}
+.ed .sch-sh b{font-size:17px}
+.ed .sch-sh span{color:var(--accent-ink);font-weight:600}
+.ed .sch-x{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.ed .sch-x .chk.sm{color:var(--ink);font-size:15px;display:flex;align-items:center;gap:12px}
+.ed .ed-lock{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+}
+
 .pl-m{display:none}
 .prep-t .pn{display:none}.prep-t em span{color:inherit!important}
 footer:empty{display:none}
