@@ -799,11 +799,11 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .wz-more>summary::before{content:'';width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-45deg);transition:transform .15s;flex:none;align-self:center;margin:0 4px 0 2px}.wz-more[open]>summary::before{transform:rotate(45deg)}
 .wz-more>summary span{font-weight:400;font-size:13px;color:var(--muted)}.wz-more[open]>summary span{display:none}.wz-more[open]{padding-bottom:18px}
 .wz-dt{grid-template-columns:1fr 1fr!important}
-.wz input[type=date],.wz input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:flex;align-items:center;text-align:left}
-.wz input[type=date]::-webkit-date-and-time-value,.wz input[type=time]::-webkit-date-and-time-value{text-align:left}
-.wz .tm{position:relative}.wz .tm>span{display:none;position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
-.wz .tm.e>span{display:block}.wz .tm.e input:not(:focus){color:transparent}
-.wz .ov-w:empty{display:none}
+.wz input[type=date],.wz input[type=time],.ed input[type=date],.ed input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:flex;align-items:center;text-align:left}
+.wz input[type=date]::-webkit-date-and-time-value,.wz input[type=time]::-webkit-date-and-time-value,.ed input[type=date]::-webkit-date-and-time-value,.ed input[type=time]::-webkit-date-and-time-value{text-align:left}
+.wz .tm,.ed .tm{position:relative}.wz .tm>span,.ed .tm>span{display:none;position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.wz .tm.e>span,.ed .tm.e>span{display:block}.wz .tm.e input:not(:focus),.ed .tm.e input:not(:focus){color:transparent}
+.wz .ov-w:empty,.ed .ov-w:empty{display:none}
 .wz-more .wz-other{margin:16px 0 0;font-size:inherit;color:inherit}
 .wz-more .wz-other label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .wz-more .wz-other>div{display:flex;flex-wrap:wrap;gap:8px}
@@ -821,6 +821,34 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .wz .wz-more>summary{padding:16px 0}
 .wz .wz-more .wz-row2{gap:0}
 .wz .wz-acts{position:sticky;bottom:0;z-index:5;margin:8px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+}
+
+@media(max-width:640px){
+.th-row .th-info{background:none;padding:0!important;display:block;max-width:none;line-height:1.5;flex:1 1 100%;min-width:0}
+.th-row .th-info li{display:inline-block;white-space:nowrap;padding:0!important;border:0!important;font-size:15px}
+.th-row .th-info li>span{display:inline}
+.th-row .th-info li svg{display:none}
+.th-row .th-info li:not(:last-child)::after{content:'·';margin:0 6px 0 8px;color:var(--muted)}
+.th-hero .th-draft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:8px 12px;font-size:13px}
+.th-hero .th-draft>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.th-hero .th-draft .lnk{flex:none}
+.prep:not(.prep-m){position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:8px}
+.prep:not(.prep-m) .prep-t{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--muted)}
+.prep:not(.prep-m) .prep-t span{display:inline}
+.prep:not(.prep-m) .prep-t b{display:none}
+.prep:not(.prep-m) .prep-t .prep-s{margin:0}
+.prep:not(.prep-m) .prep-t .prep-s::before{content:'\00a0· '}
+body:has(.prep:not(.prep-m)){padding-bottom:124px}
+.svst{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
+#toast{bottom:auto!important;top:calc(10px + env(safe-area-inset-top))}
+#modal:has(.ed){padding:0;align-items:stretch}
+.dlg:has(.ed){max-width:none;max-height:none;height:100%;height:100dvh;border-radius:0;padding:0 16px;background:var(--bg)}
+.ed .pm-h{position:sticky;top:0;z-index:5;background:var(--bg);margin:0;padding:16px 0 12px}
+.ed .field input,.ed .field select{background:#fff;border-color:var(--line2)}
+.ed .wz-pub{margin:4px 0 12px}
+.ed .wz-more{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 12px}
+.ed .wz-more[open]{padding-bottom:16px}.ed .wz-more>summary{padding:16px 0}.ed .wz-more .wz-row2{gap:0}
+.ed .pm-acts{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);margin:8px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.ed .pm-acts .btn{flex:1;justify-content:center;min-height:48px}.ed .pm-acts .btn.ghost{flex:0 0 auto;min-width:120px}
 }
 
 
@@ -2021,7 +2049,7 @@ function renderT(T){
   <div class="th-main"><div class="th-l"><div class="th-over"><span class="dot ${st}"></span>${T.match&&st==='done'?'Завершена':ST_LABEL[st]}${T.match?'<i></i>Встреча':''}${T.pair?'<i></i>Парный':''}${T.category&&T.category!=='Клубный'?`<i></i>${esc(T.category)}`:''}${isPub(T)||isOwner(T)?'':'<i></i><span class="draft">черновик</span>'}</div><h1>${esc(T.title)}</h1>${rTag(T)?`<div class="th-rt">${rTag(T)}</div>`:''}${S.admin&&!T.parent?`<div class="th-rt"><button class="btn sm ghost" data-act="adRate" data-id="${T.id}">${RATED.has(T.id)?'Снять «Рейтинговый»':'Сделать рейтинговым'}</button></div>`:''}
   <div class="th-row"><ul class="th-info"><li>${IC.cal}<span>${facts[0]}</span></li>${c.name?`<li>${IC.pin}<span>${c.id?`<a class="th-cl" href="#c-${c.id}">${esc(c.name)}</a>`:esc(c.name)}</span></li>`:''}${facts[1]?`<li>${IC.net}<span>${facts[1]}</span></li>`:''}<li>${IC.target}<span>${esc(T.discipline||'')}${T.pair?' · парный':''}${T.match?' · до '+raceW(T,T.raceTo):''}</span></li>${b.stop&&b.finished?`<li>${IC.trophy}<span>Вышли в финал — ${stQuals(T).map(p=>esc(surname(p.name))).join(', ')}</span></li>`:champ?`<li>${IC.trophy}<span>Победитель — ${esc(champ)}</span></li>`:''}</ul>${side}</div>
   ${(()=>{const lv=b.all.filter(m=>m.state==='live'&&m.res&&m.res.video);const btn=lv.length===1?`<a class="btn sm tv" href="${esc(lv[0].res.video)}" target="_blank" rel="noopener">${IC.play}Смотреть трансляцию</a>`:lv.length>1?`<button class="btn sm tv" data-act="streams">${IC.play}Смотреть трансляцию · ${lv.length}</button>`:T.video?`<a class="btn sm tv" href="${esc(T.video)}" target="_blank" rel="noopener">${IC.play}Канал трансляций</a>`:'';const ph=T.status==='reg'&&!own&&(T.orgPhone||club(T.clubId).phone);const reg=ph?`<a class="btn sm th-reg" href="${waLink(ph)}?text=${encodeURIComponent(`Здравствуйте! Хочу записаться на турнир «${T.title}»${T.date?' ('+fdate(T.date)+')':''}. Фамилия и имя: `)}" target="_blank" rel="noopener">${IC.wa}Записаться на турнир</a>`:'';return btn||reg?`<div class="th-links">${reg}${btn}</div>`:''})()}
-  ${!isPub(T)&&own?`<div class="th-draft">Турнир не опубликован — его видите только вы. <button class="lnk" data-act="pubT">Опубликовать</button></div>`:''}
+  ${!isPub(T)&&own?`<div class="th-draft"><span>Черновик — виден только вам</span> <button class="lnk" data-act="pubT">Опубликовать</button></div>`:''}
 </div></div></div>
   ${tabs.length?`<div class="tabs">${tabs.map(t=>`<button class="${t[0]===tab?'on':''}" data-act="tab" data-id="${T.id}" data-tab="${t[0]}">${t[1]}${t[2]?`<span class="cnt">${t[2]}</span>`:''}</button>`).join('')}</div>`:''}</div>
   ${T.parent&&tById(T.parent)?`<div class="stg-bar">Этап турнира <a href="#t-${T.parent}">«${esc(tById(T.parent).title)}»</a></div>`:''}${own&&T.status==='reg'&&tab!=='about'?prepBar(T):''}${body}`;
@@ -2346,7 +2374,8 @@ function renderPairs(T,list0,own,ed){const c=club(T.clubId);
   <div class="panel"><h3>Из общей базы</h3><p class="muted" style="font-size:13px;margin:-6px 0 10px">Нажмите «В пару» — игрок встанет в первое свободное место.</p><input id="rs-q" class="search" style="width:100%;min-width:0" placeholder="Фамилия или имя"><div id="rs-list" class="mlist"></div></div>`;
   return`<div class="two">${list}<div>${side}</div></div>`}
 function prepBar(T){const n=T.players.length;const late=T.drawn&&T.players.some(p=>!p.no);
-  if(T.match)return`<div class="prep"><div class="prep-t"><b>Встреча один на один</b><span>${n<2?`<em>добавьте ${n?'второго игрока':'двух игроков'}</em>`:'игроки готовы'} · до ${raceW(T,T.raceTo)}</span>${n===2?`<div class="pm-fo"><b>Фора · до скольки шаров партия</b>${T.players.map(p=>`<label><span>${esc(sname(p.name))}</span><input type="number" inputmode="numeric" min="1" max="15" value="${(T.foP&&foOk(T.foP[p.id]))||FBX}" data-act="prepFo" data-pid="${p.id}"></label>`).join('')}</div>`:''}</div><div class="prep-a"><button class="btn blue" data-act="matchStart" ${n!==2?'disabled':''}>Начать встречу</button></div></div>`;
+  if(T.match)return`<div class="prep prep-m"><div class="prep-t"><b>Встреча один на один</b><span>${n<2?`<em>добавьте ${n?'второго игрока':'двух игроков'}</em>`:'игроки готовы'} · до ${raceW(T,T.raceTo)}</span>${n===2?`<div class="pm-fo"><b>Фора · до скольки шаров партия</b>${T.players.map(p=>`<label><span>${esc(sname(p.name))}</span><input type="number" inputmode="numeric" min="1" max="15" value="${(T.foP&&foOk(T.foP[p.id]))||FBX}" data-act="prepFo" data-pid="${p.id}"></label>`).join('')}</div>`:''}</div><div class="prep-a"><button class="btn blue" data-act="matchStart" ${n!==2?'disabled':''}>Начать встречу</button></div></div>`;
+  if(n<2)return'';
   return`<div class="prep"><div class="prep-t"><b>Подготовка</b><span>${T.pair?pairW(n):n+' участник'+plural(n)}${(T.judges||[]).length?' · судей '+(T.judges||[]).length:''}</span><span class="prep-s">${n<2?'Добавьте хотя бы двух участников':T.drawn?(late?'<em>Добавлены новые участники — проведите жеребьёвку заново</em>':'<i class="ok">✓</i> Жеребьёвка проведена'):'Сначала жеребьёвка, потом схема турнира'}</span></div>
   <div class="prep-a"><button class="btn ghost" data-act="drawOpen" ${n<2?'disabled':''}>${IC.dice}${T.drawn?'<span class="pw">Жеребьёвка заново</span><span class="pn">Жеребьёвка</span>':'Жеребьёвка'}</button><button class="btn blue" data-act="schOpen" ${n<2||!T.drawn||late?`disabled title="Сначала проведите жеребьёвку"`:''}>${IC.grid}<span class="pw">Задать схему турнира</span><span class="pn">Задать схему</span></button></div></div>`}
 function gridOpts(n){const N=nextPow2(Math.max(2,n)),o=[];[4,8,16].forEach(k=>{if(playoffK({playoff:k},n)===k)o.push(['de:'+k,deName(n,k)])});
@@ -3149,8 +3178,9 @@ function editTHTML(T){const pub=UI.ePub===undefined?isPub(T):UI.ePub;const kind=
   return`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>${T.match?'Изменить встречу':'Изменить турнир'}</b></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>${edTabs(T,'info')}
   <div class="field"><label>Название</label><input id="e-title" value="${esc(T.title)}"></div>
   <div class="field"><label>Дисциплина</label><select id="e-disc">${DISC.map(d=>`<option ${T.discipline===d?'selected':''}>${d}</option>`).join('')}</select></div>
-  <div class="wz-row2"><div class="field"><label>Дата</label><input id="e-date" type="date" value="${esc(T.date)}"></div><div class="field"><label>Время начала <small>необязательно</small></label><input id="e-time" type="time" value="${esc(T.time||'')}"></div></div>
+  <div class="wz-row2 wz-dt"><div class="field"><label>Дата</label><input id="e-date" type="date" value="${esc(T.date)}"></div><div class="field"><label>Время начала</label><div class="tm${T.time?'':' e'}"><input id="e-time" type="time" value="${esc(T.time||'')}" oninput="this.parentNode.classList.toggle('e',!this.value)"><span>--:--</span></div></div></div>
   <div class="ov-w" id="e-ov">${ovHTML(T.date,T.dateEnd,T.id)}</div>
+  <div class="wz-pub"><button class="pm-sw${pub?' on':''}" data-act="ePub" data-v="${pub?0:1}" role="switch" aria-checked="${!!pub}"><i></i>Показывать на сайте</button><span class="mut2">${pub?`Игроки видят ${kind} на сайте.`:`Черновик: ${kind} видите только вы.`}</span></div>
   <details class="wz-more" ${more?'open':''} ontoggle="UI.eMore=this.open"><summary>Дополнительно<span>категория, несколько дней, организатор, трансляция</span></summary>
     <div class="wz-row2"><div class="field"><label>Категория</label><select id="e-cat">${CATS.map(d=>`<option ${(T.category||'Клубный')===d?'selected':''}>${d}</option>`).join('')}</select></div><div class="field"><label>Дата окончания <small>если идёт несколько дней</small></label><input id="e-end" type="date" min="${esc(T.date)}" value="${esc(T.dateEnd||'')}"></div></div>
     <div class="wz-row2"><div class="field"><label>Организатор</label><input id="e-org" value="${esc(T.orgName||'')}" placeholder="Фамилия Имя"></div><div class="field"><label>Телефон / WhatsApp</label><input id="e-oph" type="tel" value="${esc(T.orgPhone||'')}" placeholder="+7 700 000 00 00"></div></div>
@@ -3158,7 +3188,6 @@ function editTHTML(T){const pub=UI.ePub===undefined?isPub(T):UI.ePub;const kind=
     <div class="field"><label>Канал трансляций <small>YouTube</small></label><input id="e-video" type="url" value="${esc(T.video||'')}" placeholder="https://youtube.com/@club"><p class="muted" style="font-size:13px;margin:6px 0 0">Ссылка на канал клуба. Трансляцию каждой встречи судья добавит в пульте матча.</p></div>
     <div class="field" style="margin-bottom:0"><label>ТВ-столы <small>столы с камерой</small></label><div id="e-tv">${(T.tv||[]).map(x=>tvRow(T,x)).join('')}</div><button class="lnk" style="font-size:14px;color:var(--accent-ink)" data-act="tvAdd">+ ТВ-стол</button><p class="muted" style="font-size:13px;margin:6px 0 0">У стола появится метка «ТВ». Все встречи за этим столом сами получат его трансляцию.</p></div>
   </details>
-  <div class="wz-pub"><button class="pm-sw${pub?' on':''}" data-act="ePub" data-v="${pub?0:1}" role="switch" aria-checked="${!!pub}"><i></i>Показывать на сайте</button><span class="mut2">${pub?`Игроки видят ${kind} на сайте.`:`Черновик: ${kind} видите только вы.`}</span></div>
   <div class="err" id="e-err"></div><div class="pm-acts"><button class="btn blue" data-act="saveT">Сохранить</button><button class="btn ghost" data-act="close">Отмена</button></div></div>`}
 const nmEq=(a,b)=>String(a||'').trim().toLowerCase().replace(/ё/g,'е')===String(b||'').trim().toLowerCase().replace(/ё/g,'е');
 // перед созданием игрока ищем его в общей базе: сначала в загруженном списке, потом на сервере (вдруг его только что внесли с другого устройства)
