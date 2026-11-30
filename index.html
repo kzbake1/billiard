@@ -1756,7 +1756,8 @@ const ST_LABEL={reg:'Скоро',live:'Идёт',done:'Завершён'};const 
 function pname(T,slot){if(slot.t==='p'){const p=T.players.find(p=>p.id===slot.id);return p?p.name:'?'}if(slot.t==='bye')return'—';return slot.label||'…'}
 
 document.addEventListener('focusin',e=>{const t=e.target;if(!t||!(t.id==='np-last'||t.id==='np-first')||innerWidth>640)return;const p=t.closest('.np-p');if(!p)return;setTimeout(()=>{const y=p.getBoundingClientRect().top+scrollY-8;if(Math.abs(y-scrollY)>4)scrollTo({top:y,behavior:'smooth'})},250)});
-function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),2000)}
+const TOAST_Q=/( в турнире| добавлен в турнир|^Участник зарегистрирован|^Пара зарегистрирована|^Жеребьёвка (проведена|сохранена|олимпийки проведена)|^Сетка построена|^Сетки по группам построены|^Финальная сетка собрана|^Турнир создан|^Турнир сохранён|^Встреча сохранена|^Турнир опубликован|^Сохранено|^Игрок сохранён|^Игрок добавлен и сохранён в базе|^Добавлено: \d+|^Даты сохранены|^Результат сохранён|^Встреча началась|^Матч начат за столом)$/;
+function toast(t){if(TOAST_Q.test(String(t))&&!/Уже в турнире/.test(t))return;const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),2000)}
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 
 /* ============ render: shell ============ */
