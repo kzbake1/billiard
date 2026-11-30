@@ -1753,14 +1753,14 @@ async function saveT1(T){const base=JSON.parse(SNAP.t[T.id]);const sent=tData(T)
     return r}
   return r}
 async function doSave(){
-  if(!S.session||!sb)return;const jobs=[];const me=S.clubs.find(c=>c.id===S.session);
+  if(!S.session||!sb)return;const jobs=[],flood=[];const me=S.clubs.find(c=>c.id===S.session);
   for(const T of S.tournaments){if(T.clubId!==S.session)continue;const j=jsq(tData(T));
-    if(SNAP.t[T.id]===undefined)jobs.push(sb.from('tournament').insert({id:T.id,club_id:T.clubId,data:Object.assign(tData(T),{_w:wTag(T.id),_v:APP_V})}).then(r=>{if(!r.error){SNAP.t[T.id]=j;SNAP.own[T.id]=1;OWN_TS[T.id]=Date.now()}return r}));
+    if(SNAP.t[T.id]===undefined)jobs.push(sb.from('tournament').insert({id:T.id,club_id:T.clubId,data:Object.assign(tData(T),{_w:wTag(T.id),_v:APP_V})}).then(r=>{if(!r.error){SNAP.t[T.id]=j;SNAP.own[T.id]=1;OWN_TS[T.id]=Date.now()}else if(/Слишком много турниров/.test(r.error.message||'')){flood.push(T.id);return{}}return r}));
     else if(SNAP.t[T.id]!==j)jobs.push(saveT1(T))}
   for(const id of Object.keys(SNAP.own)){if(!S.tournaments.some(t=>t.id===id))jobs.push(sb.from('tournament').update({deleted_at:new Date().toISOString()}).eq('id',id).then(r=>{if(!r.error){delete SNAP.own[id];delete SNAP.t[id]}return r}))}
   if(me){const cj=JSON.stringify([me.name,me.city,me.tables,me.address,me.phone,me.instagram,me.tiktok,me.logo,me.floors||[]]);if(SNAP.club!==cj)jobs.push(sb.from('club').update({name:me.name,city:me.city,tables:me.tables,floors:me.floors||[],address:me.address||'',phone:me.phone||'',instagram:me.instagram||'',tiktok:me.tiktok||'',logo:me.logo||''}).eq('id',me.id).then(r=>{if(!r.error)SNAP.club=cj;return r}));
     if(SNAP.players){const ch=(me.roster||[]).filter(p=>p&&p.id&&p.last&&p.first).map(p=>({id:p.id,data:pub(p)})).filter(x=>SNAP.players[x.id]!==JSON.stringify(x.data)&&!VF.has(x.id));if(ch.length)jobs.push(sb.from('player').upsert(ch,{onConflict:'id'}).then(r=>{if(!r.error)ch.forEach(x=>SNAP.players[x.id]=JSON.stringify(x.data));return r}))}}
-  const res=await Promise.all(jobs);if(res.some(r=>r&&r.error&&/old_client/.test(r.error.message||''))){staleReload();return}const authErr=res.some(r=>r&&r.error&&(r.status===401||r.status===403&&/jwt/i.test(r.error.message||'')||/jwt|token/i.test(r.error.message||'')));
+  const res=await Promise.all(jobs);if(flood.length){S.tournaments=S.tournaments.filter(t=>!flood.includes(t.id));pendSet();if(flood.some(id=>location.hash.indexOf(id)>0))go('cabinet');else render();setTimeout(()=>toast('Не сохранено: можно создать не больше 10 турниров за сутки. Нужно больше — напишите нам в WhatsApp'),60)}if(res.some(r=>r&&r.error&&/old_client/.test(r.error.message||''))){staleReload();return}const authErr=res.some(r=>r&&r.error&&(r.status===401||r.status===403&&/jwt/i.test(r.error.message||'')||/jwt|token/i.test(r.error.message||'')));
   if(authErr){svSet('auth');authLost();return}
   if(res.some(r=>r&&r.error)){console.error(res.filter(r=>r&&r.error).map(r=>r.error));svSet('fail')}else{svSet('ok');if(UI.relog){UI.relog=false;render()}}
 }
