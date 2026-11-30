@@ -776,6 +776,22 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .cb-b>h3+*:not(.cb-d),.cb-d+*{margin-top:16px}.cb-b .cb-fa{margin-top:16px}.cb-b>.cb-empty:first-child{margin-top:0}
 .cb-b .ch-now{border:1px solid var(--line);max-width:460px}.cb-b .ch-now .btn.blue{background:var(--accent);border-color:var(--accent);color:#fff}
 .cb-b .lgrow{margin:0}
+@media(max-width:640px){
+.np-p{padding:16px!important}
+.np-p h3{font-size:17px;margin:0 0 12px}
+.np-p .row2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+.np-p .row2>div:empty{display:none}
+.np-p .field{margin-bottom:10px}
+.np-p .field label small{display:none}
+.np-p .field input,.np-p .field select{min-height:44px}
+.np-p .np-more{margin:2px 0 12px}
+.np-p .np-more>summary{padding:10px 0}
+.np-p .np-more>summary span{display:none}
+.np-p .np-more[open]{padding-bottom:6px}
+.np-p [data-act=addP]{width:100%;min-height:48px;justify-content:center}
+.np-p .err:empty{display:none}
+}
+
 .cp-mb{display:none}
 .cn-l .tg{margin-left:8px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted);background:var(--soft,#F0F0F0);border-radius:999px;padding:2px 8px;text-transform:none}
 @media(max-width:640px){
@@ -2362,7 +2378,7 @@ function renderPeople(T,b){
      <button class="btn blue" data-act="lateFind">Найти место</button><div class="err" id="lt-err"></div></div>`;
     return`<div class="two">${list}<div>${lp}</div></div>`}
   const c=club(T.clubId);
-  const side=`<div class="panel" style="margin-bottom:14px"><h3>Новый участник</h3>
+  const side=`<div class="panel np-p" style="margin-bottom:14px"><h3>Новый участник</h3>
    <div class="row2"><div class="field"><label>Фамилия</label><input id="np-last" autocomplete="off"></div><div class="field"><label>Имя</label><input id="np-first" autocomplete="off"></div></div><div id="np-sim"></div>
    <details class="wz-more np-more" ${UI.npMore?'open':''} ontoggle="UI.npMore=this.open"><summary>Дополнительно<span>пол, год рождения, город, клуб, звание</span></summary>
    <div class="row2"><div class="field"><label>Пол</label><select id="np-sex"><option>М</option><option>Ж</option></select></div><div class="field"><label>Год рождения <small>необязательно</small></label><input id="np-birth" type="number" inputmode="numeric" min="1920" max="2025" placeholder="1990"></div></div>
