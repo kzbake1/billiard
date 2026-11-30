@@ -637,6 +637,7 @@ nav.main a{white-space:nowrap}
 /* столы — карточки (вариант A, 21.11.2026) */
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:150px;box-sizing:border-box;display:flex;flex-direction:column}
+.m-meta .m-tb{font-weight:600;color:var(--ink)}
 @media(max-width:640px){.lt-p .lt-go{width:100%;justify-content:center;min-height:48px;font-size:15px}.lt-p>p.muted{margin:-6px 0 12px!important}}
 @media(max-width:640px){.pm .pm-row.ed{display:grid!important;grid-template-columns:minmax(0,1fr) 64px!important;align-items:center;gap:12px;padding:8px 0!important;text-align:left}.pm .pm-row.ed .pm-n{text-align:left!important;font-size:16px;font-weight:600;justify-self:start}.pm .pm-row.ed .pm-s{width:64px!important;height:46px!important;justify-self:end;margin:0!important}.pm:has(.pm-row.ed) .pm-note{font-size:13px;margin:10px 0 0}}
 @media(max-width:640px){
@@ -2358,7 +2359,7 @@ function mCard(T,m,mk){
   const row=(s,sc)=>`<div class="row ${cls(s)}"${s.t==='p'?` data-pid="${s.id}"`:''}><span class="n">${s.t==='tbd'?'&nbsp;':s.t==='bye'?'—':esc(pname(T,s))}${vfS(T,s)}${fo&&s.t==='p'&&s.id===fo.id?`<i class="fb" title="Фора ${fo.n} шар${fo.n>1&&fo.n<5?'а':fo.n>4?'ов':''}">+${fo.n}</i>`:''}</span><span class="sc">${showSc?sc:''}</span></div>`;
   const tm=m.state==='done'&&r&&r.ts?new Date(r.ts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}):'';
   const st={live:m.res&&m.res.paused?'<span class="mst">пауза</span>':`<span class="mst live">● играют</span>`,ready:hasFree(T)?'<span class="mst ok">● на очереди</span>':'<span class="mst">ждут стола</span>',bye:''}[m.state]||'';
-  const rcls=m.state==='ready'&&!hasFree(T)?' nofree':'';return`<div class="mw" data-no="${m.no}"><div class="m-meta"><span>${mk?`<b class="mk ${mk.c}">${mk.n}</b>`:'№'+m.no}${m.state==='live'&&r&&r.table?' · стол '+r.table+(tvOf(T,r.table)?' · ТВ':''):''}${r&&r.video&&(m.state==='live'||m.state==='done')?`<a class="m-tv" href="${esc(r.video)}" target="_blank" rel="noopener" data-act="ext" title="${m.state==='live'?'Смотреть трансляцию':'Запись встречи'}" aria-label="Трансляция">${IC.play}</a>`:''}</span>${st}</div><div class="m s-${m.state}${rcls}" data-act="match" data-mid="${m.id}">${row(m.a,scTxt(r,'a'))}${row(m.b,scTxt(r,'b'))}</div></div>`;
+  const rcls=m.state==='ready'&&!hasFree(T)?' nofree':'';return`<div class="mw" data-no="${m.no}"><div class="m-meta"><span>${mk?`<b class="mk ${mk.c}">${mk.n}</b>`:'№'+m.no}${m.state==='live'&&r&&r.table?' · <b class="m-tb">стол '+r.table+'</b>'+(tvOf(T,r.table)?' · ТВ':''):''}${r&&r.video&&(m.state==='live'||m.state==='done')?`<a class="m-tv" href="${esc(r.video)}" target="_blank" rel="noopener" data-act="ext" title="${m.state==='live'?'Смотреть трансляцию':'Запись встречи'}" aria-label="Трансляция">${IC.play}</a>`:''}</span>${st}</div><div class="m s-${m.state}${rcls}" data-act="match" data-mid="${m.id}">${row(m.a,scTxt(r,'a'))}${row(m.b,scTxt(r,'b'))}</div></div>`;
 }
 function bracketHTML(T,rounds,opt){opt=opt||{};
   const rs=rounds.map((rd,i)=>{const n=rd.matches.length,nx=rounds[i+1]?rounds[i+1].matches.length:0;const join=!!nx&&n===nx*2;const step=join?2:1;const groups=[];
