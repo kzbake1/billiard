@@ -726,6 +726,31 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .np-pl{flex:none;width:32px;height:32px;border-radius:999px;background:var(--accent);color:#fff;display:grid;place-items:center}
 .np-pl svg{width:18px;height:18px}
 .np-sim{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:-4px 0 14px;display:flex;flex-direction:column;gap:8px}.np-sim>b{font-size:13px;font-weight:600;color:var(--accent-ink)}.np-sr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:8px;padding:8px 10px}.np-sr span{display:flex;flex-direction:column;min-width:0}.np-sr b{font-size:14px}.np-sr small{font-size:12.5px;color:var(--muted)}.np-sr em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.th-ds{display:none}
+@media(max-width:640px){
+.th-ds{display:block;font-size:14px;color:var(--sub);margin-top:4px}.th-ds:empty{display:none}
+.th-row .th-info li.th-dl{display:none!important}
+.th-row .th-info{gap:6px!important}
+.th-row .th-info li{padding:6px 10px!important;font-size:13px!important;gap:5px!important}
+.th-row .th-info li svg{width:15px;height:15px}
+}
+
+@media(max-width:640px){
+#modal:has(.pm){padding:0!important;align-items:flex-end!important}
+#modal:has(.pm) .dlg{max-width:none;width:100%;max-height:92vh;max-height:92dvh;border-radius:16px 16px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))!important}
+.pm .pm-h{margin-bottom:8px}
+.pm .pm-row{padding:8px 0}
+.pm .pm-n{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm:has(.pm-chip.ok) .pm-row{grid-template-columns:minmax(0,1fr)!important;padding:6px 0}
+.pm:has(.pm-chip.ok) .pm-row>button,.pm:has(.pm-chip.ok) .pm-row>input,.pm:has(.pm-chip.ok) .pm-row>.pm-bn{display:none}
+.pm:has(.pm-chip.ok) .pm-n{font-size:17px;font-weight:600}
+.pm .pm-grid{gap:10px 12px;padding-top:12px;margin-top:6px}
+.pm .pm-grid select,.pm .pm-grid input{height:44px;font-size:16px}
+.pm .pm-acts{margin-top:14px}
+.pm .pm-acts .btn{min-height:48px}
+.pm .pm-tools{margin-top:12px;padding-top:12px;gap:16px;flex-wrap:wrap}
+}
+
 @media(max-width:640px){
 .th-row:has(.th-prog) .th-info{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px!important;flex:1 1 100%}
 .th-row:has(.th-prog) .th-info::-webkit-scrollbar{display:none}
@@ -2156,8 +2181,8 @@ function renderT(T){
   const lvN=b.all.filter(m=>m.state==='live').length,pcT=tot?Math.round(done*100/tot):0;
   const side=!T.match&&!T.stages&&T.status!=='reg'&&tot?`<div class="th-prog"><div class="tp-h"><span>${b.finished?'Турнир завершён':'Ход турнира'}</span><b>${pcT}%</b></div><div class="hpr-b"><i style="width:${pcT}%"></i></div><ul class="tp-s"><li><b>${done}</b><span>сыграно из ${tot}</span></li>${b.finished?'':`<li><b>${lvN}</b><span>играют сейчас</span></li>`}<li><b>${n}</b><span>${pw}</span></li></ul></div>`:'';
   return`<div class="tband"><div class="th-hero"><div class="th-top"><a class="back" href="#${T.parent?'t-'+T.parent:'home'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${T.parent?'Все этапы':T.match?'На главную':'Все турниры'}</a><div class="th-act">${own&&UI.confirm===cdel?`<span class="muted" style="font-size:13px">${T.match?'Удалить встречу?':'Удалить турнир?'}</span><button class="btn sm red" data-act="delT" data-id="${T.id}">Да, удалить</button><button class="btn sm ghost" data-act="cancelConfirm">Нет</button>`:`${own?`<button class="btn sm ghost th-ed" data-act="editT">${IC.edit}<span>Изменить</span></button>`:''}<div class="tmenu"><button class="dots" data-act="tmenu" aria-label="Действия" title="Действия"><i></i><i></i><i></i></button>${UI.tmenu===T.id&&T.match?`<div class="pop"><button data-act="shareT">${IC.share}<span>Поделиться ссылкой</span></button>${own?`<button class="del" data-act="askDel" data-id="${T.id}">${IC.del}<span>Удалить встречу</span></button>`:''}</div>`:UI.tmenu===T.id?`<div class="pop">${own?`<button data-act="shareT">${IC.share}<span>Поделиться</span></button><button data-act="xlsT">${IC.xls}<span>Скачать в Excel</span></button>`:''}<a href="#g-${T.id}" target="_blank" rel="noopener">${IC.open}<span>Открыть только сетку</span></a>${own?`<button class="del" data-act="askDel" data-id="${T.id}">${IC.del}<span>Удалить турнир</span></button>`:''}</div>`:''}</div>`}</div></div>
-  <div class="th-main"><div class="th-l"><div class="th-over"><span class="dot ${st}"></span>${T.match&&st==='done'?'Завершена':ST_LABEL[st]}${T.match?'<i></i>Встреча':''}${T.pair?'<i></i>Парный':''}${T.category&&T.category!=='Клубный'?`<i></i>${esc(T.category)}`:''}${isPub(T)||isOwner(T)?'':'<i></i><span class="draft">черновик</span>'}</div><h1>${esc(T.title)}</h1>${rTag(T)?`<div class="th-rt">${rTag(T)}</div>`:''}${S.admin&&!T.parent?`<div class="th-rt"><button class="btn sm ghost" data-act="adRate" data-id="${T.id}">${RATED.has(T.id)?'Снять «Рейтинговый»':'Сделать рейтинговым'}</button></div>`:''}
-  <div class="th-row"><ul class="th-info"><li>${IC.cal}<span>${facts[0]}</span></li>${c.name?`<li>${IC.pin}<span>${c.id?`<a class="th-cl" href="#c-${c.id}">${esc(c.name)}</a>`:esc(c.name)}</span></li>`:''}${facts[1]?`<li>${IC.net}<span>${facts[1]}</span></li>`:''}<li>${IC.target}<span>${esc(T.discipline||'')}${T.pair?' · парный':''}${T.match?' · до '+raceW(T,T.raceTo):''}</span></li>${b.stop&&b.finished?`<li>${IC.trophy}<span>Вышли в финал — ${stQuals(T).map(p=>esc(surname(p.name))).join(', ')}</span></li>`:champ?`<li>${IC.trophy}<span>Победитель — ${esc(champ)}</span></li>`:''}</ul>${side}</div>
+  <div class="th-main"><div class="th-l"><div class="th-over"><span class="dot ${st}"></span>${T.match&&st==='done'?'Завершена':ST_LABEL[st]}${T.match?'<i></i>Встреча':''}${T.pair?'<i></i>Парный':''}${T.category&&T.category!=='Клубный'?`<i></i>${esc(T.category)}`:''}${isPub(T)||isOwner(T)?'':'<i></i><span class="draft">черновик</span>'}</div><h1>${esc(T.title)}</h1><div class="th-ds">${esc(T.discipline||'')}${T.pair?' · парный':''}${T.match?' · до '+raceW(T,T.raceTo):''}</div>${rTag(T)?`<div class="th-rt">${rTag(T)}</div>`:''}${S.admin&&!T.parent?`<div class="th-rt"><button class="btn sm ghost" data-act="adRate" data-id="${T.id}">${RATED.has(T.id)?'Снять «Рейтинговый»':'Сделать рейтинговым'}</button></div>`:''}
+  <div class="th-row"><ul class="th-info"><li>${IC.cal}<span>${facts[0]}</span></li>${c.name?`<li>${IC.pin}<span>${c.id?`<a class="th-cl" href="#c-${c.id}">${esc(c.name)}</a>`:esc(c.name)}</span></li>`:''}${facts[1]?`<li>${IC.net}<span>${facts[1]}</span></li>`:''}<li class="th-dl">${IC.target}<span>${esc(T.discipline||'')}${T.pair?' · парный':''}${T.match?' · до '+raceW(T,T.raceTo):''}</span></li>${b.stop&&b.finished?`<li>${IC.trophy}<span>Вышли в финал — ${stQuals(T).map(p=>esc(surname(p.name))).join(', ')}</span></li>`:champ?`<li>${IC.trophy}<span>Победитель — ${esc(champ)}</span></li>`:''}</ul>${side}</div>
   ${(()=>{const lv=b.all.filter(m=>m.state==='live'&&m.res&&m.res.video);const btn=lv.length===1?`<a class="btn sm tv" href="${esc(lv[0].res.video)}" target="_blank" rel="noopener">${IC.play}Смотреть трансляцию</a>`:lv.length>1?`<button class="btn sm tv" data-act="streams">${IC.play}Смотреть трансляцию · ${lv.length}</button>`:T.video?`<a class="btn sm tv" href="${esc(T.video)}" target="_blank" rel="noopener">${IC.play}Канал трансляций</a>`:'';const ph=T.status==='reg'&&!own&&(T.orgPhone||club(T.clubId).phone);const reg=ph?`<a class="btn sm th-reg" href="${waLink(ph)}?text=${encodeURIComponent(`Здравствуйте! Хочу записаться на турнир «${T.title}»${T.date?' ('+fdate(T.date)+')':''}. Фамилия и имя: `)}" target="_blank" rel="noopener">${IC.wa}Записаться на турнир</a>`:'';return btn||reg?`<div class="th-links">${reg}${btn}</div>`:''})()}
   ${!isPub(T)&&own?`<div class="th-draft"><span>Черновик — виден только вам</span> <button class="lnk" data-act="pubT">Опубликовать</button></div>`:''}
 </div></div></div>
