@@ -294,9 +294,14 @@ input:focus::placeholder,textarea:focus::placeholder{color:transparent}
 .fmt input:checked+label{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
 .note{background:#F7F7F7;border:1px solid #E4E4E4;border-radius:8px;padding:12px 14px;font-size:13.5px;margin-bottom:16px}
 .places{list-style:none;padding:0;margin:0}
-.places li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.places .pl{min-width:84px;font-family:Inter,sans-serif;font-weight:700;text-transform:uppercase}
-.places li:nth-child(1) .pl{color:var(--gold)}
+.places li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.places li:last-child{border-bottom:0}
+.places .pl{flex:none;min-width:44px;height:32px;padding:0 8px;border-radius:8px;background:var(--bg);color:var(--muted);font-family:Inter,sans-serif;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.places .pl.top{background:var(--gold-bg);color:var(--gold)}
+.places .pn{display:flex;flex-direction:column;gap:2px;font-weight:600;min-width:0}
+.places .pn .muted{font-weight:400;font-size:13px}
+.res-act{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 8px}
+.res-act .ptools{margin:0}
 .empty{padding:40px 20px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line2);border-radius:12px}
 #modal{position:fixed;inset:0;background:rgba(20,20,20,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 #modal.open{display:flex}#modal:has(.pm){align-items:flex-start;padding-top:4vh}#modal:has(.pm) .dlg{max-height:calc(100vh - 8vh)}
@@ -726,6 +731,7 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .np-pl{flex:none;width:32px;height:32px;border-radius:999px;background:var(--accent);color:#fff;display:grid;place-items:center}
 .np-pl svg{width:18px;height:18px}
 .np-sim{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:-4px 0 14px;display:flex;flex-direction:column;gap:8px}.np-sim>b{font-size:13px;font-weight:600;color:var(--accent-ink)}.np-sr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:8px;padding:8px 10px}.np-sr span{display:flex;flex-direction:column;min-width:0}.np-sr b{font-size:14px}.np-sr small{font-size:12.5px;color:var(--muted)}.np-sr em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.res-act{flex-direction:column;align-items:stretch;gap:8px}.res-share{width:100%;justify-content:center;min-height:48px}.res-act .ptools{justify-content:center;display:flex!important}
 @media(max-width:640px){.th-row .th-info li.th-win{display:none!important}}
 
 .pm .pm-top{margin-top:10px}
@@ -2638,7 +2644,7 @@ function renderResult(T,b){
     return`<div class="empty">Итоговые места появятся после финала.<br>Сыграно матчей: ${done} из ${tot}</div>`;
   }
   const cbar=isOwner(T)?(T.closed?`<div class="cbar done">${IC.lock||''}<span><b>Турнир закрыт</b> — итоги окончательные, правки отключены.</span><button class="lnk" data-act="reopenT">Открыть для правок</button></div>`:`<div class="cbar"><span><b>Все матчи сыграны.</b> Проверьте итоги и закройте турнир — после этого результаты нельзя будет случайно изменить.</span><button class="btn blue sm" data-act="closeAsk">Закрыть турнир</button></div>`):'';
-  return`${cbar}<div class="panel" style="max-width:720px"><div class="ph"><h3>Итоговые места</h3><div class="ptools"><button data-act="shareRes">${IC.share||IC.print}Поделиться</button>${isOwner(T)?`<button data-act="printPlaces">${IC.print}Печать</button><button data-act="xlsT">${IC.xls}Excel</button>`:''}</div></div><ul class="places">${b.places.filter(p=>p.from<=8).map(p=>`<li><span class="pl">${p.from===p.to?p.from:p.from+'–'+p.to} место</span><span>${p.ids.map(id=>esc(pname(T,P(id)))).join(', ')}${p.label?` <span class="muted">· ${p.label}</span>`:''}</span></li>`).join('')}</ul></div>`;
+  return`${cbar}<div class="panel res-panel" style="max-width:720px"><div class="ph"><h3>Итоговые места</h3></div><div class="res-act"><button class="btn blue res-share" data-act="shareRes">${IC.share||''}Поделиться</button>${isOwner(T)?`<div class="ptools"><button data-act="printPlaces">${IC.print}Печать</button><button data-act="xlsT">${IC.xls}Excel</button></div>`:''}</div><ul class="places">${b.places.filter(p=>p.from<=8).map(p=>`<li><span class="pl${p.from<=3?' top':''}">${p.from===p.to?p.from:p.from+'–'+p.to}</span><span class="pn">${p.ids.map(id=>`<span>${esc(pname(T,P(id)))}</span>`).join('')}${p.label?`<span class="muted">${p.label}</span>`:''}</span></li>`).join('')}</ul></div>`;
 }
 
 /* ============ cabinet ============ */
