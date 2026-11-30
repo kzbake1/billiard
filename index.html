@@ -749,6 +749,7 @@ html:has(#modal.open),body:has(#modal.open){overflow:hidden!important;overscroll
 
 #toast{display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);width:max-content;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;line-height:1.3;border:1px solid var(--line);box-shadow:0 6px 20px rgba(17,17,17,.12)}
 #toast svg{width:20px;height:20px;flex:none}
+#toast.act.on{pointer-events:auto}#toast button{border:0;background:none;padding:4px 0 4px 8px;margin-left:4px;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
 #toast.err{background:#FDECEA;border-color:#FDECEA;color:#C4321F}
 
 .pm-tbl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
@@ -1016,7 +1017,7 @@ body:has(.np-p input:focus) .prep:not(.prep-m){display:none}
 .prep:not(.prep-m) .prep-t .prep-s::before{content:'\00a0· '}
 body:has(.prep:not(.prep-m)){padding-bottom:124px}
 .svst{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
-#toast{bottom:auto!important;top:calc(10px + env(safe-area-inset-top))}
+#toast{bottom:calc(16px + env(safe-area-inset-bottom))}
 #modal:has(.ed){padding:0;align-items:stretch}
 .dlg:has(.ed){max-width:none;max-height:none;height:100%;height:100dvh;border-radius:0;padding:0 16px;background:var(--bg)}
 .ed .pm-h{position:sticky;top:0;z-index:5;background:var(--bg);margin:0;padding:16px 0 12px}
@@ -1276,7 +1277,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 .cb-bb{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .cb-bb a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border-radius:10px}
 .cb-bb a svg{width:24px;height:24px}.cb-bb a.on{color:var(--accent)}
-body:has(.cb-bb) .foot,body:has(.cb-bb) footer{padding-bottom:84px}body:has(.cb-bb) #app{padding-bottom:76px}body:has(.cb-bb) #toast{bottom:96px}}
+body:has(.cb-bb) .foot,body:has(.cb-bb) footer{padding-bottom:84px}body:has(.cb-bb) #app{padding-bottom:76px}}
 .ld{position:fixed;inset:0;z-index:100;background:#fff;display:flex;align-items:center;justify-content:center}
 body:has(.ld) .top .logo{visibility:hidden}
 .ld-logo{width:190px;height:auto;overflow:visible}
@@ -1872,7 +1873,10 @@ document.addEventListener('focusin',e=>{const t=e.target;if(!t||!(t.id==='np-las
 
 document.addEventListener('touchmove',e=>{const m=document.getElementById('modal');if(!m||!m.classList.contains('open'))return;const d=e.target.closest&&e.target.closest('#modal .dlg');if(!d||d.scrollHeight<=d.clientHeight+1)e.preventDefault()},{passive:false});
 const TOAST_Q=/( в турнире| добавлен в турнир|^Участник зарегистрирован|^Пара зарегистрирована|^Жеребьёвка (проведена|сохранена|олимпийки проведена)|^Сетка построена|^Сетки по группам построены|^Финальная сетка собрана|^Турнир создан|^Турнир сохранён|^Встреча сохранена|^Турнир опубликован|^Сохранено|^Игрок сохранён|^Игрок добавлен и сохранён в базе|^Добавлено: \d+|^Даты сохранены|^Результат сохранён|^Встреча началась|^Матч начат за столом)$/;
-function toast(t){if(TOAST_Q.test(String(t))&&!/Уже в турнире/.test(t))return;const el=document.getElementById('toast');const bad=/(нельзя|^Не |не удалось|не получилось|не сохран|уже |^Проверьте|только |^Нужн|ещё не |сначала |^Нет )/i.test(String(t));el.classList.toggle('err',bad);el.innerHTML=(bad?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>':'')+'<span></span>';el.lastChild.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),bad?3500:2000)}
+function toast(t,act){if(TOAST_Q.test(String(t))&&!/Уже в турнире/.test(t))return;const el=document.getElementById('toast');const bad=/(нельзя|^Не |не удалось|не получилось|не сохран|уже |^Проверьте|только |^Нужн|ещё не |сначала |^Нет )/i.test(String(t));el.classList.toggle('err',bad);el.innerHTML=(bad?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>':'')+'<span></span>';el.lastChild.textContent=t;toast._fn=null;el.classList.toggle('act',!!act);if(act){const b=document.createElement('button');b.type='button';b.textContent=act.label;b.onclick=()=>{el.classList.remove('on','act');clearTimeout(toast._t);const f=toast._fn;toast._fn=null;if(f)f()};toast._fn=act.fn;el.appendChild(b)}toastPos(el);el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>{el.classList.remove('on','act');toast._fn=null},act?5000:bad?3500:2000)}
+function toastPos(el){el.style.bottom='';if(innerWidth>640)return;let top=innerHeight;const seen=new Set();
+  for(const x of [innerWidth/2,24,innerWidth-24])for(let n of document.elementsFromPoint(x,innerHeight-3)){for(;n&&n!==document.body;n=n.parentElement){if(seen.has(n)||n===el)break;seen.add(n);const p=getComputedStyle(n).position;if(p==='fixed'||p==='sticky'){const r=n.getBoundingClientRect();if(r.bottom>=innerHeight-4&&r.top>innerHeight*.5)top=Math.min(top,r.top)}}}
+  if(top<innerHeight)el.style.bottom=(innerHeight-top+12)+'px'}
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 
 /* ============ render: shell ============ */
@@ -3927,7 +3931,9 @@ const A={
   pubT(){const T=CUR&&CUR.T;if(!T||!isOwner(T))return;T.pub=true;save();render();toast('Турнир опубликован')},
   askDel(el){const T=tById(el.dataset.id);UI.tmenu=null;render();if(!T)return;const n=T.players.length;openModal(`<div class="dlg-h"><h3>${T.match?'Удалить встречу?':'Удалить турнир?'}</h3><button class="x" data-act="close">×</button></div><p style="margin:0 0 6px"><b>${esc(T.title)}</b></p><p class="muted" style="margin:0 0 20px">Турнир пропадёт с сайта вместе с сеткой и результатами${n?' — '+partW(T,n):''}. Игроки останутся в базе клуба.</p><div class="pm-acts"><button class="btn red" data-act="delT" data-id="${T.id}">Да, удалить</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
   cancelConfirm(){UI.confirm=null;render()},
-  delT(el){closeModal();S.tournaments=S.tournaments.filter(t=>t.id!==el.dataset.id);UI.confirm=null;save();go('cabinet');toast('Турнир удалён')},
+  delT(el){closeModal();const id=el.dataset.id,ix=S.tournaments.findIndex(t=>t.id===id),T=S.tournaments[ix],sj=SNAP.t[id];S.tournaments=S.tournaments.filter(t=>t.id!==id);UI.confirm=null;save();go('cabinet');
+    if(T)toast('Турнир удалён',{label:'Вернуть',fn:()=>{if(S.tournaments.some(t=>t.id===id))return;S.tournaments.splice(Math.min(ix,S.tournaments.length),0,T);render();
+      saveQ=saveQ.then(async()=>{if(!sb||SNAP.own[id]||sj===undefined)return;const r=await sb.from('tournament').update({deleted_at:null}).eq('id',id);if(!r.error){SNAP.t[id]=sj;SNAP.own[id]=1}}).catch(()=>{});save()}})},
   async login(el){const e=document.getElementById('lg-err');const email=document.getElementById('lg-email').value.trim(),password=document.getElementById('lg-pass').value;if(!email||!password){e.textContent='Введите почту и пароль';return}
     el.disabled=true;const r=await sb.auth.signInWithPassword({email,password});if(r.error){el.disabled=false;e.textContent='Неверная почта или пароль';return}
     await loadSession();pendRestore();if(S.session)go('cabinet');else if(S.admin)go('admin');else if(S.adminOff){S.adminOff=false;el.disabled=false;e.innerHTML='Это вход для клубов. Админка — <a href="https://admin.kazbilliard.com">admin.kazbilliard.com</a>';return}else{e.textContent='К этой почте не привязан клуб — обратитесь к администратору';await sb.auth.signOut({scope:'local'});await loadSession();el.disabled=false}},
