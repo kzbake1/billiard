@@ -637,6 +637,14 @@ nav.main a{white-space:nowrap}
 /* столы — карточки (вариант A, 21.11.2026) */
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:150px;box-sizing:border-box;display:flex;flex-direction:column}
+.cm-back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 0;margin:0 0 8px;font:inherit;font-size:15px;font-weight:600;color:var(--accent);cursor:pointer}.cm-back svg{width:18px;height:18px;transform:rotate(180deg)}
+.cm-id{display:flex;align-items:center;gap:14px;margin:4px 0 16px}.cm-id .lg-av{width:56px;height:56px;flex:none}.cm-id b{display:block;font-size:18px}.cm-id span{color:var(--muted);font-size:14px}
+.cm-g{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.cm-r{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;background:none;font:inherit;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer}
+.cm-r+.cm-r{border-top:1px solid var(--line)}.cm-r>svg{width:22px;height:22px;flex:none;color:var(--accent)}.cm-r>svg:last-child{width:18px;height:18px;color:#B5B5B5;margin-left:auto}
+.cm-r span{display:flex;flex-direction:column;gap:2px;min-width:0}.cm-r b{font-size:16px;font-weight:600}.cm-r small{font-size:13px;color:var(--muted)}
+.cm-out{justify-content:center}.cm-out b{color:#C4321F}
+@media(max-width:640px){.cb-seg.xseg,.cp-pub{display:none!important}.acc>svg{display:none}}
 .q-m{display:none}@media(max-width:640px){.q-m{display:block}}
 .cn-go{cursor:pointer}.cn-go .cn-a .btn{flex:1}
 .tc-mno{display:none}
@@ -1297,7 +1305,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 @media(max-width:760px){.cb-nav{display:none!important}.cb-seg{display:inline-flex;margin-bottom:16px}.cb-body{padding-top:8px!important}
 .cb-bb{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .cb-bb a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border-radius:10px}
-.cb-bb a svg{width:24px;height:24px}.cb-bb a.on{color:var(--accent)}
+.cb-bb a svg{width:26px;height:26px}.cb-bb{grid-template-columns:repeat(3,1fr)!important}.cb-bb a{font-size:13px!important;padding:8px 2px!important}.cb-bb a.on{color:var(--accent)}
 body:has(.cb-bb) .foot,body:has(.cb-bb) footer{padding-bottom:84px}body:has(.cb-bb) #app{padding-bottom:76px}}
 .ld{position:fixed;inset:0;z-index:100;background:#fff;display:flex;align-items:center;justify-content:center}
 body:has(.ld) .top .logo{visibility:hidden}
@@ -2820,7 +2828,7 @@ function renderCabinet(){
   const s1=!!(c.address||c.phone),s2=mine.length>0,firstT=mine[0],s3=mine.some(T=>(T.players||[]).length);
   const steps='';
   const tip=S.pwOk?'':`<div class="pw-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg><span>Советуем сменить пароль, который вам выдали.</span><button class="btn sm blue" data-act="pwOpen">Сменить пароль</button></div>`;
-  const hero=`<div class="cp-top"><div class="cp-tt"><h1><span class="cp-dk">Профиль клуба</span><span class="cp-mb">${({t:'Турниры',p:'Игроки',z:'Столы',i:'Клуб'})[UI.cabTab||'t']||'Профиль клуба'}</span></h1></div><a class="cp-pub" href="#c-${esc(c.id)}">${IC.open}Страница клуба</a></div>`;
+  const hero=`<div class="cp-top"><div class="cp-tt"><h1><span class="cp-dk">Профиль клуба</span><span class="cp-mb">${({t:'Турниры',p:'Игроки',z:'Столы и залы',i:'Профиль клуба',a:'Подписка и вход',m:'Клуб'})[UI.cabTab||'t']||'Профиль клуба'}</span></h1></div><a class="cp-pub" href="#c-${esc(c.id)}">${IC.open}Страница клуба</a></div>`;
   return`${tip}${hero}${cabSub()}${steps}${cabBody(c,mine)}`;
 }
 function ovHTML(d,de,skip){if(!d||!S.session)return'';const a=d,b2=de&&de>=d?de:d;
@@ -3340,12 +3348,18 @@ Object.assign(AA,{adXls(el){const kind=el.dataset.v;withExcel(async()=>{try{cons
   const buf=await wb.xlsx.writeBuffer();const ln=document.createElement('a');ln.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));ln.download=name.replace(/[\\/:*?"<>|]/g,'')+'.xlsx';document.body.appendChild(ln);ln.click();ln.remove();toast('Файл скачан')}catch(e){console.error(e);toast('Не получилось собрать файл')}})}});
 
 /* кабинет клуба: подписка */
-function cabBody(c,mine){const roster=c.roster||[];const tab=UI.cabTab||'t',ed=UI.cabEdit;
+function cabBody(c,mine){const roster=c.roster||[];const mob=innerWidth<=640;const tab=UI.cabTab==='m'&&!mob?'i':(UI.cabTab||'t'),ed=UI.cabEdit;
   const sec=(h,top,blocks)=>`<section class="cb-sec">${h?`<div class="kc-h"><h2>${h}</h2>${top||''}</div>`:''}${blocks.filter(Boolean).join('')}</section>`;
   const blk=(h,d,body,acts)=>`<div class="cb-b">${h?`<h3>${h}</h3>`:''}${d?`<p class="cb-d">${d}</p>`:''}${body||''}${acts?`<div class="cb-fa">${acts}</div>`:''}</div>`;
   const kv=rows=>`<div class="cb-kv">${rows.map(([k,v])=>`<span>${k}</span><div class="${v?'':'mut2'}">${v||'не указано'}</div>`).join('')}</div>`;
   let body='';
-  if(tab==='t'){let F=UI.cabF||'all';const cnt={reg:0,live:0,done:0};const st=new Map(mine.map(T=>{const x=tStatus(T);cnt[x]++;return[T,x]}));
+  if(tab==='m'){const x=S.sub,t0=(x&&x.today)||almatyToday();const act=x&&((x.paid_until&&x.paid_until>=t0)||(x.trial_until&&x.trial_until>=t0));
+    const row=(to,ic,t,sub,href)=>`<${href?`a href="${href}"`:`button type="button" data-act="cbGo" data-to="${to}"`} class="cm-r">${ic}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></${href?'a':'button'}>`;
+    body=`<div class="cm"><div class="cm-id"><div class="lg-av${c.logo?' im':''}">${avHTML(c)}</div><div><b>${esc(c.name)}</b><span>${esc(c.city||'')}</span></div></div>
+    <div class="cm-g">${row('i',IC.store,'Профиль клуба','Название, адрес, контакты, логотип')}${row('z',IC.tbl,'Столы и залы',(n=>n+' '+(n%10===1&&n%100!==11?'стол':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'стола':'столов'))(+(c.tables||0)))}${row('',IC.open,'Страница клуба','Как её видят игроки','#c-'+esc(c.id))}</div>
+    <div class="cm-g">${row('a',IC.card,'Подписка и вход',x?(act?'Подписка действует':'Подписка закончилась'):'Подписка не подключена')}</div>
+    <div class="cm-g"><button type="button" class="cm-r cm-out" data-act="logout"><span><b>Выйти</b></span></button></div></div>`}
+  else if(tab==='t'){let F=UI.cabF||'all';const cnt={reg:0,live:0,done:0};const st=new Map(mine.map(T=>{const x=tStatus(T);cnt[x]++;return[T,x]}));
     const now=cabNow(mine);const nowIds=new Set(cabNowIds(mine));const rest=mine.filter(T=>!nowIds.has(T.id));Object.keys(cnt).forEach(k=>cnt[k]=0);rest.forEach(T=>cnt[st.get(T)]++);
     const kinds=[['live','Идут'],['reg','Скоро'],['done','Завершены']].filter(([k])=>cnt[k]);if(kinds.length<2||!cnt[F])F='all';
     const list=F==='all'?rest:rest.filter(T=>st.get(T)===F);
@@ -3368,9 +3382,9 @@ function cabBody(c,mine){const roster=c.roster||[];const tab=UI.cabTab||'t',ed=U
     body=sec('Подписка и вход','',[blk('Подписка','Пока подписка действует, вы можете создавать турниры.',`<div class="panel">${kv(sub)}</div>`,'<a class="btn ghost" href="#price">Тарифы и продление</a>'),blk('Вход в профиль','Почта и пароль, с которыми вы входите на сайт.',`<div class="panel">${kv([['Почта',esc(S.email||'')],['Пароль','••••••••']])}</div>`,'<button class="btn ghost" data-act="pwOpen">Сменить пароль</button>')])}
   const nav=['',['t',IC.trophy,'Турниры',mine.length],['p',IC.users,'Игроки',roster.length],'Настройки',['z',IC.tbl,'Залы и столы',''],['i',IC.info,'О клубе',''],['a',IC.card,'Подписка и вход','']];
   // телефон: нижнее меню из 4 кнопок; «Клуб» = «О клубе» + «Подписка и вход» с переключателем сверху
-  const bb=[['t',IC.trophy,'Турниры'],['p',IC.users,'Игроки'],['z',IC.tbl,'Столы'],['i',IC.store,'Клуб']];const isC=tab==='i'||tab==='a';
-  const seg=isC?`<div class="xseg cb-seg"><button class="${tab==='i'?'on':''}" data-act="cbGo" data-to="i">О клубе</button><button class="${tab==='a'?'on':''}" data-act="cbGo" data-to="a">Подписка и вход</button></div>`:'';
-  return`<div class="cb-side"><nav class="cb-nav">${nav.map(n=>typeof n==='string'?(n?'<i></i>':''):`<a href="#cabinet" class="${tab===n[0]?'on':''}" data-act="cbGo" data-to="${n[0]}">${n[1]}<span>${n[2]}</span>${n[3]?`<em>${n[3]}</em>`:''}</a>`).join('')}</nav><div class="cb-body">${seg}${body}</div></div><nav class="cb-bb" aria-label="Разделы кабинета">${bb.map(b=>{const on=b[0]==='i'?isC:tab===b[0];return`<a href="#cabinet" class="${on?'on':''}" data-act="cbGo" data-to="${b[0]}"${on?' aria-current="page"':''}>${b[1]}<span>${b[2]}</span></a>`}).join('')}</nav>`}
+  const bb=[['t',IC.trophy,'Турниры'],['p',IC.users,'Игроки'],['m',IC.store,'Клуб']];const isC=tab==='i'||tab==='a';const inM=['m','i','a','z'].includes(UI.cabTab);
+  const back=mob&&['i','a','z'].includes(UI.cabTab)?`<button type="button" class="cm-back" data-act="cbGo" data-to="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>Клуб</button>`:'';const seg=isC?`<div class="xseg cb-seg"><button class="${tab==='i'?'on':''}" data-act="cbGo" data-to="i">О клубе</button><button class="${tab==='a'?'on':''}" data-act="cbGo" data-to="a">Подписка и вход</button></div>`:'';
+  return`<div class="cb-side"><nav class="cb-nav">${nav.map(n=>typeof n==='string'?(n?'<i></i>':''):`<a href="#cabinet" class="${tab===n[0]?'on':''}" data-act="cbGo" data-to="${n[0]}">${n[1]}<span>${n[2]}</span>${n[3]?`<em>${n[3]}</em>`:''}</a>`).join('')}</nav><div class="cb-body">${back}${seg}${body}</div></div><nav class="cb-bb" aria-label="Разделы кабинета">${bb.map(b=>{const on=b[0]==='m'?inM:tab===b[0];return`<a href="#cabinet" class="${on?'on':''}" data-act="cbGo" data-to="${b[0]}"${on?' aria-current="page"':''}>${b[1]}<span>${b[2]}</span></a>`}).join('')}</nav>`}
 function cbQ(v){const t=pTok(v);let n=0;document.querySelectorAll('.cb-tb tbody tr').forEach(r=>{const w=pTok(r.dataset.q);const ok=t.every(x=>w.some(y=>y.startsWith(x)));r.hidden=!ok;if(ok)n++});const e=document.querySelector('.cb-none');if(e)e.hidden=n>0}
 function adPEditHTML(p){const nw=!p;p=p||{country:'Казахстан',sex:'М'};const sel=(v,arr,lab)=>arr.map(x=>`<option value="${esc(x)}" ${v===x?'selected':''}>${esc(lab?lab(x):x)}</option>`).join('');
   return`<div class="dlg-h"><h3>${nw?'Новый игрок':'Игрок'}${!nw&&VF.has(p.id)?VFI:''}</h3><button class="x" data-act="close" aria-label="Закрыть">×</button></div>
@@ -3875,7 +3889,7 @@ const A={
     if(r.error){er.textContent=/different|same/i.test(r.error.message||'')?'Новый пароль совпадает со старым':'Не получилось сохранить. Запросите новую ссылку';return}
     UI.recovery=false;S.pwOk=true;closeModal();if(!S.session)await loadSession();toast('Пароль сохранён');if(location.hash==='#reset')location.hash='#cabinet';else render()},
   pwOpen(){UI.acc=false;render();openModal(`<div class="pm"><div class="pm-h"><div class="pm-ti"><b>Сменить пароль</b><span>Для входа в профиль клуба</span></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div><div class="field"><label>Новый пароль</label><input id="np1" type="password" autocomplete="new-password"></div><div class="field"><label>Повторите пароль</label><input id="np2" type="password" autocomplete="new-password"></div><div class="err" id="np-err"></div><div class="pm-acts"><button class="btn blue" data-act="pwSave">Сохранить</button><button class="btn ghost" data-act="close">Отмена</button></div></div>`)},
-  accMenu(){UI.acc=!UI.acc;render()},
+  accMenu(){if(innerWidth<=640){UI.acc=false;UI.cabTab=location.hash==='#cabinet'?'m':'t';if(location.hash!=='#cabinet')location.hash='#cabinet';else render();scrollTo(0,0);return}UI.acc=!UI.acc;render()},
   cabF(el){UI.cabF=el.dataset.f;render()},
   cbGo(el){UI.cabTab=el.dataset.to;UI.cabEdit=null;render();if(el.closest(".cb-bb"))scrollTo(0,0);const n=document.querySelector('.cb-nav a.on');if(n&&n.scrollIntoView&&innerWidth<=900)n.scrollIntoView({inline:'center',block:'nearest'})},
   editFloors(){UI.cabTab='z';UI.cabEdit='z';UI.acc=false;if(location.hash!=='#cabinet')location.hash='#cabinet';render();setTimeout(()=>{const i=document.querySelector('#cl-floors .fl-n');i&&i.focus()},60)},
