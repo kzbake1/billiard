@@ -776,6 +776,20 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .cb-b>h3+*:not(.cb-d),.cb-d+*{margin-top:16px}.cb-b .cb-fa{margin-top:16px}.cb-b>.cb-empty:first-child{margin-top:0}
 .cb-b .ch-now{border:1px solid var(--line);max-width:460px}.cb-b .ch-now .btn.blue{background:var(--accent);border-color:var(--accent);color:#fff}
 .cb-b .lgrow{margin:0}
+.cp-mb{display:none}
+.cn-l .tg{margin-left:8px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted);background:var(--soft,#F0F0F0);border-radius:999px;padding:2px 8px;text-transform:none}
+@media(max-width:640px){
+.cp-dk{display:none}.cp-mb{display:inline}
+.cp-top{padding:4px 0 12px;border-bottom:0}
+.cb-sec>.kc-h{display:block;padding:0;margin:0 0 4px}
+.cb-sec>.kc-h h2{display:none}
+.cb-sec>.kc-h .btn.blue{width:100%;justify-content:center;min-height:48px;font-size:15px}
+.cb-b:has(>.ch-now)>h3,.cb-b:has(>.ch-now)>.cb-d,.cb-b:has(>.cn-g)>h3,.cb-b:has(>.cn-g)>.cb-d{display:none}
+.cb-b:has(>.ch-now)>.ch-now,.cb-b:has(>.cn-g)>.cn-g{margin-top:0}
+.cb-b:has(>.ch-now),.cb-b:has(>.cn-g){padding:12px 0 20px}
+.cbl .hl-bt{display:none!important}
+}
+
 @media(max-width:900px){.cb-side{grid-template-columns:minmax(0,1fr)!important}.cb-nav{border-right:0;border-bottom:1px solid var(--line);padding:10px 0!important;min-height:0;position:sticky!important;top:0}.cb-nav>i{display:none!important}.cb-body{padding:22px 0 32px}.cp-tt h1{font-size:22px}}
 .cb-nav>i{display:block;height:1px;padding:0!important;margin:12px 12px!important;background:var(--line)}.cb-empty{background:none!important;border:0!important;padding:56px 20px!important}
 .prw{max-width:960px;margin:0 auto}
@@ -1843,6 +1857,7 @@ function hLiveBig(T,b){const c=club(T.clubId);const pl=b.all.filter(m=>m.state!=
 function cabRows(list){const o={live:0,reg:1,done:2};return list.map(T=>{const b=T.status==='reg'?null:build(T);return{T,b,st:T.status==='reg'?'reg':b.finished?'done':'live'}})
   .sort((x,y)=>o[x.st]-o[y.st]||((x.st==='done'?-1:1)*(x.T.date||'').localeCompare(y.T.date||'')))
   .map(({T,b,st})=>{let h=st==='live'?hLive(T,b):st==='reg'?hSoon(T):hDone(T,b);
+    {const c=club(T.clubId);const o=esc([T.match?'Встреча':'',(T.city||c.city)?'г. '+(T.city||c.city):'',c.name,T.discipline].filter(Boolean).join(' · '));h=h.replace('<span>'+o+'</span>','<span>'+esc([T.match?'Встреча':'',T.discipline].filter(Boolean).join(' · '))+'</span>')}
     h=h.replace(/<a class="hl-wa"[^>]*>[\s\S]*?<\/a>/,`<a class="btn sm ghost" href="#t-${T.id}">Открыть</a>`);const tag=!isPub(T)?'черновик':st==='reg'?'подготовка':'';return tag?h.replace('<div class="hl-r">',`<div class="hl-r"><em class="tg">${tag}</em>`):h}).join('')}
 const WD=['вс','пн','вт','ср','чт','пт','сб'];
 function hDate(T){const [y,mo,d]=(T.date||'--').split('-');const e=T.dateEnd&&T.dateEnd!==T.date?T.dateEnd.split('-'):null;const same=e&&e[1]===mo;const wd=T.date?WD[new Date(+y,+mo-1,+d).getDay()]:'';
@@ -2588,7 +2603,7 @@ function renderCabinet(){
   const s1=!!(c.address||c.phone),s2=mine.length>0,firstT=mine[0],s3=mine.some(T=>(T.players||[]).length);
   const steps='';
   const tip=S.pwOk?'':`<div class="pw-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg><span>Советуем сменить пароль, который вам выдали.</span><button class="btn sm blue" data-act="pwOpen">Сменить пароль</button></div>`;
-  const hero=`<div class="cp-top"><div class="cp-tt"><h1>Профиль клуба</h1></div><a class="cp-pub" href="#c-${esc(c.id)}">${IC.open}Страница клуба</a></div>`;
+  const hero=`<div class="cp-top"><div class="cp-tt"><h1><span class="cp-dk">Профиль клуба</span><span class="cp-mb">${({t:'Турниры',p:'Игроки',z:'Столы',i:'Клуб'})[UI.cabTab||'t']||'Профиль клуба'}</span></h1></div><a class="cp-pub" href="#c-${esc(c.id)}">${IC.open}Страница клуба</a></div>`;
   return`${tip}${hero}${cabSub()}${steps}${cabBody(c,mine)}`;
 }
 function ovHTML(d,de,skip){if(!d||!S.session)return'';const a=d,b2=de&&de>=d?de:d;
@@ -2597,6 +2612,8 @@ function ovHTML(d,de,skip){if(!d||!S.session)return'';const a=d,b2=de&&de>=d?de:
 function renderReset(){
   if(!S.session&&!UI.recovery)return`<div style="max-width:460px"><h1>Новый пароль</h1><p class="muted lead">Откройте ссылку из письма ещё раз или запросите новую на странице входа.</p><a class="btn blue big" href="#cabinet">Ко входу</a></div>`;
   return`<div style="max-width:460px"><h1>Новый пароль</h1><p class="muted lead">Придумайте пароль для входа в профиль клуба — не короче 8 символов.</p><div class="panel"><div class="field"><label>Новый пароль</label><input id="np1" type="password" autocomplete="new-password"></div><div class="field"><label>Повторите пароль</label><input id="np2" type="password" autocomplete="new-password"></div><button class="btn blue big" data-act="pwSave">Сохранить пароль</button><div class="err" id="np-err"></div></div></div>`}
+function cabNowIds(mine){const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);const lives=mine.filter(T=>tStatus(T)==='live');if(lives.length)return lives.map(T=>T.id);
+  const nx=mine.filter(T=>T.status==='reg'&&(T.date||'')>=today).sort((a,b)=>(a.date||'').localeCompare(b.date||''))[0];return nx?[nx.id]:[]}
 function cabNow(mine){const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   const lives=mine.filter(T=>tStatus(T)==='live');
   if(lives.length)return lives.length>1?`<div class="cn-g">${lives.map(cnLive).join('')}</div>`:cnLive(lives[0]);
@@ -2604,7 +2621,7 @@ function cabNow(mine){const today=new Date(Date.now()-new Date().getTimezoneOffs
     let day='';if(live.dateEnd&&live.date){const d0=new Date(live.date),d1=new Date(live.dateEnd),dn2=Math.round((new Date(today)-d0)/864e5)+1,tot=Math.round((d1-d0)/864e5)+1;if(dn2>=1&&dn2<=tot)day=` · день ${dn2} из ${tot}`}
     return`<div class="ch-now"><div class="cn-l live"><i></i>Идёт сейчас</div><b>${esc(live.title)}</b><div class="cn-m">${esc(tFmt(live,b))} · до ${raceW(live,live.raceTo)}${day}</div><div class="cn-s"><span>За столами <b>${lv}</b></span><span>В очереди <b>${rd}</b></span><span>Сыграно <b>${dn} из ${pl.length}</b></span></div><div class="cn-a"><button class="btn blue" data-act="goT" data-id="${live.id}" data-tab="grid">${IC.net}Сетка</button><button class="btn ghost" data-act="goT" data-id="${live.id}" data-tab="tables">${IC.tbl}Столы</button></div></div>`}
   const nx=mine.filter(T=>T.status==='reg'&&(T.date||'')>=today).sort((a,b)=>(a.date||'').localeCompare(b.date||''))[0];
-  if(nx){const np=nx.players.length;const td=nx.date===today;return`<div class="ch-now"><div class="cn-l">${td?'Сегодня':'Ближайший турнир'}</div><b>${esc(nx.title)}</b><div class="cn-m">${esc(fdates(nx))}${nx.time?' · '+esc(nx.time):''}${np?' · '+partW(nx,np):''}</div>${np<2?`<div class="cn-w">${IC.info}${np?'Нужно хотя бы 2 участника':'Нет участников — добавьте игроков'}</div>`:''}<div class="cn-a"><button class="btn blue" data-act="goT" data-id="${nx.id}" data-tab="people">${np<2?'Добавить участников':'Открыть турнир'}</button></div></div>`}
+  if(nx){const np=nx.players.length;const td=nx.date===today;return`<div class="ch-now"><div class="cn-l">${td?'Сегодня':'Ближайший турнир'}${isPub(nx)?'':'<em class="tg">черновик</em>'}</div><b>${esc(nx.title)}</b><div class="cn-m">${esc(fdates(nx))}${nx.time?' · '+esc(nx.time):''}${np?' · '+partW(nx,np):''}</div>${np<2?`<div class="cn-w">${IC.info}${np?'Нужно хотя бы 2 участника':'Нет участников — добавьте игроков'}</div>`:''}<div class="cn-a"><button class="btn blue" data-act="goT" data-id="${nx.id}" data-tab="people">${np<2?'Добавить участников':'Открыть турнир'}</button></div></div>`}
   return''}
 /* ============ wizard ============ */
 function newWiz(){const c=club(S.session);return{step:1,title:'',disc:DISC[0],date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),race:4,format:'de',playoff:'auto',gc:4,ga:2,city:c.city,players:[],seed:'list',q:'',time:'',dateEnd:'',cat:'Клубный',link:'',video:'',pub:true,orgName:'',orgPhone:''}}
@@ -3112,11 +3129,12 @@ function cabBody(c,mine){const roster=c.roster||[];const tab=UI.cabTab||'t',ed=U
   const kv=rows=>`<div class="cb-kv">${rows.map(([k,v])=>`<span>${k}</span><div class="${v?'':'mut2'}">${v||'не указано'}</div>`).join('')}</div>`;
   let body='';
   if(tab==='t'){let F=UI.cabF||'all';const cnt={reg:0,live:0,done:0};const st=new Map(mine.map(T=>{const x=tStatus(T);cnt[x]++;return[T,x]}));
+    const now=cabNow(mine);const nowIds=new Set(cabNowIds(mine));const rest=mine.filter(T=>!nowIds.has(T.id));Object.keys(cnt).forEach(k=>cnt[k]=0);rest.forEach(T=>cnt[st.get(T)]++);
     const kinds=[['live','Идут'],['reg','Скоро'],['done','Завершены']].filter(([k])=>cnt[k]);if(kinds.length<2||!cnt[F])F='all';
-    const list=F==='all'?mine:mine.filter(T=>st.get(T)===F);const now=cabNow(mine);
-    const segs=kinds.length>1?`<div class="cb-seg"><button class="${F==='all'?'on':''}" data-act="cabF" data-f="all">Все · ${mine.length}</button>${kinds.map(([k,n])=>`<button class="${F===k?'on':''}" data-act="cabF" data-f="${k}">${n} · ${cnt[k]}</button>`).join('')}</div>`:'';
+    const list=F==='all'?rest:rest.filter(T=>st.get(T)===F);
+    const segs=kinds.length>1?`<div class="cb-seg"><button class="${F==='all'?'on':''}" data-act="cabF" data-f="all">Все · ${rest.length}</button>${kinds.map(([k,n])=>`<button class="${F===k?'on':''}" data-act="cabF" data-f="${k}">${n} · ${cnt[k]}</button>`).join('')}</div>`:'';
     const add=`<button class="btn blue" data-act="newT">${IC.plus}Новый турнир</button>`;
-    body=sec(mine.length?'Турниры':'',add,mine.length?[now?blk('Сейчас',now.includes('cn-g')?'Турниры, которые идут прямо сейчас.':'Ближайший турнир и что с ним нужно сделать.',now):'',blk('Все турниры'+(mine.length>1?` <em>(${mine.length})</em>`:''),'',`${segs}<div class="hlist cbl">${cabRows(list)}</div>`)]
+    body=sec(mine.length?'Турниры':'',add,mine.length?[now?blk('Сейчас',now.includes('cn-g')?'Турниры, которые идут прямо сейчас.':'Ближайший турнир и что с ним нужно сделать.',now):'',rest.length?blk((now?'Остальные турниры':'Все турниры')+(rest.length>1?` <em>(${rest.length})</em>`:''),'',`${segs}<div class="hlist cbl">${cabRows(list)}</div>`):'']
       :[blk('','',`<div class="cb-empty"><b>Турниров пока нет</b><span>Создайте первый — игроки увидят его на главной странице.</span>${add}</div>`)])}
   else if(tab==='p'){const allT=S.tournaments.filter(T=>!T.parent);const tc=p=>allT.filter(T=>(T.players||[]).some(q=>q.id===p.id)).length;
     const prow=p=>`<tr data-q="${esc((p.name+' '+(p.city||'')).toLowerCase())}"><td><b>${esc(p.name)}${vfP(p)}</b></td><td class="c">${byear(p)||'—'}</td><td>${esc(p.city||'—')}</td><td>${esc(p.rank||'—')}</td><td class="c">${tc(p)}</td><td class="r">${VF.has(p.id)?'<span class="mut2" style="font-size:13px">Проверен kazbilliard</span>':`<button class="lnk" data-act="rEdit" data-id="${esc(p.id)}">Изменить</button>`}</td></tr>`;
