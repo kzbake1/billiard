@@ -649,7 +649,7 @@ nav.main a{white-space:nowrap}
 .tcard.live,.tcard.call{box-shadow:none!important}
 .tcard.live .tc-s,.tcard.call .tc-s{display:none}
 .tables .tc-h b{font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tables .tc-h .tc-w{display:none}.tables .tc-h .tc-tn{display:inline-flex;align-items:center;border:1px solid var(--line2,#D0D0D0);border-radius:999px;padding:4px 12px;background:#fff}.tc-mno{margin-left:0!important}.tc-mno{display:inline;color:#A3A3A3;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;margin-left:2px}
-.tcard .tc-g button{color:var(--muted)!important;text-decoration:none!important;font-size:13px;font-weight:500}
+.tcard.live .tc-g:has(>button:only-child),.tcard.call .tc-g:has(>button:only-child){display:none}.tcard .tc-g button{color:var(--muted)!important;text-decoration:none!important;font-size:13px;font-weight:500}
 .tables>.tcard.nx{order:1}
 .tables>.tcard.free:not(.nx),.tables>.tcard.off{order:2;min-height:0}
 .tcard.free:not(.nx) .tc-e,.tcard.free:not(.nx) .tc-g,.tcard.off .tc-e{display:none}
