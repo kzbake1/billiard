@@ -726,6 +726,11 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .np-pl{flex:none;width:32px;height:32px;border-radius:999px;background:var(--accent);color:#fff;display:grid;place-items:center}
 .np-pl svg{width:18px;height:18px}
 .np-sim{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:-4px 0 14px;display:flex;flex-direction:column;gap:8px}.np-sim>b{font-size:13px;font-weight:600;color:var(--accent-ink)}.np-sr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:8px;padding:8px 10px}.np-sr span{display:flex;flex-direction:column;min-width:0}.np-sr b{font-size:14px}.np-sr small{font-size:12.5px;color:var(--muted)}.np-sr em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.undo{width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;border-radius:12px!important;font-size:14px;line-height:1.3;box-shadow:0 6px 20px rgba(17,17,17,.12)!important}
+.undo>span{min-width:0;flex:1 1 auto}
+.undo .btn{flex:none;white-space:nowrap}
+@media(max-width:640px){.undo{left:12px!important;right:12px;transform:none!important;width:auto;bottom:calc(16px + env(safe-area-inset-bottom))!important;padding:10px 10px 10px 16px!important;justify-content:space-between}}
+
 html:has(#modal.open),body:has(#modal.open){overflow:hidden!important;overscroll-behavior:none}
 #modal,#modal .dlg{overscroll-behavior:contain}
 
