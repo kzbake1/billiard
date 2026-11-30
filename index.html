@@ -637,10 +637,11 @@ nav.main a{white-space:nowrap}
 /* столы — карточки (вариант A, 21.11.2026) */
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:150px;box-sizing:border-box;display:flex;flex-direction:column}
+.q-m{display:none}@media(max-width:640px){.q-m{display:block}}
 .cn-go{cursor:pointer}.cn-go .cn-a .btn{flex:1}
 .tc-mno{display:none}
 @media(max-width:640px){
-.tb-right .tb-ga,.tcard.free .tc-g,.tcard.guest .tc-n{display:none!important}.tcard.free,.tcard.guest{cursor:pointer}.pm-gt{width:100%;margin-top:10px}.tb-obs,.tb-apr,.tc-obs{display:none!important}
+.tb-right .tb-ga,.tcard.free .tc-g,.tcard.guest .tc-n{display:none!important}.tcard.free,.tcard.guest{cursor:pointer}.pm-gt{width:100%;margin-top:10px}.q-d{display:none!important}.tb-obs,.tb-apr,.tc-obs{display:none!important}
 .sec-h:has(.tb-right){flex-wrap:wrap;align-items:baseline}
 .tb-right .tb-ga{border:0!important;background:none!important;color:var(--muted)!important;padding:0!important;min-height:0!important;font-weight:500!important;font-size:13px!important;text-decoration:underline;text-underline-offset:3px}
 .tfl{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px!important}.tfl::-webkit-scrollbar{display:none}.tfl button{flex:none;padding:6px 12px!important;font-size:13px!important;min-height:0!important}
@@ -2503,7 +2504,7 @@ function blockedT(T,exceptMid){const s=busyTables(T.clubId,exceptMid);guestOff(T
 const VID='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>';
 function tablesBoard(T){const c=club(T.clubId);const n=c.tables||6;const map={};clubLive(T.clubId).forEach(x=>{if(x.t===T)map[x.m.res.table]=x});
   const busy=Object.keys(map).length;const gOff=guestOff(T),gSet=new Set((T.guestT||[]).map(Number));const occ=busyTables(T.clubId);gOff.forEach(k=>occ.add(k));const own=isOwner(T);const fin=CUR&&CUR.b&&CUR.b.finished;const q=own&&CUR&&CUR.b?CUR.b.all.filter(m=>m.state==='ready').sort((x,y)=>x.no-y.no):[];
-  const freeK=Array.from({length:n},(_,i)=>i+1).filter(k=>!occ.has(k));const nextOf={};freeK.forEach((k,i)=>{if(q[i])nextOf[k]=q[i]});
+  const freeK=Array.from({length:n},(_,i)=>i+1).filter(k=>!occ.has(k));const nextOf={};freeK.forEach((k,i)=>{if(q[i])nextOf[k]=q[i]});UI.nxShown=new Set(Object.values(nextOf).map(m=>m.id));
   const fill=own&&Object.keys(nextOf).length>1?`<button class="btn sm blue" data-act="callAll">Вызвать на все свободные · ${Object.keys(nextOf).length}</button>`:'';
   const card=k=>{const x=map[k];const stg=CUR&&CUR.b?stageMap(CUR.b):{};
   const hd=(pill,mn)=>`<div class="tc-h"><b><span class="tc-tn">Стол ${k}</span>${mn?`<span class="tc-mno">Матч №${mn}</span>`:''}${tvOf(T,k)?TVB:''}</b><span class="tc-hr">${own?`<button class="tc-obs" data-act="obsCopy" data-t="${k}" title="Скопировать ссылку на табло для трансляции" aria-label="Ссылка на табло для трансляции, стол ${k}">${VID}</button>`:''}${pill}</span></div>`;
@@ -2524,8 +2525,10 @@ function tablesBoard(T){const c=club(T.clubId);const n=c.tables||6;const map={};
   return`<div class="sec"><div class="sec-h"><h2>Столы</h2><span class="muted">${busy?'заняты '+busy+' из '+n:'все '+n+' свободны'}${gOff.size?' · гостям отдано '+gOff.size:''}</span><span class="tb-right">${own?`<button class="btn sm ghost tb-obs" data-act="obsLinks">${VID}Табло для трансляции</button>`:''}${own?`<label class="chk sm tb-apr"><input type="checkbox" data-act="autoPr" ${T.autoPrint?'checked':''}><span>Печатать протокол при вызове</span></label>`:''}${gAll}${gBack}${fill}</span></div>${body}</div>`}
 function renderTablesTab(T,b){
   const ready=b.all.filter(m=>m.state==='ready');
-  return tablesBoard(T)+
-    (b.finished?'':`<div class="sec"><div class="sec-h"><h2>Очередь</h2><span class="muted">${ready.length}</span></div>${ready.length?`<div class="mlist" style="max-width:720px">${ready.map(m=>mRow(T,m)).join('')}</div>`:'<div class="muted">Очереди нет</div>'}</div>`);
+  const brd=tablesBoard(T);const rest=ready.filter(m=>!(UI.nxShown&&UI.nxShown.has(m.id)));
+  return brd+
+    (b.finished?'':`<div class="sec q-d"><div class="sec-h"><h2>Очередь</h2><span class="muted">${ready.length}</span></div>${ready.length?`<div class="mlist" style="max-width:720px">${ready.map(m=>mRow(T,m)).join('')}</div>`:'<div class="muted">Очереди нет</div>'}</div>`+
+    (rest.length?`<div class="sec q-m"><div class="sec-h"><h2>${rest.length<ready.length?'Ждут свободного стола':'Очередь'}</h2><span class="muted">${rest.length}</span></div><div class="mlist">${rest.map(m=>mRow(T,m)).join('')}</div></div>`:''));
 }
 function stageMap(b){const st={};if(b&&b.match)return st;const put=(arr,f)=>(arr||[]).forEach((rd,i)=>(rd.matches||[]).forEach(m=>{st[m.id]=f(rd,i)}));
   put(b.wb,(rd,i)=>'Верхняя · '+(i+1));put(b.lb,(rd,i)=>'Нижняя · '+(i+1));put(b.rounds,rd=>rd.title||'');
