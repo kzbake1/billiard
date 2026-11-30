@@ -641,7 +641,7 @@ nav.main a{white-space:nowrap}
 .cn-go{cursor:pointer}.cn-go .cn-a .btn{flex:1}
 .tc-mno{display:none}
 @media(max-width:640px){
-.tb-right .tb-ga,.tcard.free .tc-g,.tcard.guest .tc-n{display:none!important}.tcard.free,.tcard.guest{cursor:pointer}.pm-gt{width:100%;margin-top:10px}.q-d{display:none!important}.tb-obs,.tb-apr,.tc-obs{display:none!important}
+.tb-right .tb-ga,.tb-right .tb-gn,.tcard.free .tc-g,.tcard.guest .tc-n{display:none!important}.tcard.free,.tcard.guest{cursor:pointer}.pm-gt{width:100%;margin-top:10px}.q-d{display:none!important}.tb-obs,.tb-apr,.tc-obs{display:none!important}
 .sec-h:has(.tb-right){flex-wrap:wrap;align-items:baseline}
 .tb-right .tb-ga{border:0!important;background:none!important;color:var(--muted)!important;padding:0!important;min-height:0!important;font-weight:500!important;font-size:13px!important;text-decoration:underline;text-underline-offset:3px}
 .tfl{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px!important}.tfl::-webkit-scrollbar{display:none}.tfl button{flex:none;padding:6px 12px!important;font-size:13px!important;min-height:0!important}
@@ -2518,7 +2518,7 @@ function tablesBoard(T){const c=club(T.clubId);const n=c.tables||6;const map={};
   return`<div class="tcard free"${own?` data-act="tblMenu" data-t="${k}"`:''}>${hd('<span class="tpill">Свободен</span>')}<div class="tc-e">${own&&!fin?'Матчей в очереди нет — стол ждёт следующий раунд':''}</div>${own&&!fin?`<div class="tc-g"><button data-act="guestT" data-t="${k}">Отдать гостям</button></div>`:''}</div>`};
   const freeN=Array.from({length:n},(_,i)=>i+1).filter(k=>!map[k]&&!occ.has(k)).length;
   const gAll=own&&!fin&&T.status==='live'&&freeN?`<button class="btn sm ghost tb-ga" data-act="guestAll">Отдать гостям свободные · ${freeN}</button>`:'';
-  const gBack=own&&gSet.size?`<button class="btn sm ghost" data-act="guestNone">Вернуть все столы · ${gSet.size}</button>`:'';
+  const gBack=own&&gSet.size?`<button class="btn sm ghost tb-gn" data-act="guestNone">Вернуть все столы · ${gSet.size}</button>`:'';
   const fr=floorRanges(c);const F=fr&&UI.floorF!=null&&fr[UI.floorF]?UI.floorF:null;const all=Array.from({length:n},(_,i)=>i+1);
   const grid=ks=>`<div class="tables">${ks.map(card).join('')}</div>`;
   const body=fr?`${fr.length?`<div class="fpills sm tfl"><button class="${F==null?'on':''}" data-act="floorF" data-v="">Все</button>${fr.map((x,i)=>`<button class="${F===i?'on':''}" data-act="floorF" data-v="${i}">${esc(x.name)}</button>`).join('')}</div>`:''}${fr.map((x,i)=>{if(F!=null&&F!==i)return'';const ks=all.filter(k=>k>=x.a&&k<=x.b);const bz=ks.filter(k=>occ.has(k)).length;return`<div class="tfloor"><b>${esc(x.name)}</b><span>столы ${x.a}–${x.b} · ${bz?'занято '+bz+' из '+ks.length:'все свободны'}</span></div>${grid(ks)}`}).join('')}`:grid(all);
