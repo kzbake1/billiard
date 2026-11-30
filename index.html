@@ -732,6 +732,9 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .ed .pm-acts{margin-top:auto!important}
 .ed .sch-x .fpills button{min-width:56px;min-height:44px}
 .ed .err:empty{display:none}
+.ed .field input,.ed .field select{min-height:48px;font-size:15px}
+.ed .tm input{width:100%}
+.ed .ed-tabs{margin-bottom:16px}
 .ed .sch-g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;gap:12px;margin-bottom:12px;align-items:end}
 .ed .sch-g .field{margin:0}
 .ed .sch-g select{height:48px}
@@ -3264,11 +3267,11 @@ function tErr(d,de,l,v){if(!d)return'Укажите дату начала';if(de
 // окно «Изменить турнир»: две вкладки — «О турнире» и «Сетка»
 function edTabs(T,on){if(T.match)return'';return`<div class="seg ed-tabs" role="tablist"><button role="tab" class="${on==='info'?'on':''}" data-act="edTab" data-v="info">О турнире</button><button role="tab" class="${on==='grid'?'on':''}" data-act="edTab" data-v="grid">Сетка</button></div>`}
 function edGridLockHTML(T){const reg=T.status==='reg';
-  return`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>Изменить турнир</b></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>${edTabs(T,'grid')}
+  return`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>Изменить турнир</b><span>${T&&T.pair?pairW(T.players.length):T.players.length+' участник'+plural(T.players.length)}</span></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>${edTabs(T,'grid')}
   <div class="ed-lock">${reg?`<b>Сначала жеребьёвка</b><p>Сетку задают после жеребьёвки. Откройте вкладку «Участники» и проведите жеребьёвку — потом здесь можно выбрать формат сетки.</p><div class="pm-acts"><button class="btn blue" data-act="edToPeople">Перейти к участникам</button></div>`:`<b>Турнир уже идёт — сетку изменить нельзя</b><p>Встречи сыграны, поэтому формат сетки закреплён. Название, дату и остальное можно менять на вкладке «О турнире».</p>`}</div></div>`}
 function editTHTML(T){const pub=UI.ePub===undefined?isPub(T):UI.ePub;const kind=T.match?'матч':'турнир';
   const more=UI.eMore!==undefined?UI.eMore:!!(T.dateEnd||T.orgName||T.orgPhone||T.video||(T.tv||[]).length||(T.category&&T.category!=='Клубный'));
-  return`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>${T.match?'Изменить встречу':'Изменить турнир'}</b></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>${edTabs(T,'info')}
+  return`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>${T.match?'Изменить встречу':'Изменить турнир'}</b><span>${T&&T.pair?pairW(T.players.length):T.players.length+' участник'+plural(T.players.length)}</span></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>${edTabs(T,'info')}
   <div class="field"><label>Название</label><input id="e-title" value="${esc(T.title)}"></div>
   <div class="field"><label>Дисциплина</label><select id="e-disc">${DISC.map(d=>`<option ${T.discipline===d?'selected':''}>${d}</option>`).join('')}</select></div>
   <div class="wz-row2 wz-dt"><div class="field"><label>Дата</label><input id="e-date" type="date" value="${esc(T.date)}"></div><div class="field"><label>Время начала</label><div class="tm${T.time?'':' e'}"><input id="e-time" type="time" value="${esc(T.time||'')}" oninput="this.parentNode.classList.toggle('e',!this.value)"><span>--:--</span></div></div></div>
