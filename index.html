@@ -727,6 +727,8 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .np-pl svg{width:18px;height:18px}
 .np-sim{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:-4px 0 14px;display:flex;flex-direction:column;gap:8px}.np-sim>b{font-size:13px;font-weight:600;color:var(--accent-ink)}.np-sr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:8px;padding:8px 10px}.np-sr span{display:flex;flex-direction:column;min-width:0}.np-sr b{font-size:14px}.np-sr small{font-size:12.5px;color:var(--muted)}.np-sr em{font-style:normal;font-size:12.5px;color:var(--muted)}
 .pl-m{display:none}
+.prep-t .pn{display:none}.prep-t em span{color:inherit!important}
+footer:empty{display:none}
 @media(max-width:640px){
 .pl-p{padding:16px!important}
 .pl-p .ph{margin-bottom:4px}.pl-p .ph h3{margin:0;font-size:17px}
@@ -896,8 +898,9 @@ body:has(.np-p input:focus) .prep:not(.prep-m){display:none}
 .th-hero .th-draft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:8px 12px;font-size:13px}
 .th-hero .th-draft>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.th-hero .th-draft .lnk{flex:none}
 .prep:not(.prep-m){position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:8px}
-.prep:not(.prep-m) .prep-t{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--muted)}
+.prep:not(.prep-m) .prep-t{display:block;width:100%;font-size:13px;line-height:1.35;color:var(--muted)}
 .prep:not(.prep-m) .prep-t span{display:inline}
+.prep .prep-t .pw{display:none!important}
 .prep:not(.prep-m) .prep-t b{display:none}
 .prep:not(.prep-m) .prep-t .prep-s{margin:0}
 .prep:not(.prep-m) .prep-t .prep-s::before{content:'\00a0· '}
@@ -1347,7 +1350,7 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 <nav id="ptabs" class="ptabs" aria-label="Разделы"></nav>
 <div id="ticker"></div>
 <main id="app"></main>
-<footer><span>kazbilliard — турнирная платформа</span></footer>
+<footer></footer>
 <div id="modal"></div>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
@@ -2444,7 +2447,7 @@ function renderPairs(T,list0,own,ed){const c=club(T.clubId);
 function prepBar(T){const n=T.players.length;const late=T.drawn&&T.players.some(p=>!p.no);
   if(T.match)return`<div class="prep prep-m"><div class="prep-t"><b>Встреча один на один</b><span>${n<2?`<em>добавьте ${n?'второго игрока':'двух игроков'}</em>`:'игроки готовы'} · до ${raceW(T,T.raceTo)}</span>${n===2?`<div class="pm-fo"><b>Фора · до скольки шаров партия</b>${T.players.map(p=>`<label><span>${esc(sname(p.name))}</span><input type="number" inputmode="numeric" min="1" max="15" value="${(T.foP&&foOk(T.foP[p.id]))||FBX}" data-act="prepFo" data-pid="${p.id}"></label>`).join('')}</div>`:''}</div><div class="prep-a"><button class="btn blue" data-act="matchStart" ${n!==2?'disabled':''}>Начать встречу</button></div></div>`;
   if(n<2)return'';
-  return`<div class="prep"><div class="prep-t"><b>Подготовка</b><span>${T.pair?pairW(n):n+' участник'+plural(n)}${(T.judges||[]).length?' · судей '+(T.judges||[]).length:''}</span><span class="prep-s">${n<2?'Добавьте хотя бы двух участников':T.drawn?(late?'<em>Добавлены новые участники — проведите жеребьёвку заново</em>':'<i class="ok">✓</i> Жеребьёвка проведена'):'Сначала жеребьёвка, потом схема турнира'}</span></div>
+  return`<div class="prep"><div class="prep-t"><b>Подготовка</b><span>${T.pair?pairW(n):n+' участник'+plural(n)}${(T.judges||[]).length?' · судей '+(T.judges||[]).length:''}</span><span class="prep-s">${n<2?'Добавьте хотя бы двух участников':T.drawn?(late?'<em><span class="pw">Добавлены новые участники — проведите жеребьёвку заново</span><span class="pn">Нужна жеребьёвка заново</span></em>':'<i class="ok">✓</i> Жеребьёвка проведена'):'Сначала жеребьёвка, потом схема'}</span></div>
   <div class="prep-a"><button class="btn ghost" data-act="drawOpen" ${n<2?'disabled':''}>${IC.dice}${T.drawn?'<span class="pw">Жеребьёвка заново</span><span class="pn">Жеребьёвка</span>':'Жеребьёвка'}</button><button class="btn blue" data-act="schOpen" ${n<2||!T.drawn||late?`disabled title="Сначала проведите жеребьёвку"`:''}>${IC.grid}<span class="pw">Задать схему турнира</span><span class="pn">Задать схему</span></button></div></div>`}
 function gridOpts(n){const N=nextPow2(Math.max(2,n)),o=[];[4,8,16].forEach(k=>{if(playoffK({playoff:k},n)===k)o.push(['de:'+k,deName(n,k)])});
   o.push(['se','Олимпийка '+N],['gp','Группы + плей-офф'],['rr','Круговая']);return o}
