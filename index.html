@@ -637,6 +637,7 @@ nav.main a{white-space:nowrap}
 /* столы — карточки (вариант A, 21.11.2026) */
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:150px;box-sizing:border-box;display:flex;flex-direction:column}
+@media(max-width:640px){.lt-p .lt-go{width:100%;justify-content:center;min-height:48px;font-size:15px}.lt-p>p.muted{margin:-6px 0 12px!important}}
 @media(max-width:640px){.pm .pm-row.ed{display:grid!important;grid-template-columns:minmax(0,1fr) 64px!important;align-items:center;gap:12px;padding:8px 0!important;text-align:left}.pm .pm-row.ed .pm-n{text-align:left!important;font-size:16px;font-weight:600;justify-self:start}.pm .pm-row.ed .pm-s{width:64px!important;height:46px!important;justify-self:end;margin:0!important}.pm:has(.pm-row.ed) .pm-note{font-size:13px;margin:10px 0 0}}
 @media(max-width:640px){
 .cp-top:has(.cm-back){flex-direction:column;align-items:flex-start;gap:2px}.cp-top .cm-back{margin:0}
@@ -2577,9 +2578,9 @@ function renderPeople(T,b){
   const tools=`<div class="ptools">${isOwner(T)?`<button data-act="printList">${IC.print}Печать</button><button data-act="xlsList">${IC.xls}Excel</button>`:''}${ed?`<button data-act="impList">${IC.up}Загрузить из Excel</button><input type="file" id="imp-file" accept=".xlsx" hidden>`:''}</div>`;
   const list=`<div class="panel pl-p${!T.players.length&&ed?' pl-empty':''}"><div class="ph"><h3>Участники · ${T.players.length}${f?` <span class="muted" style="font-weight:400;font-size:13px">из них женщин ${f}</span>`:''}</h3>${T.players.length?tools:''}</div>${T.players.length?`<div class="tb-wrap"><table class="tb"><thead><tr>${th('pos',T.drawn?'№':'#','pos')}${th('name','Игрок')}${th('lvl','Уровень','c')}${th('sex','Пол','c')}${th('birth','Г.р.','c')}${th('country','Страна')}${th('city','Город')}${th('club','Клуб')}${th('rank','Звание')}${ed?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>`:(ed?`<div class="pempty sm"><b>Пока никого</b><span>Добавьте участников в форме «Новый участник».</span><div class="pe-l">Список уже есть в Excel? <button data-act="impList">Загрузить</button> · <button data-act="tplList">шаблон</button></div><input type="file" id="imp-file" accept=".xlsx" hidden></div>`:'<div class="muted">Участники появятся, когда клуб их зарегистрирует.</div>')}</div>`;
   if(!ed){if(!(own&&T.status==='live'&&!T.pair&&!T.match&&!T.stages&&!build(T).finished))return list;
-    const lp=`<div class="panel"><h3>Опоздавший игрок</h3><p class="muted" style="margin:-4px 0 12px;font-size:13px">Если в сетке есть свободное место и судья согласен — игрок встанет туда по жребию.</p>
+    const lp=`<div class="panel np-p lt-p"><h3>Опоздавший игрок</h3><p class="muted" style="margin:-4px 0 12px;font-size:13px">Если в сетке есть свободное место и судья согласен — игрок встанет туда по жребию.</p>
      <div class="row2"><div class="field"><label>Имя</label><input id="lt-first" autocomplete="off"></div><div class="field"><label>Фамилия</label><input id="lt-last" autocomplete="off"></div></div><div id="lt-sim"></div>
-     <button class="btn blue" data-act="lateFind">Найти место</button><div class="err" id="lt-err"></div></div>`;
+     <button class="btn blue lt-go" data-act="lateFind">+ Найти место</button><div class="err" id="lt-err"></div></div>`;
     return`<div class="two">${list}<div>${lp}</div></div>`}
   const c=club(T.clubId);
   const side=`<div class="panel np-p" style="margin-bottom:14px"><h3>Новый участник</h3>
