@@ -637,6 +637,24 @@ nav.main a{white-space:nowrap}
 /* столы — карточки (вариант A, 21.11.2026) */
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:150px;box-sizing:border-box;display:flex;flex-direction:column}
+.tc-mno{display:none}
+@media(max-width:640px){
+.tb-obs,.tb-apr,.tc-obs{display:none!important}
+.sec-h:has(.tb-right){flex-wrap:wrap;align-items:baseline}
+.tb-right .tb-ga{border:0!important;background:none!important;color:var(--muted)!important;padding:0!important;min-height:0!important;font-weight:500!important;font-size:13px!important;text-decoration:underline;text-underline-offset:3px}
+.tfl{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px!important}.tfl::-webkit-scrollbar{display:none}.tfl button{flex:none;padding:6px 12px!important;font-size:13px!important;min-height:0!important}
+.tables:has(>.tcard){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.tables>.tcard{grid-column:1/-1;min-height:0}
+.tcard.live,.tcard.call{box-shadow:none!important}
+.tcard.live .tc-s,.tcard.call .tc-s{display:none}
+.tc-mno{display:inline;color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none}
+.tcard .tc-g button{color:var(--muted)!important;text-decoration:none!important;font-size:13px;font-weight:500}
+.tables>.tcard.nx{order:1}
+.tables>.tcard.free:not(.nx),.tables>.tcard.off{grid-column:auto;order:2;padding:10px 12px;min-height:0}
+.tcard.free:not(.nx) .tc-e,.tcard.free:not(.nx) .tc-g,.tcard.off .tc-e{display:none}
+.tcard.free:not(.nx) .tc-h,.tcard.off .tc-h{flex-direction:column;align-items:flex-start;gap:4px;margin:0}
+.tcard.free:not(.nx) .tc-h .tpill,.tcard.off .tc-h .tpill{padding:0;background:none;font-size:12px;color:var(--muted)}
+}
 .tcard.live{border-color:var(--live);box-shadow:0 0 0 1px var(--live);cursor:pointer}
 .tcard.call{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
 .tcard.off{background:var(--bg)}
@@ -2487,22 +2505,22 @@ function tablesBoard(T){const c=club(T.clubId);const n=c.tables||6;const map={};
   const freeK=Array.from({length:n},(_,i)=>i+1).filter(k=>!occ.has(k));const nextOf={};freeK.forEach((k,i)=>{if(q[i])nextOf[k]=q[i]});
   const fill=own&&Object.keys(nextOf).length>1?`<button class="btn sm blue" data-act="callAll">Вызвать на все свободные · ${Object.keys(nextOf).length}</button>`:'';
   const card=k=>{const x=map[k];const stg=CUR&&CUR.b?stageMap(CUR.b):{};
-  const hd=(pill)=>`<div class="tc-h"><b>Стол ${k}${tvOf(T,k)?TVB:''}</b><span class="tc-hr">${own?`<button class="tc-obs" data-act="obsCopy" data-t="${k}" title="Скопировать ссылку на табло для трансляции" aria-label="Ссылка на табло для трансляции, стол ${k}">${VID}</button>`:''}${pill}</span></div>`;
+  const hd=(pill,mn)=>`<div class="tc-h"><b>Стол ${k}${mn?`<span class="tc-mno"> · Матч №${mn}</span>`:''}${tvOf(T,k)?TVB:''}</b><span class="tc-hr">${own?`<button class="tc-obs" data-act="obsCopy" data-t="${k}" title="Скопировать ссылку на табло для трансляции" aria-label="Ссылка на табло для трансляции, стол ${k}">${VID}</button>`:''}${pill}</span></div>`;
   if(x){const live=x.m.state==='live';const sub=[`Матч №${x.m.no}`,stg[x.m.id]||'',x.m.res.paused?'пауза':''].filter(Boolean).join(' · ');
     const gn=gSet.has(k)?`<div class="tc-g">После встречи стол уйдёт гостям${own?` · <button data-act="guestT" data-t="${k}">отменить</button>`:''}</div>`:(own&&!fin?`<div class="tc-g"><button data-act="guestT" data-t="${k}">Отдать гостям после встречи</button></div>`:'');
-    return`<div class="tcard ${live?'live':'call'}" data-act="match" data-mid="${x.m.id}">${x.m.res.video?`<a class="tc-tv" data-act="ext" href="${esc(x.m.res.video)}" target="_blank" rel="noopener">${IC.play}Смотреть</a>`:''}${hd(live?'<span class="tpill live"><i></i>Идёт</span>':'<span class="tpill call"><i></i>Вызваны</span>')}<div class="tc-s">${esc(sub)}</div><div class="tc-p">${live?`<span>${esc(pname(T,x.m.a))}${vfS(T,x.m.a)}</span><b>${x.m.res.sa}</b><span>${esc(pname(T,x.m.b))}${vfS(T,x.m.b)}</span><b>${x.m.res.sb}</b>`:`<span>${esc(pname(T,x.m.a))}${vfS(T,x.m.a)}</span><span>${esc(pname(T,x.m.b))}${vfS(T,x.m.b)}</span>`}</div>${gn}</div>`}
+    return`<div class="tcard ${live?'live':'call'}" data-act="match" data-mid="${x.m.id}">${x.m.res.video?`<a class="tc-tv" data-act="ext" href="${esc(x.m.res.video)}" target="_blank" rel="noopener">${IC.play}Смотреть</a>`:''}${hd(live?'<span class="tpill live"><i></i>Идёт</span>':'<span class="tpill call"><i></i>Вызваны</span>',x.m.no)}<div class="tc-s">${esc(sub)}</div><div class="tc-p">${live?`<span>${esc(pname(T,x.m.a))}${vfS(T,x.m.a)}</span><b>${x.m.res.sa}</b><span>${esc(pname(T,x.m.b))}${vfS(T,x.m.b)}</span><b>${x.m.res.sb}</b>`:`<span>${esc(pname(T,x.m.a))}${vfS(T,x.m.a)}</span><span>${esc(pname(T,x.m.b))}${vfS(T,x.m.b)}</span>`}</div>${gn}</div>`}
   if(gOff.has(k))return`<div class="tcard guest">${hd('<span class="tpill">Гости</span>')}<div class="tc-e">Стол отдан гостям — в турнир не вызывается</div>${own?`<div class="tc-n"><span></span><button class="btn sm ghost" data-act="guestT" data-t="${k}">Вернуть в турнир</button></div>`:''}</div>`;
   if(occ.has(k))return`<div class="tcard off">${hd('<span class="tpill">Занят</span>')}<div class="tc-e">Идёт матч другого турнира клуба</div></div>`;
   const nx=nextOf[k];
-  if(nx)return`<div class="tcard free">${hd('<span class="tpill">Свободен</span>')}<div class="tc-s">Следующий: матч №${nx.no}${stg[nx.id]?' · '+esc(stg[nx.id]):''}</div><div class="tc-n"><span>${esc(sname(pname(T,nx.a)))}${vfS(T,nx.a)}<br>${esc(sname(pname(T,nx.b)))}${vfS(T,nx.b)}</span><button class="btn sm blue" data-act="callT" data-mid="${nx.id}" data-t="${k}">Вызвать</button></div>${own?`<div class="tc-g"><button data-act="guestT" data-t="${k}">Отдать гостям</button></div>`:''}</div>`;
+  if(nx)return`<div class="tcard free nx">${hd('<span class="tpill">Свободен</span>')}<div class="tc-s">Следующий: матч №${nx.no}${stg[nx.id]?' · '+esc(stg[nx.id]):''}</div><div class="tc-n"><span>${esc(sname(pname(T,nx.a)))}${vfS(T,nx.a)}<br>${esc(sname(pname(T,nx.b)))}${vfS(T,nx.b)}</span><button class="btn sm blue" data-act="callT" data-mid="${nx.id}" data-t="${k}">Вызвать</button></div>${own?`<div class="tc-g"><button data-act="guestT" data-t="${k}">Отдать гостям</button></div>`:''}</div>`;
   return`<div class="tcard free">${hd('<span class="tpill">Свободен</span>')}<div class="tc-e">${own&&!fin?'Матчей в очереди нет — стол ждёт следующий раунд':''}</div>${own&&!fin?`<div class="tc-g"><button data-act="guestT" data-t="${k}">Отдать гостям</button></div>`:''}</div>`};
   const freeN=Array.from({length:n},(_,i)=>i+1).filter(k=>!map[k]&&!occ.has(k)).length;
-  const gAll=own&&!fin&&T.status==='live'&&freeN?`<button class="btn sm ghost" data-act="guestAll">Отдать гостям свободные · ${freeN}</button>`:'';
+  const gAll=own&&!fin&&T.status==='live'&&freeN?`<button class="btn sm ghost tb-ga" data-act="guestAll">Отдать гостям свободные · ${freeN}</button>`:'';
   const gBack=own&&gSet.size?`<button class="btn sm ghost" data-act="guestNone">Вернуть все столы · ${gSet.size}</button>`:'';
   const fr=floorRanges(c);const F=fr&&UI.floorF!=null&&fr[UI.floorF]?UI.floorF:null;const all=Array.from({length:n},(_,i)=>i+1);
   const grid=ks=>`<div class="tables">${ks.map(card).join('')}</div>`;
   const body=fr?`${fr.length?`<div class="fpills sm tfl"><button class="${F==null?'on':''}" data-act="floorF" data-v="">Все</button>${fr.map((x,i)=>`<button class="${F===i?'on':''}" data-act="floorF" data-v="${i}">${esc(x.name)}</button>`).join('')}</div>`:''}${fr.map((x,i)=>{if(F!=null&&F!==i)return'';const ks=all.filter(k=>k>=x.a&&k<=x.b);const bz=ks.filter(k=>occ.has(k)).length;return`<div class="tfloor"><b>${esc(x.name)}</b><span>столы ${x.a}–${x.b} · ${bz?'занято '+bz+' из '+ks.length:'все свободны'}</span></div>${grid(ks)}`}).join('')}`:grid(all);
-  return`<div class="sec"><div class="sec-h"><h2>Столы</h2><span class="muted">${busy?'играют за '+busy+' из '+n:'все '+n+' свободны'}${gOff.size?' · гостям отдано '+gOff.size:''}</span><span class="tb-right">${own?`<button class="btn sm ghost" data-act="obsLinks">${VID}Табло для трансляции</button>`:''}${own?`<label class="chk sm"><input type="checkbox" data-act="autoPr" ${T.autoPrint?'checked':''}><span>Печатать протокол при вызове</span></label>`:''}${gAll}${gBack}${fill}</span></div>${body}</div>`}
+  return`<div class="sec"><div class="sec-h"><h2>Столы</h2><span class="muted">${busy?'заняты '+busy+' из '+n:'все '+n+' свободны'}${gOff.size?' · гостям отдано '+gOff.size:''}</span><span class="tb-right">${own?`<button class="btn sm ghost tb-obs" data-act="obsLinks">${VID}Табло для трансляции</button>`:''}${own?`<label class="chk sm tb-apr"><input type="checkbox" data-act="autoPr" ${T.autoPrint?'checked':''}><span>Печатать протокол при вызове</span></label>`:''}${gAll}${gBack}${fill}</span></div>${body}</div>`}
 function renderTablesTab(T,b){
   const ready=b.all.filter(m=>m.state==='ready');
   return tablesBoard(T)+
