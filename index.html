@@ -517,7 +517,7 @@ button.step3 i{background:var(--accent);color:#fff}
 .th-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.th-links .btn{display:inline-flex;align-items:center;gap:7px}.th-links .tv{background:var(--live);border-color:var(--live);color:#fff}
 .th-over .draft{color:var(--muted)}.th-draft{margin-top:14px;font-size:14px;color:var(--sub);background:#FFF4D6;border:1px solid #FFF4D6;border-radius:8px;padding:10px 14px;display:inline-block}.th-draft .lnk{font-weight:600;color:var(--accent-ink)}
 .hl-tv{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#D93A26}.hl-tv svg{width:15px;height:15px}
-.dlg:has(.ed){max-width:560px;padding:34px 36px 30px}
+.dlg:has(>.ed){max-width:560px;padding:34px 36px 30px}
 .fpills button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer}
 .fpills button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
 .wz-hint{margin:10px 0 0;font-size:13px;color:var(--sub);background:var(--bg);border-radius:8px;padding:10px 12px}
@@ -859,7 +859,7 @@ html:has(#modal.open),body:has(#modal.open){overflow:hidden!important;overscroll
 }
 
 @media(max-width:640px){
-.dlg:has(.ed){display:flex;flex-direction:column}
+.dlg:has(>.ed){display:flex;flex-direction:column}
 .ed{display:flex;flex-direction:column;flex:1 0 auto;min-height:100%}
 .ed .pm-acts{margin-top:auto!important}
 .ed .sch-x .fpills button{min-width:56px;min-height:44px}
@@ -1062,7 +1062,7 @@ body:has(.prep:not(.prep-m)){padding-bottom:124px}
 .svst{top:auto!important}
 #toast{bottom:calc(16px + env(safe-area-inset-bottom))}
 #modal:has(.ed){padding:0;align-items:stretch}
-.dlg:has(.ed){max-width:none;max-height:none;height:100%;height:100dvh;border-radius:0;padding:0 16px;background:var(--bg)}
+.dlg:has(>.ed){max-width:none;max-height:none;height:100%;height:100dvh;border-radius:0;padding:0 16px;background:var(--bg)}
 .ed .pm-h{position:sticky;top:0;z-index:5;background:var(--bg);margin:0;padding:16px 0 12px}
 .ed .field input,.ed .field select{background:#fff;border-color:var(--line2)}
 .ed .wz-pub{margin:4px 0 12px}
