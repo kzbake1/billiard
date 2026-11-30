@@ -726,6 +726,15 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .np-pl{flex:none;width:32px;height:32px;border-radius:999px;background:var(--accent);color:#fff;display:grid;place-items:center}
 .np-pl svg{width:18px;height:18px}
 .np-sim{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:-4px 0 14px;display:flex;flex-direction:column;gap:8px}.np-sim>b{font-size:13px;font-weight:600;color:var(--accent-ink)}.np-sr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:8px;padding:8px 10px}.np-sr span{display:flex;flex-direction:column;min-width:0}.np-sr b{font-size:14px}.np-sr small{font-size:12.5px;color:var(--muted)}.np-sr em{font-style:normal;font-size:12.5px;color:var(--muted)}
+@media(max-width:640px){
+.two:has(.np-p)>div:last-child{order:-1}
+body:has(.np-p input:focus) .prep:not(.prep-m){display:none}
+.np-sim{gap:6px;padding:8px 10px}
+.np-sim .np-go{min-height:48px;padding:6px 10px}
+.np-sim .np-sr b{font-size:14px}.np-sim .np-sr small{font-size:12px}
+.np-pl{width:28px;height:28px}
+}
+
 #cab-t{margin-top:36px}
 .pr-promo{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:0 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center}.pr-promo>div:first-child{display:flex;flex-direction:column;gap:4px}.pr-promo b{font-size:16px}.pr-promo span{font-size:14px;color:var(--sub)}.pr-promo .cpr-f input{height:42px;width:200px}.pr-promo .cpr-ok{grid-column:1/-1}.pr-promo .cpr-f .err:empty{display:none}@media(max-width:640px){.pr-promo{grid-template-columns:1fr;padding:18px}.pr-promo .cpr-f input{flex:1;width:auto}}
 .th-reg{display:inline-flex;align-items:center;gap:8px;background:var(--ok);color:#fff;border-color:var(--ok);text-decoration:none}.th-reg:hover{filter:brightness(.95)}.th-links{display:flex;gap:10px;flex-wrap:wrap}
@@ -1724,6 +1733,8 @@ const isOwner=T=>S.session&&S.session===T.clubId;
 function tStatus(T,b){if(T.status==='reg')return'reg';return(b||build(T)).finished?'done':'live'}
 const ST_LABEL={reg:'Скоро',live:'Идёт',done:'Завершён'};const mNo=(T,m)=>T&&T.match?'Встреча':'Матч №'+m.no;
 function pname(T,slot){if(slot.t==='p'){const p=T.players.find(p=>p.id===slot.id);return p?p.name:'?'}if(slot.t==='bye')return'—';return slot.label||'…'}
+
+document.addEventListener('focusin',e=>{const t=e.target;if(!t||!(t.id==='np-last'||t.id==='np-first')||innerWidth>640)return;const p=t.closest('.np-p');if(!p)return;setTimeout(()=>{const y=p.getBoundingClientRect().top+scrollY-8;if(Math.abs(y-scrollY)>4)scrollTo({top:y,behavior:'smooth'})},250)});
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),2000)}
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 
