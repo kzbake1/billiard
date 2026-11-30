@@ -1,6 +1,6 @@
 (()=>{const DB={club:[{id:'c-1',owner:'u-club',name:'БК «Пирамида»',city:'Алматы',tables:8,floors:[],address:'',phone:'',instagram:'',tiktok:'',logo:'',deleted_at:null}],club_private:[{club_id:'c-1',roster:[]}],tournament:[],player:[],
  plan:[{id:'trial',title:'Пробный',months:1,price:0,active:true,sort:0},{id:'m1',title:'1 месяц',months:1,price:6000,active:true,sort:1},{id:'m6',title:'6 месяцев',months:6,price:30000,active:true,sort:2},{id:'m12',title:'12 месяцев',months:12,price:49000,active:true,sort:3}],
- club_admin:[{club_id:'c-1',trial_until:'2026-11-25',paid_until:null,status:'ok',plan_id:'trial',contact_name:'Ерлан',contact_phone:'+7 701 111 22 33',admin_note:''}],payment:[],admin_log:[],promo:[],expense:[],promo_use:[]};
+ club_admin:[{club_id:'c-1',trial_until:'2027-12-31',paid_until:null,status:'ok',plan_id:'trial',contact_name:'Ерлан',contact_phone:'+7 701 111 22 33',admin_note:''}],payment:[],admin_log:[],promo:[],expense:[],promo_use:[]};
 const T0=()=>new Date(Date.now()+5*3600e3).toISOString().slice(0,10);const addM=(d,m)=>{const [y,mo,dd]=d.split('-').map(Number);const t=new Date(Date.UTC(y,mo-1+m,dd));if(t.getUTCDate()!==dd)t.setUTCDate(0);return t.toISOString().slice(0,10)};
 function RPC(n,a){const isA=!!user&&user.id==='u-admin';
  if(n==='my_club')return{data:user&&user.id==='u-club'?'c-1':null};
