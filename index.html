@@ -1017,7 +1017,7 @@ body:has(.np-p input:focus) .prep:not(.prep-m){display:none}
 .prep:not(.prep-m) .prep-t .prep-s{margin:0}
 .prep:not(.prep-m) .prep-t .prep-s::before{content:'\00a0· '}
 body:has(.prep:not(.prep-m)){padding-bottom:124px}
-.svst{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
+.svst{top:auto!important}
 #toast{bottom:calc(16px + env(safe-area-inset-bottom))}
 #modal:has(.ed){padding:0;align-items:stretch}
 .dlg:has(.ed){max-width:none;max-height:none;height:100%;height:100dvh;border-radius:0;padding:0 16px;background:var(--bg)}
@@ -1725,7 +1725,7 @@ function svSet(st){if(st==='saving'){if(SVST==='ok'){clearTimeout(SVT);SVT=setTi
   clearTimeout(SVT);const was=SVST;SVST=st;if(st==='ok'){clearTimeout(SVR);if(was!=='ok'&&was!=='saving'){svShow('ok');SVT=setTimeout(()=>svShow(null),2500)}else svShow(null);return}
   if(st==='fail'){svShow('fail');clearTimeout(SVR);SVR=setTimeout(()=>{if(SVST==='fail')save()},6000)}else svShow(st)}
 function svShow(st){let el=document.getElementById('svst');if(!st){if(el)el.remove();return}if(!el){el=document.createElement('button');el.id='svst';el.type='button';document.body.appendChild(el)}
-  el.className='svst '+st;el.innerHTML=st==='ok'?'Сохранено ✓':st==='saving'?'Сохраняем…':st==='auth'?'Не сохранено — войдите снова':'Не сохранено — нет связи. Повторим сами';
+  el.className='svst '+st;el.innerHTML=st==='ok'?'Сохранено ✓':st==='saving'?'Сохраняем…':st==='auth'?'Не сохранено — войдите снова':'Не сохранено — нет связи. Повторим сами';toastPos(el);
   el.onclick=()=>{if(st==='auth'){if(!document.getElementById('rl-pass'))openModal(relogHTML())}else if(st==='fail')save()}}
 if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('online',()=>{if(SVST==='fail'||SVST==='saving')save()});
 const jsq=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,kk)=>(o[kk]=v[kk],o),{}):v);
