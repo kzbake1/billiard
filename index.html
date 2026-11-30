@@ -637,6 +637,7 @@ nav.main a{white-space:nowrap}
 /* столы — карточки (вариант A, 21.11.2026) */
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:150px;box-sizing:border-box;display:flex;flex-direction:column}
+@media(max-width:640px){.pm .pm-row.ed{display:grid!important;grid-template-columns:minmax(0,1fr) 64px!important;align-items:center;gap:12px;padding:8px 0!important;text-align:left}.pm .pm-row.ed .pm-n{text-align:left!important;font-size:16px;font-weight:600;justify-self:start}.pm .pm-row.ed .pm-s{width:64px!important;height:46px!important;justify-self:end;margin:0!important}.pm:has(.pm-row.ed) .pm-note{font-size:13px;margin:10px 0 0}}
 @media(max-width:640px){
 .cp-top:has(.cm-back){flex-direction:column;align-items:flex-start;gap:2px}.cp-top .cm-back{margin:0}
 .cb-st .cb-sec>.kc-h,.cb-st .cb-d{display:none!important}
