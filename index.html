@@ -744,8 +744,8 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 }
 
 @media(max-width:640px){
-#modal:has(.pm){padding:0!important;align-items:flex-end!important}
-#modal:has(.pm) .dlg{max-width:none;width:100%;max-height:92vh;max-height:92dvh;border-radius:16px 16px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))!important}
+#modal:has(.pm){padding:12px!important;align-items:center!important}
+#modal:has(.pm) .dlg{max-width:none;width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:16px;padding:18px 16px 16px!important}
 .pm .pm-h{margin-bottom:8px}
 .pm .pm-row{padding:8px 0}
 .pm .pm-n{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
