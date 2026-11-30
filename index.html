@@ -798,6 +798,20 @@ body.admv nav.main{flex:1;margin-left:0;gap:16px;align-self:stretch}body.admv .a
 .wz-more{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:4px 0 18px}.wz-more>summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.wz-more>summary::-webkit-details-marker{display:none}
 .wz-more>summary::before{content:'';width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-45deg);transition:transform .15s;flex:none;align-self:center;margin:0 4px 0 2px}.wz-more[open]>summary::before{transform:rotate(45deg)}
 .wz-more>summary span{font-weight:400;font-size:13px;color:var(--muted)}.wz-more[open]>summary span{display:none}.wz-more[open]{padding-bottom:18px}
+.wz-dt{grid-template-columns:1fr 1fr!important}
+.wz input[type=date],.wz input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:flex;align-items:center;text-align:left}
+.wz input[type=date]::-webkit-date-and-time-value,.wz input[type=time]::-webkit-date-and-time-value{text-align:left}
+.wz .tm{position:relative}.wz .tm>span{display:none;position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.wz .tm.e>span{display:block}.wz .tm.e input:not(:focus){color:transparent}
+.wz .ov-w:empty{display:none}
+.wz-more .wz-other{margin:16px 0 0;font-size:inherit;color:inherit}
+.wz-more .wz-other label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.wz-more .wz-other>div{display:flex;flex-wrap:wrap;gap:8px}
+.wz-more .wz-other .btn{flex:1 1 200px;justify-content:center;min-height:44px}
+.wz-pub+.wz-more{margin-top:14px}
+.wz .err:empty{display:none}
+.wz-more+.wz-acts,.wz-more+.err:empty+.wz-acts{margin-top:4px}
+
 .wz-pub{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-bottom:6px}.wz-pub .mut2{font-size:13px}
 .wz-acts+.wz-other{margin-top:16px;text-align:center}
 .wz-head{margin:8px 0 24px!important}.wz-head h1{margin:0 0 8px!important;line-height:1.15}.wz-head .muted{display:block;font-size:15px}
@@ -2562,18 +2576,18 @@ function renderCreate(){
     ${w.match||w.pair?`<div class="wz-kind"><span>${w.match?'Встреча двух игроков':'Парный турнир'}</span><button class="x" data-act="wKind" data-v="" aria-label="Обычный турнир" title="Вернуться к обычному турниру">×</button></div>`:''}
     <div class="field"><label>Название${w.match?' <small>необязательно</small>':''}</label><input data-w="title" value="${esc(w.title)}" maxlength="120" placeholder="${w.match?'Назовём по фамилиям игроков':'Например: Кубок клуба · декабрь'}"></div>
     <div class="field"><label>Дисциплина</label><select data-w="disc">${DISC.map(d=>`<option ${w.disc===d?'selected':''}>${d}</option>`).join('')}</select></div>
-    <div class="wz-row2"><div class="field"><label>Дата</label><input type="date" data-w="date" value="${w.date}"></div><div class="field"><label>Время начала <small>необязательно</small></label><input type="time" data-w="time" value="${esc(w.time)}"></div></div>
+    <div class="wz-row2 wz-dt"><div class="field"><label>Дата</label><input type="date" data-w="date" value="${w.date}"></div><div class="field"><label>Время начала</label><div class="tm${w.time?'':' e'}"><input type="time" data-w="time" value="${esc(w.time)}" oninput="this.parentNode.classList.toggle('e',!this.value)"><span>--:--</span></div></div></div>
     ${w.match?`<div class="field"><label>Игра до побед</label><input type="number" min="1" max="50" inputmode="numeric" data-w="mRace" value="${esc(w.mRace||8)}" style="max-width:140px"><p class="muted" style="font-size:13px;margin:6px 0 0">Сколько партий нужно выиграть, чтобы победить в матче.</p></div>`:''}
     <div class="ov-w" id="w-ov">${ovHTML(w.date,w.dateEnd,'')}</div>
-    <details class="wz-more" ${more?'open':''} ontoggle="if(UI.wiz)UI.wiz.more=this.open"><summary>Дополнительно<span>категория, несколько дней, организатор, трансляция</span></summary>
+    <div class="wz-pub"><button class="pm-sw${w.pub?' on':''}" data-act="wPub" data-v="${w.pub?0:1}" role="switch" aria-checked="${!!w.pub}"><i></i>Показывать на сайте</button><span class="mut2">${w.pub?`Игроки увидят ${kind} сразу после сохранения.`:`Черновик: ${kind} видите только вы.`}</span></div>
+    <details class="wz-more" ${more?'open':''} ontoggle="if(UI.wiz)UI.wiz.more=this.open"><summary>Дополнительно<span>${w.match||w.pair?'категория, несколько дней, организатор, трансляция':'категория, организатор, трансляция, другой формат'}</span></summary>
       <div class="wz-row2"><div class="field"><label>Категория</label><select data-w="cat">${CATS.map(d=>`<option ${w.cat===d?'selected':''}>${d}</option>`).join('')}</select></div><div class="field"><label>Дата окончания <small>если идёт несколько дней</small></label><input type="date" data-w="dateEnd" min="${w.date}" value="${esc(w.dateEnd)}"></div></div>
       <div class="wz-row2"><div class="field"><label>Организатор</label><input data-w="orgName" value="${esc(w.orgName)}" placeholder="Фамилия Имя"></div><div class="field"><label>Телефон / WhatsApp</label><input type="tel" inputmode="tel" data-w="orgPhone" value="${esc(w.orgPhone)}" placeholder="+7 700 000 00 00"></div></div>
       <div class="field" style="margin-bottom:0"><label>Канал трансляций <small>YouTube</small></label><input type="url" inputmode="url" data-w="video" value="${esc(w.video)}" placeholder="https://youtube.com/@club"><p class="muted" style="font-size:13px;margin:6px 0 0">Ссылка на канал клуба. Трансляцию каждой встречи судья добавит в пульте матча.</p></div>
+      ${w.match||w.pair?'':`<div class="wz-other"><label>Другой формат</label><div><button class="btn ghost" data-act="wKind" data-v="match">Встреча двух игроков</button><button class="btn ghost" data-act="wKind" data-v="pair">Парный турнир</button></div></div>`}
     </details>
-    <div class="wz-pub"><button class="pm-sw${w.pub?' on':''}" data-act="wPub" data-v="${w.pub?0:1}" role="switch" aria-checked="${!!w.pub}"><i></i>Показывать на сайте</button><span class="mut2">${w.pub?`Игроки увидят ${kind} сразу после сохранения.`:`Черновик: ${kind} видите только вы.`}</span></div>
     <div class="err" id="w-err"></div>
-    <div class="wz-acts"><button class="btn blue big" data-act="wSave">Сохранить</button><button class="btn ghost big" data-act="wDrop">Отмена</button></div>
-    ${w.match||w.pair?'':`<p class="wz-other">Нужен другой формат? <button class="lnk" data-act="wKind" data-v="match">Встреча двух игроков</button> · <button class="lnk" data-act="wKind" data-v="pair">Парный турнир</button></p>`}</div></div>`;
+    <div class="wz-acts"><button class="btn blue big" data-act="wSave">Сохранить</button><button class="btn ghost big" data-act="wDrop">Отмена</button></div></div></div>`;
 }
 function renderWizRoster(){
   const el=document.getElementById('wq-list');if(!el)return;const w=UI.wiz;const c=club(S.session);const q=w.q.trim().toLowerCase();
