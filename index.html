@@ -1666,6 +1666,7 @@ function lateSpots(T){
   const b0=build(T);if(b0.finished)return{why:'Турнир уже закончен'};
   const kept=b0.all.filter(m=>m.state==='done'||m.state==='live');
   const tryT=extra=>{const t2=Object.assign({},T,{players:[...T.players,Object.assign({id:'__late',name:'?'},extra)]});const b=build(t2);const by={};b.all.forEach(m=>by[m.id]=m);
+    const seen=new Set();b.all.forEach(m=>{if(m.a&&m.a.t==='p')seen.add(m.a.id);if(m.b&&m.b.t==='p')seen.add(m.b.id)});if(t2.players.some(p=>!seen.has(p.id)))return null;
     for(const m of kept){const x=by[m.id];if(!x||x.state!==m.state||x.a.id!==m.a.id||x.b.id!==m.b.id)return null}
     const my=b.all.find(m=>(m.a.id==='__late'||m.b.id==='__late')&&m.state==='ready');if(!my)return null;
     const op=my.a.id==='__late'?my.b:my.a;return{extra,op:op.t==='p'?op.id:null}};
