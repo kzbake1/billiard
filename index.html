@@ -2507,7 +2507,10 @@ function uniHTML(T,b){const f=flow(T);const L=b.lb.length;const pl=[];let p=b.K+
 const capSE=rounds=>({cls:'capd',cap:(m,i)=>i===rounds.length-1?'<b>Финал</b>':i===rounds.length-2?'<b>Полуфинал</b>':''});
 const LEGEND=`<div class="legend"><i><span class="r">●</span> играют</i><i><span class="g">●</span> на очереди</i></div>`;
 function thirdBox(T,b){return b.third?`<div class="p3t">Матч за 3 место</div>${mCard(T,b.third)}`:''}
-function renderGridTab(T,b){
+function renderGridTab(T,b){const h=renderGridTab0(T,b);if(!(T.format==='se'||T.format==='de')||!isOwner(T))return h;
+  const seen=new Set();b.all.forEach(m=>{if(m.a&&m.a.t==='p')seen.add(m.a.id);if(m.b&&m.b.t==='p')seen.add(m.b.id)});const lost=T.players.filter(p=>!seen.has(p.id));
+  return(lost.length?`<div class="lost-w" role="alert" style="background:var(--live-soft);color:var(--live-ink);border-radius:12px;padding:14px 18px;margin-bottom:14px;font-size:14px;font-weight:600">Не попали в сетку: ${lost.map(p=>esc(fio(p))).join(', ')}. Напишите нам в WhatsApp +7 776 430 83 22 — исправим</div>`:'')+h}
+function renderGridTab0(T,b){
   if(T.format==='se')return`<div class="withside"><div class="wm"><div style="margin-bottom:14px"><div class="lz">${LEGEND}${zoomCtl()}</div></div>${bracketHTML(T,b.rounds,Object.assign(capSE(b.rounds),{extra:thirdBox(T,b)}))}</div></div>`;
   if(T.format==='de'&&b.K){
     return`<div style="display:flex;justify-content:flex-end;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px"><div class="lz">${LEGEND}${zoomCtl()}</div></div>${uniHTML(T,b)}`}
