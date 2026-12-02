@@ -1727,7 +1727,8 @@ let S={clubs:[],tournaments:[],session:null,admin:false,adminExists:true,email:'
 const SB_URL='https://dhsrklircobualygdacz.supabase.co',SB_KEY='sb_publishable_CoPq83PXPQWtfTzMECB7jg_VI-tjPyM';
 let sb=null,saveQ=Promise.resolve(),pending=0;const OWN_TS={};
 const SNAP={t:{},own:{},club:null,players:null};
-const pTok=q=>String(q||'').toLowerCase().replace(/ё/g,'е').split(/\s+/).filter(Boolean);
+const KZF={'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у','һ':'х','і':'и'};const kzFold=q=>String(q||'').toLowerCase().replace(/ё/g,'е').replace(/[әғқңөұүһі]/g,c=>KZF[c]);
+const pTok=q=>kzFold(q).split(/\s+/).filter(Boolean);
 function pMatch(p,q){const t=Array.isArray(q)?q:pTok(q);if(!t.length)return true;const w=pTok((p.last||'')+' '+(p.first||'')+' '+(p.name||''));return t.every(x=>w.some(y=>y.startsWith(x)))}
 let PL_T=0;async function refreshPlayers(){if(!S.session||!SNAP.players||Date.now()-PL_T<30000)return;PL_T=Date.now();const c=club(S.session);const pl=await loadPlayers();if(!pl||!c||S.session!==c.id)return;let ch=0;const by=new Map((c.roster||[]).map(p=>[p.id,p]));
   pl.forEach(p=>{const j=JSON.stringify(pub(p));const loc=by.get(p.id);if(!loc){c.roster.push(p);SNAP.players[p.id]=j;ch++}else if(SNAP.players[p.id]!==j&&JSON.stringify(pub(loc))===SNAP.players[p.id]){Object.assign(loc,p);SNAP.players[p.id]=j;ch++}});if(ch)softRender()}
@@ -3170,7 +3171,7 @@ function adPlanHTML(id){const p=AD.plans.find(x=>x.id===id)||{title:'',months:1,
   <div class="field"><label>Порядок в списке</label><input id="pl-s" type="number" min="0" max="99" value="${p.sort}"></div>
   ${id==='trial'?'':`<label class="chk"><input type="checkbox" id="pl-a" ${p.active?'checked':''}><span>Показывать в окне «Продлить»</span></label>`}
   <button class="btn blue big" style="width:100%" data-act="adPlanSave" data-id="${esc(id)}">Сохранить</button><div class="err" id="pl-err"></div>`}
-const pNorm=p=>pTok((p.last||'')+' '+(p.first||'')).sort().join(' ');
+const pNorm=p=>pTok((p.last||'')+' '+(p.first||'')).map(w=>w.replace(/ы/g,'и').replace(/й/g,'и')).sort().join(' ');
 /* ===== Админка: тренеры ===== */
 async function adLoadCoaches(){if(AD.coLoading)return;AD.coLoading=true;const r=await sb.from('coach').select('id,player_id,data,sort,hidden').is('deleted_at',null).order('sort').order('created_at');AD.coLoading=false;AD.coaches=r.error?[]:(r.data||[]).map(coClean);if(/^#admin\/co/.test(location.hash))render()}
 function adCoachesPage(){if(!AD.coaches){adLoadCoaches();return'<div class="empty" role="status">Загружаем тренеров…</div>'}
