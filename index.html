@@ -1745,6 +1745,9 @@ const SB_URL='https://dhsrklircobualygdacz.supabase.co',SB_KEY='sb_publishable_C
 let sb=null,saveQ=Promise.resolve(),pending=0;const OWN_TS={};
 const SNAP={t:{},own:{},club:null,players:null};
 const KZF={'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у','һ':'х','і':'и'};const kzFold=q=>String(q||'').toLowerCase().replace(/ё/g,'е').replace(/[әғқңөұүһі]/g,c=>KZF[c]);
+const nmErr=(first,last)=>{first=String(first||'').trim();last=String(last||'').trim();if(!first||!last)return'Введите имя и фамилию';if(/\d/.test(first+last))return'В имени и фамилии не должно быть цифр';
+  const L=x=>(x.match(/\p{L}/gu)||[]).length;if(L(first)<2||L(last)<2)return'Имя и фамилия — минимум две буквы';if(/[^\p{L}\s'’\-.]/u.test(first+last))return'В имени и фамилии — только буквы';return''};
+if(typeof document!=='undefined')document.addEventListener('input',e=>{const t=e.target;if(t&&t.id&&/-(first|last)\d?$/.test(t.id)&&/\d/.test(t.value)){const p=t.selectionStart;t.value=t.value.replace(/\d/g,'');try{t.setSelectionRange(p-1,p-1)}catch(_){}const m=t.closest('.ed,.np-p,.lt-p,.pop,.wz')||document;const er=m.querySelector('[id$="-err"]');if(er)er.textContent='Цифры в имени не нужны'}},true);
 const pTok=q=>kzFold(q).split(/\s+/).filter(Boolean);
 function pMatch(p,q){const t=Array.isArray(q)?q:pTok(q);if(!t.length)return true;const w=pTok((p.last||'')+' '+(p.first||'')+' '+(p.name||''));return t.every(x=>w.some(y=>y.startsWith(x)))}
 let PL_T=0;async function refreshPlayers(){if(!S.session||!SNAP.players||Date.now()-PL_T<30000)return;PL_T=Date.now();const c=club(S.session);const pl=await loadPlayers();if(!pl||!c||S.session!==c.id)return;let ch=0;const by=new Map((c.roster||[]).map(p=>[p.id,p]));
@@ -3925,7 +3928,7 @@ const A={
   wBack(){UI.wiz.step--;render();window.scrollTo(0,0)},
   wAddR(el){const w=UI.wiz;const p=club(S.session).roster.find(x=>x.id===el.dataset.id);if(p)w.players.push(Object.assign({},p));render();const q=document.getElementById('wq');q&&q.focus()},
   async wAddP(){const w=UI.wiz,c=club(S.session);const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('wn-err');
-    const last=v('wn-last'),first=v('wn-first'),birth=v('wn-birth');if(!last||!first){e.textContent='Введите имя и фамилию';return}if(!birth){e.textContent='Укажите дату рождения — по ней отличаем однофамильцев';return}
+    const last=v('wn-last'),first=v('wn-first'),birth=v('wn-birth');{const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}if(!birth){e.textContent='Укажите дату рождения — по ней отличаем однофамильцев';return}
     if(UI.adding)return;UI.adding=1;let pre;try{pre=await pickBase(c,first,last,birth)}finally{UI.adding=0}
     let p=pre||(pre===false?null:(c.roster||[]).find(x=>x.last.toLowerCase()===last.toLowerCase()&&x.first.toLowerCase()===first.toLowerCase()&&x.birth===birth));
     if(!p){p=mkPlayer(first,last,birth,v('wn-city'),v('wn-rank'));c.roster=c.roster||[];c.roster.push(p)}
@@ -4019,12 +4022,12 @@ const A={
     c.tables=n;c.floors=fl.length>1?fl:[];UI.cabEdit=null;save();render();toast('Сохранено')},
   rEdit(el){if(VF.has(el.dataset.id)){toast('Проверенного игрока меняет только kazbilliard');return}const p=(club(S.session).roster||[]).find(x=>x.id===el.dataset.id);if(p)openModal(rEditHTML(p))},
   rSave(el){const c=club(S.session);const p=(c.roster||[]).find(x=>x.id===el.dataset.id);if(!p)return;const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('re-err');
-    const last=v('re-last'),first=v('re-first'),yb=v('re-birth'),y=+yb;if(!last||!first){e.textContent='Введите имя и фамилию';return}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
+    const last=v('re-last'),first=v('re-first'),yb=v('re-birth'),y=+yb;{const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
     const upd={last,first,name:last+' '+first,birth:yb?String(y):'',city:normCity(v('re-city')),rank:v('re-rank')||'б/р'};Object.assign(p,upd);
     S.tournaments.filter(T=>T.clubId===c.id&&T.status==='reg').forEach(T=>T.players.forEach(q=>{if(q.id===p.id)Object.assign(q,upd)}));save();closeModal();render();toast('Сохранено')},
   adPNew(){AD.pDup=null;openModal(adPEditHTML(null))},
   async adPAdd(el){const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('ep-err');
-    const last=v('ep-last'),first=v('ep-first'),yb=v('ep-birth'),y=+yb;if(!last||!first){e.textContent='Введите имя и фамилию';return}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
+    const last=v('ep-last'),first=v('ep-first'),yb=v('ep-birth'),y=+yb;{const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
     const k=pNorm({last,first,name:last+' '+first});const dup=(AD.players||[]).filter(p=>pNorm(p)===k);
     if(dup.length&&AD.pDup!==k){AD.pDup=k;e.innerHTML='Такой игрок уже есть: '+dup.map(p=>'<b>'+esc(fio(p))+'</b> ('+esc([byear(p),p.city].filter(Boolean).join(', ')||'без данных')+')').join(', ')+'. Если это другой человек — нажмите ещё раз.';el.textContent='Всё равно добавить';return}
     const d={last,first,sex:v('ep-sex'),birth:yb?String(y):'',country:v('ep-st'),city:normCity(v('ep-gr')),club:v('ep-club'),rank:v('ep-rank'),lvl:v('ep-lvl')};const vf=document.getElementById('ep-vf').checked;
@@ -4032,7 +4035,7 @@ const A={
     if(vf)VF.add(r.data);AD.pDup=null;AD.players=(await loadPlayers())||AD.players;closeModal();AD.pQ=last;render();toast(first+' '+last+' добавлен в базу')},
   adPEdit(el){const p=(AD.players||[]).find(x=>x.id===el.dataset.id);if(p)openModal(adPEditHTML(p))},
   async adPSave(el){const p=(AD.players||[]).find(x=>x.id===el.dataset.id);if(!p)return;const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('ep-err');
-    const last=v('ep-last'),first=v('ep-first'),yb=v('ep-birth'),y=+yb;if(!last||!first){e.textContent='Введите имя и фамилию';return}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
+    const last=v('ep-last'),first=v('ep-first'),yb=v('ep-birth'),y=+yb;{const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
     const n=Object.assign({},p,{last,first,name:last+' '+first,sex:v('ep-sex'),birth:yb?String(y):'',country:v('ep-st'),city:normCity(v('ep-gr')),club:v('ep-club'),rank:v('ep-rank'),lvl:v('ep-lvl')});el.disabled=true;
     const r=await sb.from('player').update({data:pub(n)}).eq('id',p.id).select('id');el.disabled=false;if(r.error||!r.data||!r.data.length){e.textContent='Не получилось сохранить';return}
     Object.assign(p,n);closeModal();render();toast('Игрок сохранён')},
@@ -4138,7 +4141,7 @@ const A={
     S.tournaments.unshift(T);save();UI.tab[T.id]='people';go('t-'+T.id);toast('Турнир создан — добавьте игроков')},
   async addP(){const T=CUR.T,c=club(T.clubId);if(T.status!=='reg'){toast('Турнир уже идёт — состав менять нельзя');return}const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('np-err');
     const last=v('np-last'),first=v('np-first'),birth=v('np-birth'),y=+birth;
-    if(!last||!first){e.textContent='Введите имя и фамилию';return}if(birth&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
+    {const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}if(birth&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
     const x={sex:v('np-sex'),country:v('np-st'),club:v('np-club'),lvl:v('np-lvl')};
     if(UI.adding)return;UI.adding=1;let pre;try{pre=await pickBase(c,first,last,birth?String(y):'')}finally{UI.adding=0}if(pre&&T.players.some(q=>q.id===pre.id)){e.textContent='Этот игрок уже в турнире';return}
     const r=addPlayer(T,c,first,last,birth?String(y):'',normCity(v('np-gr')),v('np-rank'),x,pre===null?undefined:pre);if(r){e.textContent=r;return}
@@ -4173,7 +4176,7 @@ const A={
   seedP(el){const T=CUR.T;const p=T.players.find(x=>x.id===el.dataset.id);if(!p)return;p.seed=!p.seed;save();render()},
   editP(el){const T=CUR.T;if(!isOwner(T))return;if(VF.has(el.dataset.id)){toast('Проверенного игрока меняет только kazbilliard');return}const p=T.players.find(x=>x.id===el.dataset.id);if(p)openModal(editPHTML(T,p))},
   saveP(el){const T=CUR.T,c=club(T.clubId);const p=T.players.find(x=>x.id===el.dataset.id);if(!p)return;const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('ep-err');
-    const last=v('ep-last'),first=v('ep-first'),y=+v('ep-birth');const yb=v('ep-birth');if(!last||!first){e.textContent='Введите имя и фамилию';return}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
+    const last=v('ep-last'),first=v('ep-first'),y=+v('ep-birth');const yb=v('ep-birth');{const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
     const upd={last,first,name:last+' '+first,sex:v('ep-sex'),birth:yb?String(y):'',country:v('ep-st'),city:normCity(v('ep-gr')),club:v('ep-club'),rank:v('ep-rank'),lvl:v('ep-lvl')};Object.assign(p,upd);
     const r=(c.roster||[]).find(x=>x.id===p.id);if(r)Object.assign(r,upd);save();closeModal();render();toast('Сохранено')},
   drawT(){const T=CUR.T;if(T.status!=='reg')return;const a=T.players.map((p,i)=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -4233,7 +4236,7 @@ const A={
   async lateFind(el){const T=CUR.T,c=club(T.clubId);if(!isOwner(T))return;const e=document.getElementById('lt-err')||{};e.textContent='';
     let p=null;const rid=el&&el.dataset&&el.dataset.id;
     if(rid){p=(c.roster||[]).find(x=>x.id===rid);if(!p)return}
-    else{const v=id=>(document.getElementById(id).value||'').trim();const last=v('lt-last'),first=v('lt-first');if(!last||!first){e.textContent='Введите имя и фамилию';return}
+    else{const v=id=>(document.getElementById(id).value||'').trim();const last=v('lt-last'),first=v('lt-first');{const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}
       const pre=await pickBase(c,first,last,'');p=pre||{_new:true,first,last,name:last+' '+first}}
     if(p.id&&T.players.some(q=>q.id===p.id)){e.textContent='Этот игрок уже в турнире';return}
     const r=lateSpots(T);if(!r.spots){e.textContent=r.why;return}
@@ -4249,7 +4252,7 @@ const A={
   addR(el){const T=CUR.T,c=club(T.clubId);const p=c.roster.find(x=>x.id===el.dataset.id);if(!p)return;if(T.players.some(q=>q.id===p.id)){toast('Уже в турнире');return}if(T.match&&T.players.length>=2){toast('Во встрече только два игрока');return}T.players.push(pub(Object.assign({country:'Казахстан',club:c.name},p)));save();render();toast(fio(p)+' в турнире')},
   pairPick(el){const c=club(CUR.T.clubId);const p=(c.roster||[]).find(x=>x.id===el.dataset.id);if(!p)return;const pp=UI.pp||(UI.pp=[{},{}]);let i=pp.findIndex(x=>!x||!(x.last||'').trim());if(i<0||i>1)i=1;pp[i]={id:p.id,last:p.last,first:p.first};if(i===0&&!pp.cityTouched&&p.city)pp.city=p.city;render();const q=document.getElementById('rs-q');if(q)q.focus()},
   async addPair(){const T=CUR.T,c=club(T.clubId);PL_T=0;try{await refreshPlayers()}catch(_){}const e=document.getElementById('pp-err');const v=id=>(document.getElementById(id).value||'').trim();
-    const raw=[1,2].map(i=>({last:v('pp-last'+i),first:v('pp-first'+i),id:((UI.pp||[])[i-1]||{}).id||''}));if(raw.some(x=>!x.last||!x.first)){e.textContent='Введите имя и фамилию обоих игроков';return}
+    const raw=[1,2].map(i=>({last:v('pp-last'+i),first:v('pp-first'+i),id:((UI.pp||[])[i-1]||{}).id||''}));if(raw.some(x=>nmErr(x.first,x.last))){e.textContent=nmErr(raw.map(x=>x.first).join(' '),raw.map(x=>x.last).join(' '))||'Введите имя и фамилию обоих игроков';return}
     const city=normCity(v('pp-gr'));const lc=x=>x.toLowerCase().replace(/ё/g,'е');
     const ms=raw.map(x=>{let p=x.id&&(c.roster||[]).find(r=>r.id===x.id);if(p&&(lc(p.last)!==lc(x.last)||lc(p.first)!==lc(x.first)))p=null;if(!p)p=(c.roster||[]).find(r=>lc(r.last||'')===lc(x.last)&&lc(r.first||'')===lc(x.first));return p?{p,isNew:false}:{p:mkPlayer(x.first,x.last,'',city),isNew:true}});
     if(ms[0].p.id===ms[1].p.id){e.textContent='В паре должны быть два разных игрока';return}
