@@ -1509,6 +1509,7 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 .pp-o{grid-template-columns:40px minmax(0,1fr) auto}.pp-av{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px}.pp-h2{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}.pp-h2.w{color:var(--ok)}.pp-h2.l{color:var(--live-ink)}
 a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 @media(max-width:720px){.pp-st{grid-template-columns:1fr 1fr;gap:8px;margin:-24px 0 20px}.pp-s{padding:12px 14px}.pp-s b{font-size:24px}.pp-2{grid-template-columns:1fr}.pp-r{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 16px}.pp-d{grid-column:1/-1;font-size:12px}.pp-wl{display:none}.pp-o{grid-template-columns:40px minmax(0,1fr) auto}}
+.ep-ph{display:flex;gap:14px;align-items:center;margin:4px 0 14px;padding:12px;background:var(--bg);border-radius:12px}.ep-av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:20px;overflow:hidden}.ep-av img,.pp-av img,.pp-hero .ch-av img{width:100%;height:100%;object-fit:cover;display:block}.ep-ph .lg-tx span{display:block;font-size:13px;color:var(--muted);margin:2px 0 8px}.pp-av{overflow:hidden}.pp-hero .ch-av.im{overflow:hidden;padding:0}
 </style>
 </head>
 <body>
@@ -1751,6 +1752,8 @@ function tData(T){const d=Object.assign({},T);delete d.id;delete d.clubId;return
 const SAFE_NUM=new Set(['p_ind','p_grp','tables','raceTo','race','sa','sb','table','no','seed','n','count','advance','ts','start','end','pauseAt','pausedMs','closedAt','k','final','ser','turn','stopAt','fa','ff','ba','bb']);
 const SAFE_URL=new Set(['video','link']);
 const PHOTO_RE=/^https:\/\/dhsrklircobualygdacz\.supabase\.co\/storage\/v1\/object\/public\/coach-photo\/[a-z0-9]{1,12}\/photo\.webp(\?v=[0-9]{1,16})?$/;
+const PPHOTO_RE=/^https:\/\/dhsrklircobualygdacz\.supabase\.co\/storage\/v1\/object\/public\/player-photo\/[a-z0-9]{1,12}\/photo\.webp(\?v=[0-9]{1,16})?$/;
+const pAv=(p,nm)=>p&&p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy">`:esc(ini(nm||fio(p||{})));
 const LOGO_RE=/^https:\/\/dhsrklircobualygdacz\.supabase\.co\/storage\/v1\/object\/public\/club-logo\/[0-9a-f-]{36}\/logo\.webp(\?v=[0-9]{1,16})?$/;
 const avHTML=c=>c&&c.logo?`<img src="${esc(c.logo)}" alt="" loading="lazy">`:esc(ini((c||{}).name));
 function cleanData(v,k){
@@ -1760,7 +1763,7 @@ function cleanData(v,k){
   if(typeof v!=='string')return v;
   if(SAFE_NUM.has(k)){const n=Number(v);return Number.isFinite(n)?n:0}
   if(k==='logo')return LOGO_RE.test(v)?v:'';
-  if(k==='photo')return PHOTO_RE.test(v)||/^\/img\/coach\/[a-z0-9]{1,12}\.webp$/.test(v)?v:'';
+  if(k==='photo')return PHOTO_RE.test(v)||PPHOTO_RE.test(v)||/^\/img\/coach\/[a-z0-9]{1,12}\.webp$/.test(v)?v:'';
   if(SAFE_URL.has(k))return/^https?:\/\/[^\s"'<>`]+$/i.test(v)?v:'';
   if(k==='date'||k==='dateEnd')return/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
   if(k==='time')return/^\d{1,2}:\d{2}$/.test(v)?v:'';
@@ -2195,19 +2198,19 @@ function renderCoach(id){if(S.coaches===undefined){loadCoaches();return'<div cla
   <div class="co-v${secs.length?'':' solo'}"><div class="ch"><i class="ch-ph">${coAv(c)}</i><div class="ch-hd"><h1>${esc(c.name)}</h1>${chips?`<div class="ch-ch">${chips}</div>`:''}</div>${facts?`<ul class="ch-fc">${facts}</ul>`:''}${side}</div>
   ${secs.length?`<div class="co-2">${secs.join('')}</div>`:''}</div></div>`}
 /* ---------- профиль игрока ---------- */
-function pHist(id){const ts=[],ms=[];let info=null,infoD='';
+function pHist(id){const ts=[],ms=[];let info=null,infoD='',photo='',photoD='';
   S.tournaments.forEach(T=>{if(!isPub(T)||T.pair||T.status==='reg')return;const me=T.players.find(p=>p.id===id);if(!me)return;
-    if((T.date||'')>=infoD){info=me;infoD=T.date||''}
+    if((T.date||'')>=infoD){info=me;infoD=T.date||''}if(me.photo&&(T.date||'')>=photoD){photo=me.photo;photoD=T.date||''}
     let b;try{b=build(T)}catch(e){return}
     const my=b.all.filter(m=>(m.a.t==='p'&&m.a.id===id)||(m.b.t==='p'&&m.b.id===id));
     my.forEach(m=>{if(m.state!=='done'||!m.res||m.res.tp)return;const isA=m.a.t==='p'&&m.a.id===id;const o=isA?m.b:m.a;if(!o||o.t!=='p')return;
-      ms.push({T,m,opp:o.id,oppName:(q=>q?fio(q):pname(T,o))(T.players.find(x=>x.id===o.id)),me:isA?m.res.sa:m.res.sb,op:isA?m.res.sb:m.res.sa,win:!!(m.winner&&m.winner.id===id),t:m.res.end||m.res.ts||Date.parse(T.date||0)||0})});
+      ms.push({T,m,opp:o.id,oppName:(q=>q?fio(q):pname(T,o))(T.players.find(x=>x.id===o.id)),oppPh:((T.players.find(x=>x.id===o.id)||{}).photo||''),me:isA?m.res.sa:m.res.sb,op:isA?m.res.sb:m.res.sa,win:!!(m.winner&&m.winner.id===id),t:m.res.end||m.res.ts||Date.parse(T.date||0)||0})});
     if(T.parent)return;
     let st='';const pl=b.finished&&b.places?b.places.find(x=>x.ids.includes(id)):null;
     if(pl)st=pl.from;else if(my.some(m=>m.state==='live'))st='live';else if(my.some(m=>m.state==='ready'||m.state==='wait'))st='play';else if(!b.finished)st='out';
     ts.push({T,pl,st,w:0,l:0})});
   ms.forEach(x=>{const t=ts.find(y=>y.T===x.T);if(t){x.win?t.w++:t.l++}});
-  ts.sort((a,b)=>(b.T.date||'').localeCompare(a.T.date||''));ms.sort((a,b)=>b.t-a.t);return{info,ts,ms}}
+  ts.sort((a,b)=>(b.T.date||'').localeCompare(a.T.date||''));ms.sort((a,b)=>b.t-a.t);return{info:info&&Object.assign({},info,{photo:photo||info.photo||''}),ts,ms}}
 function renderPlayer(id){const H=pHist(id);
   const back=`<a class="back" href="#home" style="display:inline-block;margin-bottom:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Все турниры</a>`;
   if(!H.info)return back+'<div class="empty">Игрок не найден или ещё не играл в опубликованных турнирах.</div>';
@@ -2222,10 +2225,10 @@ function renderPlayer(id){const H=pHist(id);
   const sec=(t,nn,body)=>`<section class="hs"><div class="hs-h"><h2>${t}</h2>${nn?`<span>${nn}</span>`:''}</div>${body}</section>`;
   const stTxt=x=>x.pl?`<em class="pp-pl${x.pl.from<=3?' top':''}">${x.pl.from===x.pl.to?x.pl.from:x.pl.from+'–'+x.pl.to} место</em>`:x.st==='live'?'<em class="pp-pl lv">Играет</em>':x.st==='play'?'<em class="pp-pl ok">В игре</em>':'<em class="pp-pl">Выбыл</em>';
   const hist=`<div class="hlist pp-h">${H.ts.map(x=>{const c=club(x.T.clubId)||{};return`<a class="pp-r" href="#t-${x.T.id}"><span class="pp-d">${esc(x.T.date?fdate(x.T.date):'')}</span><span class="pp-t"><b>${esc(x.T.title)}</b><small>${esc([c.name,x.T.city].filter(Boolean).join(' · '))}</small></span><span class="pp-wl">${x.w+x.l?`${x.w}–${x.l}`:''}</span>${stTxt(x)}</a>`}).join('')}</div>`;
-  const OP={};H.ms.forEach(x=>{const o=OP[x.opp]||(OP[x.opp]={id:x.opp,name:x.oppName,w:0,l:0});x.win?o.w++:o.l++});
+  const OP={};H.ms.forEach(x=>{const o=OP[x.opp]||(OP[x.opp]={id:x.opp,name:x.oppName,photo:'',w:0,l:0});if(x.oppPh&&!o.photo)o.photo=x.oppPh;x.win?o.w++:o.l++});
   const ops=Object.values(OP).sort((a,b)=>(b.w+b.l)-(a.w+a.l)||b.w-a.w).slice(0,5);
-  const opH=ops.length?`<div class="hlist pp-h">${ops.map(o=>`<a class="pp-r pp-o" href="#p-${o.id}"><i class="pp-av">${esc(ini(o.name))}</i><span class="pp-t"><b>${esc(o.name)}</b><small>${o.w+o.l} ${plW(o.w+o.l,['встреча','встречи','встреч'])}</small></span><em class="pp-h2 ${o.w>o.l?'w':o.w<o.l?'l':''}">${o.w}:${o.l}</em></a>`).join('')}</div>`:'';
-  return back+`<section class="chero pp-hero"><div class="ch-av">${esc(ini(nm))}</div><div><div class="ch-ey">Игрок</div><h1>${esc(nm)}</h1>${meta?`<div class="ch-meta">${meta}</div>`:''}<div class="ch-ac"><button class="btn p" data-act="shareP" data-id="${esc(id)}">${IC.share||''}Поделиться</button></div></div></section>`+
+  const opH=ops.length?`<div class="hlist pp-h">${ops.map(o=>`<a class="pp-r pp-o" href="#p-${o.id}"><i class="pp-av${o.photo?' im':''}">${pAv(o,o.name)}</i><span class="pp-t"><b>${esc(o.name)}</b><small>${o.w+o.l} ${plW(o.w+o.l,['встреча','встречи','встреч'])}</small></span><em class="pp-h2 ${o.w>o.l?'w':o.w<o.l?'l':''}">${o.w}:${o.l}</em></a>`).join('')}</div>`:'';
+  return back+`<section class="chero pp-hero"><div class="ch-av${p.photo?' im':''}">${pAv(p,nm)}</div><div><div class="ch-ey">Игрок</div><h1>${esc(nm)}</h1>${meta?`<div class="ch-meta">${meta}</div>`:''}<div class="ch-ac"><button class="btn p" data-act="shareP" data-id="${esc(id)}">${IC.share||''}Поделиться</button></div></div></section>`+
     stats+(medal||formH?`<div class="pp-2">${medal?`<div class="panel pp-b"><h3>Медали</h3>${medal}</div>`:''}${formH?`<div class="panel pp-b"><h3>Последние матчи</h3>${formH}<p class="muted pp-lg"><span class="w">В</span> победа · <span class="l">П</span> поражение, слева — самый свежий</p></div>`:''}</div>`:'')+
     sec('Турниры',H.ts.length,hist)+(opH?sec('Соперники','чаще всего',opH):'')}
 // порядок клубов: Chimba первым, дальше — кто раньше подключился
@@ -2708,6 +2711,7 @@ function drawCheck(){const T=CUR.T,u=UI.dm;if(!T||!u)return false;const n=T.play
   const b=document.getElementById('dr-ok');if(b)b.disabled=!ok;return ok}
 function editPHTML(T,p){const reg=T.status==='reg';
   return`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>Участник</b>${p.no?`<span>жребий №${p.no}</span>`:''}</div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>
+  <div class="ep-ph"><i class="ep-av${p.photo?' im':''}">${pAv(p)}</i><div class="lg-tx"><b>Фото игрока</b><span>Только с согласия игрока. Будет видно в его профиле на сайте.</span><div class="lg-bt"><label class="btn sm ghost">${p.photo?'Заменить':'Добавить фото'}<input type="file" accept="image/png,image/jpeg,image/webp" data-pphoto="${esc(p.id)}" hidden></label>${p.photo?`<button class="btn sm ghost" data-act="pPhotoDel" data-id="${esc(p.id)}">Убрать</button>`:''}</div></div></div>
   <div class="wz-row2"><div class="field"><label>Имя</label><input id="ep-first" value="${esc(p.first||p.name.split(' ').slice(1).join(' '))}"></div><div class="field"><label>Фамилия</label><input id="ep-last" value="${esc(p.last||p.name.split(' ')[0])}"></div></div>
   <div class="wz-row2"><div class="field"><label>Пол</label><select id="ep-sex"><option ${p.sex!=='Ж'?'selected':''}>М</option><option ${p.sex==='Ж'?'selected':''}>Ж</option></select></div><div class="field"><label>Год рождения</label><input id="ep-birth" type="number" inputmode="numeric" value="${esc(byear(p))}"></div></div>
   <div class="wz-row2"><div class="field"><label>Ст⁠рана</label><div class="kc"><input data-src="ctry" role="combobox" aria-autocomplete="list" spellcheck="false" id="ep-st" type="search" value="${esc(p.country||'')}" autocomplete="kb-ctry"><div class="kc-l" role="listbox" hidden></div></div></div><div class="field"><label>Го⁠род</label><div class="kc"><input data-src="city" role="combobox" aria-autocomplete="list" spellcheck="false" id="ep-gr" type="search" autocomplete="kb-city" value="${esc(p.city||'')}"><div class="kc-l" role="listbox" hidden></div></div></div></div>
@@ -3724,6 +3728,16 @@ function renderPrice(){const wa='https://wa.me/77764308322?text='+encodeURICompo
   ${S.session?'':`<section class="prw-s"><h2>Как подключиться</h2><ol class="prw-st">${steps.map(([t,d],k)=>`<li><i>${k+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ol></section>`}
   <p class="prw-q">Остались вопросы? <a href="${wa}" target="_blank" rel="noopener">Напишите в WhatsApp</a> — расскажем, как всё устроено.</p></div>`}
 function logoRow(c,adm){return`<div class="lgrow"><div class="lg-av${c.logo?' im':''}">${avHTML(c)}</div><div class="lg-tx"><b>Логотип клуба</b><span>Квадратная картинка PNG или JPG, до 5 МБ. На сайте будет в круге.</span><div class="lg-bt"><label class="btn sm ghost">${c.logo?'Заменить':'Загрузить логотип'}<input type="file" accept="image/png,image/jpeg,image/webp" data-logo="${esc(c.id)}" data-adm="${adm?1:''}" hidden></label>${c.logo?`<button class="btn sm ghost" data-act="logoDel" data-id="${esc(c.id)}" data-adm="${adm?1:''}">Убрать</button>`:''}</div></div></div>`}
+async function pPhotoBlob(file){if(!/^image\/(png|jpeg|webp)$/.test(file.type))throw new Error('Нужна картинка PNG или JPG');if(file.size>15e6)throw new Error('Файл слишком большой');
+  const bmp=await createImageBitmap(file);const S=400,s0=Math.min(bmp.width,bmp.height),cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d');x.imageSmoothingQuality='high';
+  x.drawImage(bmp,(bmp.width-s0)/2,(bmp.height-s0)/2,s0,s0,0,0,S,S);
+  for(const q of [.85,.7,.55]){const b=await new Promise(ok=>cv.toBlob(ok,'image/webp',q));if(b&&b.size<290000)return b}throw new Error('Не удалось сжать фото')}
+function pPhotoApply(id,url){S.tournaments.forEach(t=>{if(!isOwner(t))return;let ch=0;t.players.forEach(p=>{if(p.id===id&&(p.photo||'')!==url){p.photo=url;ch=1}});});
+  (S.clubs||[]).forEach(c=>(c.roster||[]).forEach(r=>{if(r.id===id)r.photo=url}));save();render();const T=CUR&&CUR.T;const p=T&&T.players.find(x=>x.id===id);if(p&&document.querySelector('.ed'))openModal(editPHTML(T,p))}
+async function pPhotoFile(inp){const id=inp.dataset.pphoto,f=inp.files&&inp.files[0];inp.value='';if(!f||!sb||!/^[a-z0-9]{1,12}$/.test(id))return;toast('Загружаем фото…');
+  try{const b=await pPhotoBlob(f);const path=id+'/photo.webp';const up=await sb.storage.from('player-photo').upload(path,b,{upsert:true,contentType:'image/webp',cacheControl:'3600'});
+    if(up.error)throw new Error(/row-level|policy|403|Unauthorized/i.test(up.error.message||'')?'Фото этого игрока уже поставил другой клуб — напишите нам в WhatsApp':'Не удалось загрузить');
+    pPhotoApply(id,sb.storage.from('player-photo').getPublicUrl(path).data.publicUrl+'?v='+Date.now());toast('Фото добавлено')}catch(e){toast(e.message||'Не удалось загрузить')}}
 async function logoBlob(file){if(!/^image\/(png|jpeg|webp)$/.test(file.type))throw new Error('Нужна картинка PNG, JPG или WebP');if(file.size>5*1024*1024)throw new Error('Файл больше 5 МБ');
   const bmp=await createImageBitmap(file);const W0=bmp.width,H0=bmp.height,sc=Math.min(1,1200/Math.max(W0,H0)),tw=Math.round(W0*sc),th=Math.round(H0*sc);
   const t=document.createElement('canvas');t.width=tw;t.height=th;const tx=t.getContext('2d');tx.drawImage(bmp,0,0,tw,th);const d=tx.getImageData(0,0,tw,th).data;
@@ -3990,6 +4004,7 @@ const A={
   shareP(el){const u=location.origin+'/player/'+encodeURIComponent(el.dataset.id);const t=document.querySelector('.pp-hero h1');const title=(t?t.textContent:'Игрок')+' — kazbilliard';
     if(navigator.share){navigator.share({title,url:u}).catch(()=>{});return}
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Ссылка скопирована')).catch(()=>prompt('Ссылка на профиль',u))},
+  async pPhotoDel(el){const id=el.dataset.id;if(!/^[a-z0-9]{1,12}$/.test(id)||!sb)return;const r=await sb.storage.from('player-photo').remove([id+'/photo.webp']);if(r.error){toast('Не получилось убрать фото');return}pPhotoApply(id,'');toast('Фото убрано')},
   coCity(el){UI.cocity=el.dataset.v;render()},
   coMe(el){coCollect();AD.co.player_id=el.dataset.id||'';const p=(AD.players||[]).find(x=>x.id===AD.co.player_id);if(p){if(!AD.co.name)AD.co.name=coPName(p);if(!AD.co.city&&p.city)AD.co.city=p.city;if(!AD.co.rank&&p.rank&&RANKS.includes(p.rank))AD.co.rank=p.rank}render()},
   coAddSt(el){coCollect();const p=(AD.players||[]).find(x=>x.id===el.dataset.id);if(!p||AD.co.students.some(x=>x.id===p.id))return;AD.co.students.push({id:p.id,name:coPName(p),rank:p.rank||'',city:normCity(p.city||'')});render();setTimeout(()=>{const i=document.getElementById('co-sq');if(i)i.focus()},0)},
@@ -4222,7 +4237,7 @@ document.addEventListener('click',e=>{if(UI.tmenu&&!(e.target.closest&&e.target.
   if(a==='fmt'||a==='seedMode'||a==='callSel'||a==='pmFo'||a==='prepFo'||a==='pmTable'||a==='pmRace'||a==='pmScore'||a==='pmStart'||a==='pmVideo'||a==='autoPr')return;
   if(A[a]){e.preventDefault();A[a](el)}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.logo){logoFile(t);return}if(t.dataset&&t.dataset.rkf){rkFile(t);return}if(t.id==='ad-month'){AD.month=t.value;render();return}setTimeout(()=>{const w1=document.getElementById('w-ov');if(w1&&UI.wiz)w1.innerHTML=ovHTML(UI.wiz.date,UI.wiz.dateEnd,'');const e1=document.getElementById('e-ov');if(e1&&CUR&&CUR.T){const g=i=>{const x=document.getElementById(i);return x?x.value:''};e1.innerHTML=ovHTML(g('e-date'),g('e-end'),CUR.T.id)}},0);const wz=t.dataset&&t.dataset.w==='date';if(t.id==='e-date'||wz){const en=document.querySelector(wz?'[data-w=dateEnd]':'#e-end');if(en){en.min=t.value;if(en.value&&t.value&&en.value<t.value){en.value=t.value;if(wz&&UI.wiz)UI.wiz.dateEnd=t.value}}if(wz&&UI.wiz)UI.wiz.date=t.value}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.logo){logoFile(t);return}if(t.dataset&&t.dataset.pphoto){pPhotoFile(t);return}if(t.dataset&&t.dataset.rkf){rkFile(t);return}if(t.id==='ad-month'){AD.month=t.value;render();return}setTimeout(()=>{const w1=document.getElementById('w-ov');if(w1&&UI.wiz)w1.innerHTML=ovHTML(UI.wiz.date,UI.wiz.dateEnd,'');const e1=document.getElementById('e-ov');if(e1&&CUR&&CUR.T){const g=i=>{const x=document.getElementById(i);return x?x.value:''};e1.innerHTML=ovHTML(g('e-date'),g('e-end'),CUR.T.id)}},0);const wz=t.dataset&&t.dataset.w==='date';if(t.id==='e-date'||wz){const en=document.querySelector(wz?'[data-w=dateEnd]':'#e-end');if(en){en.min=t.value;if(en.value&&t.value&&en.value<t.value){en.value=t.value;if(wz&&UI.wiz)UI.wiz.dateEnd=t.value}}if(wz&&UI.wiz)UI.wiz.date=t.value}
   if(t.id==='e-end'||(t.dataset&&t.dataset.w==='dateEnd')){const st=document.querySelector(t.id==='e-end'?'#e-date':'[data-w=date]');if(st&&t.value&&st.value&&t.value<st.value){t.value=st.value;if(UI.wiz&&t.dataset.w)UI.wiz.dateEnd=st.value}}
 
   const a=e.target.dataset&&e.target.dataset.act;
