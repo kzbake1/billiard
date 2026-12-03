@@ -246,6 +246,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .legend i{font-style:normal}.legend .r{color:var(--live-ink)}.legend .g{color:var(--ok)}
 /* tables */
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.mfa-p .mfa-st{margin:0 0 12px;padding-left:20px;line-height:1.5}.mfa-p .mfa-st li{margin-bottom:6px}.mfa-qr{display:block;margin:4px auto 12px;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}.mfa-sec{font-size:13px;text-align:center;margin:0 0 16px}.mfa-sec code{font-size:14px;letter-spacing:.04em;word-break:break-all}.mfa-in{font-size:24px!important;letter-spacing:.3em;text-align:center}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
 table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
 .tb th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;font-weight:700;padding:6px;border-bottom:1px solid var(--line)}
@@ -1838,12 +1839,26 @@ function relogHTML(){return`<div class="mh"><div><h3>Войдите снова</
   <label class="field"><span>Почта</span><input id="rl-email" type="email" value="${esc(S.email||'')}" autocomplete="username"></label>
   <label class="field"><span>Пароль</span><input id="rl-pass" type="password" autocomplete="current-password"></label><div class="err" id="rl-err"></div>
   <div class="bar"><button class="btn blue" data-act="relogin">Войти и сохранить</button></div>`}
+async function mfaState(){const f=await sb.auth.mfa.listFactors();const all=(f.data&&f.data.all)||[];const ok=all.find(x=>x.factor_type==='totp'&&x.status==='verified');if(ok)return{id:ok.id,mode:'code'};
+  for(const x of all)if(x.status!=='verified')await sb.auth.mfa.unenroll({factorId:x.id});
+  const e=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'kazbilliard'});if(e.error||!e.data)return{err:'Не удалось включить защиту. Обновите страницу.'};
+  return{id:e.data.id,mode:'enroll',qr:e.data.totp&&e.data.totp.qr_code||'',secret:e.data.totp&&e.data.totp.secret||''}}
+function mfaHTML(){const m=S.mfa||{};const qr=/^data:image\/svg\+xml/.test(m.qr||'')?m.qr:'';
+  const top=m.mode==='enroll'?`<h1 style="font-size:30px">Защита входа</h1><p class="muted lead">Один раз подключите приложение с кодами — дальше вход будет по паролю и коду с телефона.</p>
+  <div class="panel mfa-p"><ol class="mfa-st"><li>Установите на телефон <b>Google Authenticator</b> (или любое приложение с кодами).</li><li>В приложении нажмите «+» → «Сканировать QR-код» и наведите камеру:</li></ol>
+  ${qr?`<img class="mfa-qr" src="${esc(qr)}" alt="QR-код для приложения" width="180" height="180">`:''}<p class="muted mfa-sec">Не сканируется? Введите ключ вручную:<br><code>${esc((m.secret||'').replace(/(.{4})/g,'$1 ').trim())}</code></p>
+  <ol class="mfa-st" start="3"><li>Введите 6 цифр, которые показало приложение:</li></ol>`
+  :`<h1 style="font-size:30px">Код из приложения</h1><p class="muted lead">Откройте Google Authenticator на телефоне и введите 6 цифр для kazbilliard.</p><div class="panel mfa-p">`;
+  return`<div style="max-width:440px;margin:24px auto 0">${m.err?`<div class="empty">${esc(m.err)}</div>`:top+`<div class="field"><label>Код</label><input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="000000" class="mfa-in"></div>
+  <button class="btn blue big" data-act="mfaGo">${m.mode==='enroll'?'Подключить и войти':'Войти'}</button><div class="err" id="mfa-err"></div></div>`}
+  <p class="muted" style="text-align:center;margin-top:16px">Потеряли телефон? Напишите в WhatsApp <span style="white-space:nowrap">+7 776 430 83 22</span> · <a href="#" data-act="logout">Выйти</a></p></div>`}
 async function loadSession(){
   S.session=null;S.admin=false;S.email='';SNAP.club=null;SNAP.players=null;
   const {data}=await sb.auth.getSession();const u=data&&data.session&&data.session.user;
   if(!u)return;S.email=u.email||'';S.pwOk=!!(u.user_metadata&&u.user_metadata.pw_changed);
-  const [mc,ad]=await Promise.all([sb.rpc('my_club'),sb.rpc('is_admin')]);
-  S.admin=!!ad.data;if(S.admin&&PUB_KB&&!mc.data){S.admin=false;S.adminOff=true;await sb.auth.signOut({scope:'local'});S.email='';return}
+  const [mc,ad,am]=await Promise.all([sb.rpc('my_club'),sb.rpc('is_admin'),sb.rpc('admin_mfa_need')]);
+  S.admin=!!(ad.data||am.data);S.mfa=null;if(S.admin&&PUB_KB&&!mc.data){S.admin=false;S.adminOff=true;await sb.auth.signOut({scope:'local'});S.email='';return}
+  if(S.admin&&!mc.data){try{const a=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(!a.data||a.data.currentLevel!=='aal2'){S.admin=false;S.mfa=await mfaState()}}catch(e){S.admin=false;S.mfa={err:'Не удалось проверить вход. Обновите страницу.'}}}
   S.sub=null;if(mc.data){sb.rpc('my_subscription').then(r=>{S.sub=r.data?cleanData(r.data):null;if(location.hash==='#cabinet'||location.hash==='#price')render()});}
   if(mc.data){let c=S.clubs.find(x=>x.id===mc.data);if(!c){const q=await sb.from('club').select('id,name,city,tables,floors,address,phone,instagram,tiktok,logo,is_test,created_at').eq('id',mc.data).maybeSingle();if(q.data){c=Object.assign({roster:[]},cleanData(q.data));S.clubs.push(c)}}if(c){S.session=c.id;const pl=await loadPlayers();PL_T=Date.now();c.roster=pl||[];SNAP.players=pl?Object.fromEntries(pl.map(p=>[p.id,JSON.stringify(pub(p))])):null;
     SNAP.club=JSON.stringify([c.name,c.city,c.tables,c.address,c.phone,c.instagram,c.tiktok,c.logo,c.floors||[]]);}}
@@ -3029,6 +3044,7 @@ function adTop(cur){const T=[['','Обзор'],['clubs','Клубы'],['pays','�
   AD.nav=`<nav class="adm-tabs">${T.map(([k,l])=>`<a href="#admin${k?'/'+k:''}" class="${cur===k?'on':''}${k==='ads'?' rk':''}">${l}</a>`).join('')}</nav><div class="adm-me"><span>${esc(S.email)}</span><button class="btn sm ghost" data-act="logout">Выйти</button></div>`;return''}
 function renderAdmin(){
   if(!S.admin){
+    if(S.mfa)return mfaHTML();
     if(!S.adminExists)return`<div style="max-width:520px"><h1>Первый запуск</h1><p class="muted lead">Создайте администратора платформы. Код установки вам передали вместе со ссылкой на сайт.</p>
     <div class="panel"><div class="field"><label>Код установки</label><input id="bs-code" autocomplete="off"></div><div class="field"><label>Ваша почта</label><input id="bs-email" type="email" autocomplete="username"></div><div class="field"><label>Пароль (от 8 символов)</label><input id="bs-pass" type="password" autocomplete="new-password"></div><button class="btn blue big" data-act="bootstrap">Создать администратора</button><div class="err" id="bs-err"></div></div></div>`;
     return`<div style="max-width:440px;margin:24px auto 0"><h1 style="font-size:34px">Вход администратора</h1><p class="muted lead">Управление клубами платформы.</p><div class="panel"><div class="field"><label>Почта</label><input id="lg-email" type="email" autocomplete="username"></div><div class="field"><label>Пароль</label><input id="lg-pass" type="password" autocomplete="current-password"></div><button class="btn blue big" data-act="login">Войти</button><div class="err" id="lg-err"></div></div></div>`}
@@ -4105,11 +4121,15 @@ const A={
       saveQ=saveQ.then(async()=>{if(!sb||SNAP.own[id]||sj===undefined)return;const r=await sb.from('tournament').update({deleted_at:null}).eq('id',id);if(!r.error){SNAP.t[id]=sj;SNAP.own[id]=1}}).catch(()=>{});save()}})},
   async login(el){const e=document.getElementById('lg-err');const email=document.getElementById('lg-email').value.trim(),password=document.getElementById('lg-pass').value;if(!email||!password){e.textContent='Введите почту и пароль';return}
     el.disabled=true;const r=await sb.auth.signInWithPassword({email,password});if(r.error){el.disabled=false;e.textContent='Неверная почта или пароль';return}
-    await loadSession();pendRestore();if(S.session)go('cabinet');else if(S.admin)go('admin');else if(S.adminOff){S.adminOff=false;el.disabled=false;e.innerHTML='Это вход для клубов. Админка — <a href="https://admin.kazbilliard.com">admin.kazbilliard.com</a>';return}else{e.textContent='К этой почте не привязан клуб — обратитесь к администратору';await sb.auth.signOut({scope:'local'});await loadSession();el.disabled=false}},
+    await loadSession();pendRestore();if(S.session)go('cabinet');else if(S.admin||S.mfa){if(location.hash.startsWith('#admin'))render();else go('admin')}else if(S.adminOff){S.adminOff=false;el.disabled=false;e.innerHTML='Это вход для клубов. Админка — <a href="https://admin.kazbilliard.com">admin.kazbilliard.com</a>';return}else{e.textContent='К этой почте не привязан клуб — обратитесь к администратору';await sb.auth.signOut({scope:'local'});await loadSession();el.disabled=false}},
   async relogin(el){const e=document.getElementById('rl-err');const email=(document.getElementById('rl-email').value||'').trim(),password=document.getElementById('rl-pass').value;if(!email||!password){e.textContent='Введите почту и пароль';return}
     el.disabled=true;const r=await sb.auth.signInWithPassword({email,password});if(r.error){el.disabled=false;e.textContent='Неверная почта или пароль';return}
     const mc=await sb.rpc('my_club');if(mc.data!==S.session){el.disabled=false;e.textContent='Это вход другого клуба — войдите почтой этого клуба';await sb.auth.signOut({scope:'local'});return}
     UI.relog=false;closeModal();await doSave();toast('Вход выполнен — результаты сохранены')},
+  async mfaGo(el){const i=document.getElementById('mfa-code'),e=document.getElementById('mfa-err');const code=(i&&i.value||'').replace(/\D/g,'');if(code.length!==6){e.textContent='Введите 6 цифр из приложения';return}
+    if(!S.mfa||!S.mfa.id)return;el.disabled=true;e.textContent='';const r=await sb.auth.mfa.challengeAndVerify({factorId:S.mfa.id,code});
+    if(r.error){el.disabled=false;e.textContent=/expired|invalid|code/i.test(r.error.message||'')?'Код не подошёл. Проверьте время на телефоне и введите новый код.':'Не получилось, попробуйте ещё раз';i.value='';i.focus();return}
+    const was=S.mfa.mode;S.mfa=null;await loadSession();render();toast(was==='enroll'?'Защита включена':'Вход выполнен')},
   async logout(){await sb.auth.signOut({scope:'local'});await loadSession();go(ADM?'admin':'home')},
   reload(){location.reload()},
   tvAdd(){const w=document.getElementById('e-tv');const T=CUR&&CUR.T;if(!w||!T||w.children.length>=30)return;const used=[...w.querySelectorAll('.tv-k')].map(x=>+x.value);const n=club(T.clubId).tables||6;let k=1;while(used.includes(k)&&k<n)k++;w.insertAdjacentHTML('beforeend',tvRow(T,{table:k,video:''}))},
@@ -4292,7 +4312,7 @@ document.addEventListener('pointerdown',e=>{const r=document.getElementById('fin
 document.addEventListener('focusin',e=>{if(e.target.id==='pq')renderFind()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.id==='pq'){const r=document.getElementById('find-res');if(r)r.innerHTML='';e.target.blur()}});
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.dn!=null&&UI.dm){UI.dm.nums[e.target.dataset.dn]=e.target.value;drawCheck();return}if(e.target.id==='sch-race'&&UI.sch){UI.sch.race=Math.max(1,Math.min(999,Math.floor(+e.target.value||0)||1))}if(e.target.id==='ad-promo'){adPromoCheck();return}if(e.target.id==='cpr-in'){const er=document.getElementById('cpr-err');if(er)er.textContent=''}if(e.target.id==='ac-promo'){const h=document.getElementById('ac-phint'),c=e.target.value.trim().toUpperCase(),p=AD.promos.find(x=>x.code===c);if(h)h.textContent=!c?'':!p?'Такого промокода нет':!p.active?'Промокод выключен':p.kind==='months'?`${promoWhat(p)} к бесплатному периоду сразу`:`${promoWhat(p)} — применится к первой оплате`;return}if(e.target.id==='ad-q'){AD.q=e.target.value;const t=document.getElementById('ad-tbl');if(t)t.innerHTML=adClubsTable()}if(e.target.id==='pq'){UI.pq=e.target.value;renderFind()}if(e.target.id==='q'){UI.filter.q=e.target.value;renderGrid()}if(e.target.id==='rs-q')renderRoster();if(e.target.id==='np-last'||e.target.id==='np-first')A.npSim();if(e.target.id==='lt-last'||e.target.id==='lt-first')A.lateSim();if(e.target.id==='wq'&&UI.wiz){UI.wiz.q=e.target.value;renderWizRoster()}if(e.target.dataset&&e.target.dataset.w&&UI.wiz){UI.wiz[e.target.dataset.w]=e.target.value;const t=document.getElementById('ws-title');if(t&&e.target.dataset.w==='title')t.textContent=e.target.value||'Без названия'}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Enter'&&e.target.id==='cpr-in'){const b=document.querySelector('[data-act=cprApply]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='lg-pass'){const b=document.querySelector('[data-act=login]');b&&b.click()}if(e.key==='Enter'&&document.getElementById('sa')&&document.getElementById('modal').classList.contains('open')){const b=document.querySelector('[data-act=saveRes]');b&&b.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Enter'&&e.target.id==='mfa-code'){const b=document.querySelector('[data-act=mfaGo]');if(b&&!b.disabled)b.click();return}if(e.key==='Enter'&&e.target.id==='cpr-in'){const b=document.querySelector('[data-act=cprApply]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='lg-pass'){const b=document.querySelector('[data-act=login]');b&&b.click()}if(e.key==='Enter'&&document.getElementById('sa')&&document.getElementById('modal').classList.contains('open')){const b=document.querySelector('[data-act=saveRes]');b&&b.click()}});
 // ошибки в браузере пишем в базу (client_error), чтобы видеть, что сломалось у людей
 const ERR_SENT=new Set();function errReport(e){try{const msg=String(e&&(e.stack||e.message)||e).slice(0,1900);if(!msg||ERR_SENT.has(msg)||ERR_SENT.size>20)return;ERR_SENT.add(msg);
   if(typeof sb!=='undefined'&&sb)sb.from('client_error').insert({msg,url:location.href.slice(0,300),ua:navigator.userAgent.slice(0,300),club:S&&S.session||null}).then(()=>{},()=>{})}catch(_){}}

@@ -1,0 +1,20 @@
+#!/bin/sh
+# Все проверки перед выпуском. Итог в конце: «ВСЁ ОК» или список упавших.
+cd "$(dirname "$0")/.." || exit 1
+sh tests/mkcopy.sh >/dev/null
+(curl -s -o /dev/null http://localhost:8765/index.html) || (cd ../site_t && setsid python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 1
+FAIL=""
+chk(){ name="$1"; shift; out=$("$@" 2>&1); echo "$out" | grep -Eq "$EXPECT" || { FAIL="$FAIL $name"; echo "--- $name ---"; echo "$out" | tail -6; }; }
+EXPECT="fails 0" chk t2 sh -c "node tests/t2.js | grep -c 'fails 0' | grep -q 2 && echo 'fails 0'"
+EXPECT="fails 0" chk merge_done node tests/merge_done.js
+EXPECT="deep fails 0" chk late node tests/late.js
+EXPECT="^\[\]$" chk console python3 tests/console_errors.py
+EXPECT="hits 0 jslinks 0" chk xss python3 tests/xss.py
+EXPECT="guest ok" chk guest python3 tests/guest.py
+EXPECT="pult ok" chk pult python3 tests/pult_open.py
+EXPECT="pphoto ok" chk pphoto python3 tests/pphoto.py
+EXPECT="mfa ok" chk mfa python3 tests/mfa.py
+EXPECT="ads ok" chk ads python3 tests/ads.py
+EXPECT="flow ok" chk flow python3 tests/flow.py
+EXPECT="visual ok" chk visual python3 tests/visual.py
+[ -z "$FAIL" ] && echo "ВСЁ ОК" || echo "УПАЛИ:$FAIL"
