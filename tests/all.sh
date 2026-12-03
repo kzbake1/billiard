@@ -13,6 +13,7 @@ EXPECT="hits 0 jslinks 0" chk xss python3 tests/xss.py
 EXPECT="guest ok" chk guest python3 tests/guest.py
 EXPECT="pult ok" chk pult python3 tests/pult_open.py
 EXPECT="pphoto ok" chk pphoto python3 tests/pphoto.py
+EXPECT="mfa ok" chk mfa python3 tests/mfa.py
 EXPECT="ads ok" chk ads python3 tests/ads.py
 EXPECT="flow ok" chk flow python3 tests/flow.py
 EXPECT="visual ok" chk visual python3 tests/visual.py
