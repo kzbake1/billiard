@@ -1565,6 +1565,21 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 .cal-nx h2{margin:6px 0 4px!important;font-size:30px!important}.cal-nm{font-size:15px;color:#fff;opacity:.9}.cal-nd{margin-top:10px;display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:6px 10px;font-weight:600;font-size:14px}
 .cal-nx .btn.white{margin:0!important}
 @media(max-width:720px){.cal-nx{grid-template-columns:1fr!important;padding:20px!important;gap:14px!important}.cal-nx h2{font-size:24px!important}.cal-nm{font-size:14px}.cal-nx .btn.white{width:100%;justify-content:center}.cal-sel{max-width:142px}}
+
+.cal-hero{position:relative;overflow:hidden;background:var(--accent);color:#fff;border-radius:16px;padding:36px 40px 28px;margin:0 0 8px}
+.cal-hero::after{content:'';position:absolute;right:-60px;top:-60px;width:420px;height:420px;background:url(/pattern-blue.svg) center/cover;opacity:.35;pointer-events:none}
+.cal-hero>*{position:relative;z-index:1}
+.cal-hero h1{margin:10px 0 8px;font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1.08;color:#fff}
+.cal-hero>p{margin:0;font-size:16px;color:var(--blue-tint);max-width:560px}
+.cal-st{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0 22px;font-size:14px;color:var(--blue-tint)}.cal-st b{color:#fff;font-size:15px;margin-right:5px;font-variant-numeric:tabular-nums}
+.cal-hero .cal-f{display:flex;gap:10px;align-items:center;margin:0;padding:0;flex-wrap:wrap}
+.cal-tabs{display:inline-flex;background:rgba(255,255,255,.16);border-radius:12px;padding:4px;gap:2px}
+.cal-tabs button{border:0;background:none;color:#fff;font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:9px;cursor:pointer;white-space:nowrap}.cal-tabs button.on{background:#fff;color:var(--accent)}
+.cal-hero .cal-sel{height:44px;border:0!important;background-color:#fff!important;color:var(--ink)}.cal-hero .cal-sel.on{color:var(--accent)}
+.cal-m:first-of-type{margin-top:28px}
+@media(max-width:720px){.cal-hero{padding:24px 20px 20px;border-radius:14px}.cal-hero::after{width:260px;height:260px}.cal-hero h1{font-size:30px}.cal-hero>p{font-size:14px}
+ .cal-st{gap:6px 16px;margin:16px 0 18px;font-size:13px}.cal-st span:nth-child(4){display:none}
+ .cal-hero .cal-f{display:grid;grid-template-columns:1fr;gap:8px}.cal-tabs{display:flex}.cal-tabs button{flex:1;padding:9px 4px;font-size:14px}.cal-hero .cal-sel{max-width:none!important;width:100%!important}}
 </style>
 </head>
 <body>
@@ -2142,22 +2157,20 @@ function calIcs(e){if(!e||e.d1.length!==10)return;const end=new Date(e.d2+'T00:0
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='kazbilliard-'+e.d1+'.ics';document.body.appendChild(a);a.click();a.remove();toast('Откройте файл — событие добавится в календарь')}
 function calNext(L){const t=almatyToday();return L.find(e=>e.d1.length===10&&e.country==='kz'&&e.d2>=t)}
 const plW3=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
-function renderCal(){if(S.cal===undefined){loadCal();return`<div class="cal-hd"><h1>Календарь</h1></div><div class="empty" role="status">Загружаем календарь…</div>`}
+function renderCal(){if(S.cal===undefined){loadCal();return`<div class="empty" role="status">Загружаем календарь…</div>`}
   const f=UI.calF||'',dsc=UI.calD||'';const flt=e=>!f||e.country===f;const dOk=(e,x)=>!x||(x==='Пирамида'?/пирамид/i.test(e.discipline):e.discipline===x);
-  const N=calNext(S.cal);const nPast=S.cal.filter(e=>evPast(e)&&flt(e)&&dOk(e,dsc)).length;const L=S.cal.filter(e=>flt(e)&&dOk(e,dsc)&&(UI.calPast||!evPast(e))&&!(N&&e.id===N.id));
+  const N=calNext(S.cal);const nPast=S.cal.filter(e=>evPast(e)&&flt(e)&&dOk(e,dsc)).length;const L=S.cal.filter(e=>flt(e)&&dOk(e,dsc)&&(UI.calPast||!evPast(e)));
   const groups={};L.forEach(e=>{const k=e.d1?e.d1.slice(0,7):'z';(groups[k]=groups[k]||[]).push(e)});const ks=Object.keys(groups).sort();
-  const yrs=[...new Set(S.cal.filter(e=>e.d1).map(e=>e.d1.slice(0,4)))].sort();
+  const up=S.cal.filter(e=>!evPast(e));const yrs=[...new Set(up.filter(e=>e.d1).map(e=>e.d1.slice(0,4)))].sort();
   const dl=['Пирамида','Heyball','Пул','Снукер'].filter(x=>S.cal.some(e=>dOk(e,x)));
-  let nx='';const NV=N&&flt(N)&&dOk(N,dsc)?N:null;
-  if(NV){const days=Math.max(0,Math.round((new Date(NV.d1+'T00:00')-new Date(almatyToday()+'T00:00'))/864e5));
-    nx=`<section class="cal-nx"><div class="cal-nx-m"><div class="cal-ey">${days?'Ближайший · через '+days+' '+plW3(days,['день','дня','дней']):'Идёт сейчас'}</div><h2>${esc(NV.discipline||NV.title)}</h2>
-    <div class="cal-nm">${esc([NV.discipline?calShort(NV.title):'',NV.tag,NV.place].filter(Boolean).join(' · '))}</div><div class="cal-nd">${esc(calLong(NV))}</div></div>
-    <button class="btn white" data-act="calIcs" data-id="${esc(NV.id)}">${CI.add}<span>В календарь</span></button></section>`}
-  return`<div class="cal-hd"><h1>Календарь</h1><p class="muted">Официальный календарь ФБС РК${yrs.length?' · '+yrs.join('–'):''}</p></div>
-  <div class="cal-f"><div class="seg" role="tablist">${[['','Все'],['kz','Казахстан'],['out','За рубежом']].map(([k,t])=>`<button role="tab" class="${f===k?'on':''}" aria-selected="${f===k}" data-act="calF" data-v="${k}">${t}</button>`).join('')}</div>
-  <select class="cal-sel${dsc?' on':''}" aria-label="Дисциплина" onchange="UI.calD=this.value;render()"><option value="">Все игры</option>${dl.map(x=>`<option${dsc===x?' selected':''}>${x}</option>`).join('')}</select></div>
-  ${nx}
-  ${ks.map(k=>`<section class="cal-m"><h3 class="cal-mh">${k==='z'?'Даты уточняются':CMN[+k.slice(5)-1]+' '+k.slice(0,4)}</h3><div class="cal-l">${groups[k].map(e=>calRow(e)).join('')}</div></section>`).join('')||'<div class="panel empty">Ничего не найдено</div>'}
+  const days=N?Math.max(0,Math.round((new Date(N.d1+'T00:00')-new Date(almatyToday()+'T00:00'))/864e5)):null;
+  const st=[[up.length,plW3(up.length,['турнир','турнира','турниров'])],[up.filter(e=>e.country==='kz').length,'в Казахстане'],[up.filter(e=>e.country==='out').length,'за рубежом']];
+  return`<section class="cal-hero"><div class="cal-ey">ФБС РК · официальный календарь</div><h1>Календарь соревнований${yrs.length?' '+yrs.join('–'):''}</h1>
+  <p>Чемпионаты Казахстана, кубки и международные турниры Федерации бильярдного спорта РК.</p>
+  <div class="cal-st">${st.map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join('')}${days!=null?`<span><b>${days}</b>${plW3(days,['день','дня','дней'])} до ближайшего</span>`:''}</div>
+  <div class="cal-f"><div class="cal-tabs" role="tablist">${[['','Все'],['kz','Казахстан'],['out','За рубежом']].map(([k,t])=>`<button role="tab" class="${f===k?'on':''}" aria-selected="${f===k}" data-act="calF" data-v="${k}">${t}</button>`).join('')}</div>
+  <select class="cal-sel${dsc?' on':''}" aria-label="Дисциплина" onchange="UI.calD=this.value;render()"><option value="">Все игры</option>${dl.map(x=>`<option${dsc===x?' selected':''}>${x}</option>`).join('')}</select></div></section>
+  ${ks.map(k=>`<section class="cal-m"><h3 class="cal-mh">${k==='z'?'Даты уточняются':CMN[+k.slice(5)-1]+' '+k.slice(0,4)}</h3><div class="cal-l">${groups[k].map(e=>calRow(e,'',N&&e.id===N.id)).join('')}</div></section>`).join('')||'<div class="panel empty">Ничего не найдено</div>'}
   ${nPast?`<button class="lnk cal-pb" data-act="calPast">${UI.calPast?'Скрыть прошедшие':'Показать прошедшие · '+nPast}</button>`:''}
   <p class="cal-nt">${CI.info}<span>Источник — официальный календарь Федерации бильярдного спорта Республики Казахстан. Даты и места проведения могут меняться.</span></p>`}
 function calHome(){if(S.cal===undefined){loadCal();return''}const t=almatyToday();const nx=S.cal.filter(e=>e.d1.length===10&&e.country==='kz'&&e.d2>=t).slice(0,3);if(!nx.length)return'';
