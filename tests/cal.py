@@ -29,7 +29,7 @@ with sync_playwright() as p:
         with pg.expect_download() as d:pg.click('.cal-nx [data-act=calIcs]')
         f=d.value.path();ics=open(f,encoding='utf-8').read();ck('DTSTART;VALUE=DATE:20270111' in ics and 'DTEND;VALUE=DATE:20270114' in ics and 'Алматы' in ics,nm+' ics')
         pg.evaluate("location.hash='#home'");pg.wait_for_timeout(500)
-        ck('Официальные соревнования' in pg.inner_text('#app') and pg.locator('#app .cal-r').count()==1,nm+' home block')
+        ck('Календарь ФБС РК' in pg.inner_text('#app') and pg.locator('#app .cal-r').count()==1,nm+' home block')
         if nm=='pc':
             pg.evaluate("(async()=>{await sb.auth.signInWithPassword({email:'admin@x.kz',password:'12345678'});await loadSession();location.hash='#admin/calendar'})()");pg.wait_for_timeout(900)
             ck(pg.locator('.ev-l .cal-r').count()==5,'adm list')
