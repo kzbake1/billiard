@@ -1560,6 +1560,11 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 @media(max-width:720px){.cal-hd h1{font-size:34px}.cal-f{display:flex}.cal-f .seg{flex:1;min-width:0;display:flex}.cal-f .seg button{flex:1 1 auto;font-size:13.5px;padding-left:2px;padding-right:2px}.cal-sel{flex:none;max-width:118px;padding:0 30px 0 12px!important;background-position:right 10px center!important;font-size:13.5px!important}
  .cal-r{grid-template-columns:58px minmax(0,1fr) auto!important;gap:12px!important;padding:10px 12px 10px 10px!important}.cal-d{width:58px!important;min-width:58px!important;height:52px!important;grid-row:auto!important}
  .cal-t b{font-size:15px;line-height:1.25}.cal-sb{white-space:normal;font-size:12.5px;line-height:1.35}.cal-tgs{grid-column:auto!important;flex-direction:column;align-items:flex-end;gap:4px}.cal-tg{font-size:11px;padding:4px 8px}.cal-intl{display:none}.cal-tgs:not(:has(:not(.cal-intl))){display:none}}
+
+.cal-nx{margin:16px 0 4px!important;padding:24px 28px!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important}
+.cal-nx h2{margin:6px 0 4px!important;font-size:30px!important}.cal-nm{font-size:15px;color:#fff;opacity:.9}.cal-nd{margin-top:10px;display:inline-block;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:6px 10px;font-weight:600;font-size:14px}
+.cal-nx .btn.white{margin:0!important}
+@media(max-width:720px){.cal-nx{grid-template-columns:1fr!important;padding:20px!important;gap:14px!important}.cal-nx h2{font-size:24px!important}.cal-nm{font-size:14px}.cal-nx .btn.white{width:100%;justify-content:center}.cal-sel{max-width:142px}}
 </style>
 </head>
 <body>
@@ -2139,14 +2144,20 @@ function calNext(L){const t=almatyToday();return L.find(e=>e.d1.length===10&&e.c
 const plW3=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
 function renderCal(){if(S.cal===undefined){loadCal();return`<div class="cal-hd"><h1>Календарь</h1></div><div class="empty" role="status">Загружаем календарь…</div>`}
   const f=UI.calF||'',dsc=UI.calD||'';const flt=e=>!f||e.country===f;const dOk=(e,x)=>!x||(x==='Пирамида'?/пирамид/i.test(e.discipline):e.discipline===x);
-  const nPast=S.cal.filter(e=>evPast(e)&&flt(e)&&dOk(e,dsc)).length;const L=S.cal.filter(e=>flt(e)&&dOk(e,dsc)&&(UI.calPast||!evPast(e)));
+  const N=calNext(S.cal);const nPast=S.cal.filter(e=>evPast(e)&&flt(e)&&dOk(e,dsc)).length;const L=S.cal.filter(e=>flt(e)&&dOk(e,dsc)&&(UI.calPast||!evPast(e))&&!(N&&e.id===N.id));
   const groups={};L.forEach(e=>{const k=e.d1?e.d1.slice(0,7):'z';(groups[k]=groups[k]||[]).push(e)});const ks=Object.keys(groups).sort();
-  const yrs=[...new Set(S.cal.filter(e=>e.d1).map(e=>e.d1.slice(0,4)))].sort();const N=calNext(S.cal);
+  const yrs=[...new Set(S.cal.filter(e=>e.d1).map(e=>e.d1.slice(0,4)))].sort();
   const dl=['Пирамида','Heyball','Пул','Снукер'].filter(x=>S.cal.some(e=>dOk(e,x)));
+  let nx='';const NV=N&&flt(N)&&dOk(N,dsc)?N:null;
+  if(NV){const days=Math.max(0,Math.round((new Date(NV.d1+'T00:00')-new Date(almatyToday()+'T00:00'))/864e5));
+    nx=`<section class="cal-nx"><div class="cal-nx-m"><div class="cal-ey">${days?'Ближайший · через '+days+' '+plW3(days,['день','дня','дней']):'Идёт сейчас'}</div><h2>${esc(NV.discipline||NV.title)}</h2>
+    <div class="cal-nm">${esc([NV.discipline?calShort(NV.title):'',NV.tag,NV.place].filter(Boolean).join(' · '))}</div><div class="cal-nd">${esc(calLong(NV))}</div></div>
+    <button class="btn white" data-act="calIcs" data-id="${esc(NV.id)}">${CI.add}<span>В календарь</span></button></section>`}
   return`<div class="cal-hd"><h1>Календарь</h1><p class="muted">Официальный календарь ФБС РК${yrs.length?' · '+yrs.join('–'):''}</p></div>
   <div class="cal-f"><div class="seg" role="tablist">${[['','Все'],['kz','Казахстан'],['out','За рубежом']].map(([k,t])=>`<button role="tab" class="${f===k?'on':''}" aria-selected="${f===k}" data-act="calF" data-v="${k}">${t}</button>`).join('')}</div>
   <select class="cal-sel${dsc?' on':''}" aria-label="Дисциплина" onchange="UI.calD=this.value;render()"><option value="">Все игры</option>${dl.map(x=>`<option${dsc===x?' selected':''}>${x}</option>`).join('')}</select></div>
-  ${ks.map(k=>`<section class="cal-m"><h3 class="cal-mh">${k==='z'?'Даты уточняются':CMN[+k.slice(5)-1]+' '+k.slice(0,4)}</h3><div class="cal-l">${groups[k].map(e=>calRow(e,'',N&&e.id===N.id)).join('')}</div></section>`).join('')||'<div class="panel empty">Ничего не найдено</div>'}
+  ${nx}
+  ${ks.map(k=>`<section class="cal-m"><h3 class="cal-mh">${k==='z'?'Даты уточняются':CMN[+k.slice(5)-1]+' '+k.slice(0,4)}</h3><div class="cal-l">${groups[k].map(e=>calRow(e)).join('')}</div></section>`).join('')||'<div class="panel empty">Ничего не найдено</div>'}
   ${nPast?`<button class="lnk cal-pb" data-act="calPast">${UI.calPast?'Скрыть прошедшие':'Показать прошедшие · '+nPast}</button>`:''}
   <p class="cal-nt">${CI.info}<span>Источник — официальный календарь Федерации бильярдного спорта Республики Казахстан. Даты и места проведения могут меняться.</span></p>`}
 function calHome(){if(S.cal===undefined){loadCal();return''}const t=almatyToday();const nx=S.cal.filter(e=>e.d1.length===10&&e.country==='kz'&&e.d2>=t).slice(0,3);if(!nx.length)return'';
