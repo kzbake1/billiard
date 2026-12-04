@@ -1371,8 +1371,8 @@ body:has(.cc-g){background:var(--bg-deep,#ECECEC)}body:has(.cc-g) .ch-row .chip:
 @media print{#printbox .xt-w{max-height:none;overflow:visible;border:0}#printbox .xt{font-size:10.5px}#printbox .xt .xp{position:static;min-width:0;font-size:11px;box-shadow:none}#printbox .xt .xn,#printbox .xt thead th{position:static}#printbox .xt td[data-c],#printbox .xt .xc{min-width:30px;width:30px}#printbox .xt th,#printbox .xt td{height:22px}#printbox .xt-lg{display:none}#printbox .xt .xw,#printbox .xt .xd{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .hl-wl svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px;color:var(--gold,#8A6100)}
 @media(max-width:760px){.hrow .hl-r:has(.hl-wl){flex:1 1 100%;margin:2px 0 0!important;padding:8px 12px!important;background:var(--soft);border-radius:8px;flex-direction:row;align-items:center!important;gap:8px}.hl-wl{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.hl-wl svg{width:15px;height:15px;color:var(--gold,#8A6100)}.hrow .hl-r:has(.hl-wl) em{font-style:normal;font-weight:600;color:var(--ink);margin-left:auto}}
-.ptabs{background:var(--bg-deep,#ECECEC);border-bottom:1px solid var(--line)}.ptabs-in{margin:0 auto;padding:0 6px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.ptabs-in::-webkit-scrollbar{display:none}
-.ptabs a{position:relative;padding:12px 14px;font-size:15px;font-weight:600;color:var(--sub);text-decoration:none;white-space:nowrap}.ptabs a:hover{color:var(--ink)}.ptabs a.on{color:var(--accent)}.ptabs a.on::after{content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+.ptabs{background:var(--bg-deep,#ECECEC);border-bottom:1px solid var(--line)}.ptabs-in{margin:0 auto;padding:0 6px;display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;scrollbar-width:none}.ptabs{overflow:hidden}.ptabs-in::-webkit-scrollbar{display:none}
+.ptabs a{position:relative;padding:12px 14px;font-size:15px;font-weight:600;color:var(--sub);text-decoration:none;white-space:nowrap}.ptabs a:hover{color:var(--ink)}.ptabs a.on{color:var(--accent)}.ptabs a.on::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--accent);border-radius:2px}
 @media(max-width:640px){.ptabs-in{padding:0 4px}.ptabs a{padding:11px 12px}.ptabs a.on::after{left:12px;right:12px}}
 .pg-h{margin:8px 0 20px}.pg-h h1{margin:0 0 6px}.rt-q{margin-bottom:14px}.rt-tb td,.rt-tb th{white-space:nowrap}.rt-tb td:nth-child(2){white-space:normal}.rt-n{color:var(--muted);font-variant-numeric:tabular-nums}.rt-note{font-size:12.5px;margin-top:10px}.rt-p{overflow-x:auto;padding:0}
 .ch-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:0 20px}.ch-row::-webkit-scrollbar{display:none}
@@ -1525,11 +1525,11 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 .cal-nx .cal-nm{font-size:15px;color:var(--blue-tint)}
 .cal-cd{display:flex;gap:10px}.cal-cd div{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;min-width:72px;text-align:center}.cal-cd b{display:block;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.05}.cal-cd span{font-size:12px;color:var(--blue-tint)}
 .cal-nx .btn svg{width:18px;height:18px;flex:none}.cal-nx .btn.white{background:#fff;color:var(--accent);border-color:#fff;display:inline-flex;align-items:center;gap:8px;margin-top:18px}
-.cal-f{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:0 0 8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.cal-f{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:0 0 8px;padding:4px 0}
 .cal-f .chip i{font-style:normal;font-weight:500;color:var(--muted);margin-left:6px}.cal-f .chip.on i{color:inherit;opacity:.7}
 .cal-m{margin:20px 0 0}.cal-mh{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:0 0 10px}.cal-mh span{color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none}
 .cal-l{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.cal-r{display:grid;grid-template-columns:64px minmax(0,1fr) auto 40px;gap:18px;align-items:center;padding:14px 16px 14px 14px;border-top:1px solid var(--line);transition:background .15s}.cal-r:first-child{border-top:0}.cal-r:hover{background:#FAFAFA}
+.cal-r{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 16px 14px 14px;border-top:1px solid var(--line);transition:background .15s}.cal-r:first-child{border-top:0}.cal-r:hover{background:#FAFAFA}
 .cal-d{width:64px;height:64px;border-radius:12px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;text-align:center}.cal-d b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.cal-d span{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
 .cal-r.kz .cal-d{background:var(--accent-soft)}.cal-r.kz .cal-d b{color:var(--accent)}
 .cal-d.tbd b{font-size:22px;color:var(--muted)}
@@ -1539,11 +1539,11 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 .cal-tg{font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--bg);color:var(--sub);white-space:nowrap}.cal-tg.a{background:var(--accent-soft);color:var(--accent)}
 .cal-ad{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--sub);display:grid;place-items:center;cursor:pointer}.cal-ad:hover{border-color:var(--accent);color:var(--accent)}.cal-ad svg{width:18px;height:18px}
 .cal-ad[disabled]{visibility:hidden}.cal-r.past{opacity:.55}.cal-tg.done{background:var(--bg);color:var(--muted)}
-.cal-all .ca-m,.cal-cd .ca-m{display:none}.cal-nt{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin:24px 0 0}.cal-nt svg{width:16px;height:16px;flex:none;margin-top:1px}
+.cal-all .ca-m,.cal-cd .ca-m{display:none}.cal-pb{text-decoration:none!important;display:inline-block;margin:6px 0 0;font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer}.cal-nt{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin:24px 0 0}.cal-nt svg{width:16px;height:16px;flex:none;margin-top:1px}
 .cal-all{margin-left:auto;white-space:nowrap;flex:none;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:4px}.cal-all svg{width:16px;height:16px}
 @media(max-width:720px){.cal-all .ca-d{display:none}.cal-all .ca-m,.cal-cd .ca-m{display:inline}.cal-all{color:var(--accent)!important}.cal-nx{grid-template-columns:1fr;gap:14px;padding:22px 20px}.cal-nx h2{font-size:24px}.cal-nx::after{width:220px;height:220px}.cal-cd{order:-1}.cal-cd div{min-width:0;padding:6px 12px;display:flex;align-items:baseline;gap:6px}.cal-cd div+div{display:none}.cal-cd b{font-size:18px}.cal-cd span{font-size:13px}.cal-nx .btn svg{width:18px;height:18px;flex:none}.cal-nx .btn.white{width:100%;justify-content:center;margin-top:14px}
- .cal-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 4px;padding:10px 16px}.cal-f::-webkit-scrollbar{display:none}.cal-f>*{flex:none}.cal-f .ch-row{flex-wrap:nowrap}
- .cal-r{grid-template-columns:56px minmax(0,1fr) 36px;gap:12px;padding:12px}.cal-d{width:56px;height:56px}.cal-d b{font-size:15px}.cal-tgs{grid-column:2;grid-row:2;justify-content:flex-start;margin-top:-4px}.cal-ad{grid-column:3;grid-row:1;width:36px;height:36px}.cal-t b{font-size:15px}}
+ .cal-f{display:grid;gap:10px;margin:0 0 4px;padding:0}.cal-f .seg{display:flex;width:100%;box-sizing:border-box}.cal-f .seg button{flex:1 1 0;min-width:0;padding-left:2px;padding-right:2px;white-space:nowrap;font-size:14px}.cal-f .ch-row{display:flex;flex-wrap:wrap;gap:6px;padding:0;overflow:visible}.cal-f .ch-row{flex-wrap:nowrap;gap:5px}.cal-f .chip{padding:8px 4px;flex:1 1 auto;min-width:0;text-align:center;font-size:13px}.cal-f .chip i{display:none}.cal-m{margin-top:18px}
+ .cal-r{grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:12px;align-items:start}.cal-d{width:62px;min-width:62px;padding:0 3px;box-sizing:border-box;height:54px;grid-row:span 2}.cal-d b,.cal-d span{white-space:nowrap}.cal-d b{font-size:14px}.cal-d span{font-size:10px}.cal-tgs{grid-column:2;justify-content:flex-start}.cal-tgs:empty{display:none}.cal-mt{gap:2px 12px}.cal-t b{font-size:15px}}
 .ev-ed{max-width:640px}.ev-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ev-dt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .ev-l .cal-r{cursor:pointer;text-decoration:none;color:inherit}
 @media(max-width:640px){.ev-2{grid-template-columns:1fr}}
@@ -2068,7 +2068,7 @@ function render(){if(BOOTING)return;RENDER_N++;syncPath();setTimeout(()=>{tabsIn
   if(ADM){nav.innerHTML='';const lg=document.querySelector('a.logo');if(lg)lg.setAttribute('href','#admin')}
   renderTicker(false);
   {const pt=document.getElementById('ptabs');const cur=(h===''||h==='home')?'home':h;const on=!ADM&&['home','rating','clubs','coaches','calendar'].includes(cur);
-   pt.innerHTML=on?`<div class="ptabs-in">${[['home','Турниры'],['clubs','Клубы'],['coaches','Тренеры'],['rating','Рейтинг'],['calendar','Календарь']].map(([k,t])=>`<a href="#${k}" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''}>${t}</a>`).join('')}</div>`:'';pt.style.display=on?'':'none';if(on){const a=pt.querySelector('a.on');if(a&&a.scrollIntoView&&a.offsetLeft+a.offsetWidth>pt.clientWidth)a.scrollIntoView({block:'nearest',inline:'end'})}}
+   pt.innerHTML=on?`<div class="ptabs-in">${[['home','Турниры'],['clubs','Клубы'],['coaches','Тренеры'],['rating','Рейтинг'],['calendar','Календарь']].map(([k,t])=>`<a href="#${k}" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''}>${t}</a>`).join('')}</div>`:'';pt.style.display=on?'':'none';if(on){const w=pt.querySelector('.ptabs-in'),a=pt.querySelector('a.on');if(w&&a){w.scrollTop=0;w.scrollLeft=Math.max(0,a.offsetLeft+a.offsetWidth-w.clientWidth+16)}}}
   const app=document.getElementById('app');
   document.body.classList.remove('gonly','sbd','ctb','obs','admv');document.documentElement.classList.remove('obs');
   if(h.startsWith('tablo-')){app.innerHTML=renderObs(h.slice(6));setTimeout(fitObs,0);return}
@@ -2109,14 +2109,14 @@ function evClean(r){const e=cleanData({title:r.title||'',discipline:r.discipline
 const evSort=(a,b)=>(a.d1?0:1)-(b.d1?0:1)||(a.d1||'').localeCompare(b.d1||'')||a.title.localeCompare(b.title,'ru');
 function loadCal(force){if(!sb||(S.calL&&!force))return;S.calL=1;sb.from('fed_event').select('id,d1,d2,title,discipline,place,country,tag').is('deleted_at',null).then(r=>{if(r.error){S.calL=0;return}S.cal=(r.data||[]).map(evClean).sort(evSort);softRender()},()=>{S.calL=0})}
 const evPast=e=>e.d1&&(e.d2||e.d1.slice(0,7)+'-31')<almatyToday();
-function calDate(e){const a=e.d1,b=e.d2;if(!a)return['?','позже'];if(a.length===7)return[CMG[+a.slice(5)-1],'весь месяц'];const d1=+a.slice(8),d2=+b.slice(8),m1=+a.slice(5,7),m2=+b.slice(5,7);
+function calDate(e){const a=e.d1,b=e.d2;if(!a)return['?','позже'];if(a.length===7)return[CMG[+a.slice(5)-1],'месяц'];const d1=+a.slice(8),d2=+b.slice(8),m1=+a.slice(5,7),m2=+b.slice(5,7);
   return m1===m2?[d2!==d1?d1+'–'+d2:''+d1,CMG[m1-1]]:[d1+'–'+d2,CMG[m1-1]+'–'+CMG[m2-1]]}
 function calLong(e){const a=e.d1,b=e.d2;if(!a)return'Дата уточняется';if(a.length===7)return CMN[+a.slice(5)-1][0].toUpperCase()+CMN[+a.slice(5)-1].slice(1)+' '+a.slice(0,4);const d1=+a.slice(8),d2=+b.slice(8),m1=+a.slice(5,7),m2=+b.slice(5,7);if(a===b)return`${d1} ${CMR[m1-1]}`;return m1===m2?`${d1}–${d2} ${CMR[m1-1]}`:`${d1} ${CMR[m1-1]} – ${d2} ${CMR[m2-1]}`}
 function calRow(e,href){const [b,sm]=calDate(e);const past=evPast(e);const intl=!/Республик/i.test(e.title)&&e.country==='out';
   const mt=`<span>${CI.pin}${esc(e.place||'Место уточняется')}</span>${e.discipline?`<span>${CI.cue}${esc(e.discipline)}</span>`:''}`;
   const tg=past?'<span class="cal-tg done">Завершён</span>':[e.tag?`<span class="cal-tg a">${esc(e.tag)}</span>`:'',intl?'<span class="cal-tg">Международный</span>':''].join('');
   const tag=href?'a':'div';
-  return`<${tag} class="cal-r${e.country==='kz'?' kz':''}${past?' past':''}"${href?` href="${href}"`:''}><div class="cal-d${e.d1?'':' tbd'}"><b>${esc(b)}</b><span>${esc(sm)}</span></div><div class="cal-t"><b>${esc(e.title)}</b><div class="cal-mt">${mt}</div></div><div class="cal-tgs">${tg}</div>${href?'<span></span>':`<button class="cal-ad" title="Добавить в календарь телефона" aria-label="Добавить в календарь" data-act="calIcs" data-id="${esc(e.id)}"${e.d1.length===10&&!past?'':' disabled'}>${CI.add}</button>`}</${tag}>`}
+  return`<${tag} class="cal-r${e.country==='kz'?' kz':''}${past?' past':''}"${href?` href="${href}"`:''}><div class="cal-d${e.d1?'':' tbd'}"><b>${esc(b)}</b><span>${esc(sm)}</span></div><div class="cal-t"><b>${esc(e.title)}</b><div class="cal-mt">${mt}</div></div><div class="cal-tgs">${tg}</div></${tag}>`}
 function calIcs(e){if(!e||e.d1.length!==10)return;const end=new Date(e.d2+'T00:00Z');end.setUTCDate(end.getUTCDate()+1);const z=x=>String(x).replace(/[\;,]/g,m=>'\\'+m).replace(/[\r\n]+/g,' ');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//kazbilliard//RU','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+e.id+'@kazbilliard.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+e.d1.replace(/-/g,''),'DTEND;VALUE=DATE:'+end.toISOString().slice(0,10).replace(/-/g,''),'SUMMARY:'+z(e.title+(e.tag?' · '+e.tag.toLowerCase():'')+(e.discipline?' ('+e.discipline+')':'')),'LOCATION:'+z(e.place),'URL:https://kazbilliard.com/calendar','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+z(e.title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='kazbilliard-'+e.d1+'.ics';document.body.appendChild(a);a.click();a.remove();toast('Откройте файл — событие добавится в календарь')}
@@ -2124,7 +2124,7 @@ function calNext(L){const t=almatyToday();return L.find(e=>e.d1.length===10&&e.c
 const plW3=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
 function renderCal(){if(S.cal===undefined){loadCal();return`<div class="cal-hd"><div><h1>Календарь</h1></div></div><div class="empty" role="status">Загружаем календарь…</div>`}
   const f=UI.calF||'',dsc=UI.calD||'';const flt=e=>!f||e.country===f;const dOk=(e,x)=>!x||(x==='Пирамида'?/пирамид/i.test(e.discipline):e.discipline===x);
-  const L=S.cal.filter(e=>flt(e)&&dOk(e,dsc));const groups={};L.forEach(e=>{const k=e.d1?e.d1.slice(0,7):'z';(groups[k]=groups[k]||[]).push(e)});const ks=Object.keys(groups).sort();
+  const nPast=S.cal.filter(e=>evPast(e)&&flt(e)&&dOk(e,dsc)).length;const L=S.cal.filter(e=>flt(e)&&dOk(e,dsc)&&(UI.calPast||!evPast(e)));const groups={};L.forEach(e=>{const k=e.d1?e.d1.slice(0,7):'z';(groups[k]=groups[k]||[]).push(e)});const ks=Object.keys(groups).sort();
   const yrs=[...new Set(S.cal.filter(e=>e.d1).map(e=>e.d1.slice(0,4)))].sort();
   const N=calNext(S.cal);let nx='';
   if(N){const days=Math.max(0,Math.round((new Date(N.d1+'T00:00')-new Date(almatyToday()+'T00:00'))/864e5)),w=Math.floor(days/7);
@@ -2134,7 +2134,8 @@ function renderCal(){if(S.cal===undefined){loadCal();return`<div class="cal-hd">
   const cnt=x=>S.cal.filter(e=>flt(e)&&dOk(e,x)).length;
   return`<div class="cal-hd"><div><h1>Календарь</h1><p class="muted">Официальные соревнования${yrs.length?' '+yrs.join('–')+' '+(yrs.length>1?'годов':'года'):''}</p></div></div>${nx}
   <div class="cal-f"><div class="seg" role="tablist">${[['','Все'],['kz','В Казахстане'],['out','За рубежом']].map(([k,t])=>`<button role="tab" class="${f===k?'on':''}" aria-selected="${f===k}" data-act="calF" data-v="${k}">${t}</button>`).join('')}</div>
-  <div class="ch-row" style="margin:0">${['','Пирамида','Heyball','Пул','Снукер'].map(x=>{const n=cnt(x);return n||!x||dsc===x?`<button class="chip ${dsc===x?'on':''}" data-act="calD" data-v="${x}">${x||'Все'}<i>${n}</i></button>`:''}).join('')}</div></div>
+  <div class="ch-row" style="margin:0;padding:0">${['','Пирамида','Heyball','Пул','Снукер'].map(x=>{const n=cnt(x);return n||!x||dsc===x?`<button class="chip ${dsc===x?'on':''}" data-act="calD" data-v="${x}">${x||'Все'}<i>${n}</i></button>`:''}).join('')}</div></div>
+  ${nPast?`<button class="lnk cal-pb" data-act="calPast">${UI.calPast?'Скрыть прошедшие':'Показать прошедшие · '+nPast}</button>`:''}
   ${ks.map(k=>`<section class="cal-m"><h3 class="cal-mh">${k==='z'?'Даты уточняются':CMN[+k.slice(5)-1]+' '+k.slice(0,4)}<span>${groups[k].length}</span></h3><div class="cal-l">${groups[k].map(e=>calRow(e)).join('')}</div></section>`).join('')||'<div class="panel empty">Ничего не найдено</div>'}
   <p class="cal-nt">${CI.info}<span>По календарю Федерации бильярдного спорта РК. Даты и места проведения могут меняться — следите за обновлениями.</span></p>`}
 function calHome(){if(S.cal===undefined){loadCal();return''}const t=almatyToday();const nx=S.cal.filter(e=>e.d1.length===10&&e.country==='kz'&&e.d2>=t).slice(0,3);if(!nx.length)return'';
@@ -4245,6 +4246,7 @@ const A={
     AD.ev=null;AD.cal=null;loadCal(true);toast('Сохранено');location.hash='#admin/calendar'},
   async evDel(el){const v=el.dataset.v;if(v==='ask'){evCollect();AD.evDel=true;render();return}if(v==='0'){evCollect();AD.evDel=false;render();return}
     const r=await sb.from('fed_event').update({deleted_at:new Date().toISOString()}).eq('id',AD.ev.id);AD.evDel=false;if(r.error){toast('Не получилось удалить');return}AD.ev=null;AD.cal=null;loadCal(true);toast('Турнир удалён');location.hash='#admin/calendar'},
+  calPast(){UI.calPast=!UI.calPast;render()},
   calF(el){UI.calF=el.dataset.v||'';render()},
   calD(el){UI.calD=el.dataset.v||'';render()},
   calIcs(el){calIcs((S.cal||[]).find(e=>e.id===el.dataset.id))},
