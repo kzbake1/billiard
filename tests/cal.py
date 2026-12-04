@@ -15,7 +15,7 @@ with sync_playwright() as p:
         pg.route('**/functions/v1/admin',lambda r:r.fulfill(body='{"ok":true,"clubs":[]}',content_type='application/json'))
         pg.goto('file:///home/claude/site_t/index.html#calendar');pg.wait_for_timeout(1200)
         rows=pg.locator('#app .cal-r').count();ck(rows==4,f'{nm} rows {rows}')
-        ck('ФБС РК' in pg.inner_text('.cal-hero') and pg.locator('.cal-r.next').count()==1 and 'через' in pg.inner_text('.cal-r.next') and 'Динамичная пирамида' in pg.inner_text('.cal-r.next'),nm+' next')
+        ck('ФБС РК' in pg.inner_text('.cal-hero') and pg.locator('.cal-r.next').count()==1 and 'через' in pg.inner_text('.cal-r.next').lower() and 'Динамичная пирамида' in pg.inner_text('.cal-r.next'),nm+' next')
         ck(pg.locator('.cal-r.past').count()==0,nm+' past hidden');pg.click('[data-act=calPast]');pg.wait_for_timeout(200);ck(pg.locator('.cal-r.past').count()==1 and pg.locator('#app .cal-r').count()==5,nm+' past shown');pg.click('[data-act=calPast]');pg.wait_for_timeout(200)
         ck('даты уточняются' in pg.inner_text('#app').lower(),nm+' tbd group')
         ck(pg.locator('#ptabs a.on').inner_text().strip()=='Календарь',nm+' tab')

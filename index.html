@@ -1588,6 +1588,7 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 .cal-hero{margin:0}.cal-st{margin:20px 0 0}
 @media(max-width:720px){.cal-f.cal-f{display:flex;margin:14px 0 0}.cal-tabs{flex:1;min-width:0;display:flex}.cal-tabs button{flex:1 1 auto;padding:8px 6px;font-size:13.5px}.cal-f .cal-sel{width:auto!important;max-width:112px!important;flex:none;padding:0 26px 0 10px!important;background-position:right 10px center!important;font-size:13.5px!important}.cal-st{margin:16px 0 0}}
 @media(max-width:375px){.cal-tabs button{font-size:12.5px;padding:8px 4px}.cal-f .cal-sel{max-width:104px!important;font-size:12.5px!important}}
+.cal-nxl{white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -2156,10 +2157,10 @@ function calLong(e){const a=e.d1,b=e.d2;if(!a)return'Дата уточняетс
 function calShort(t){return t.replace(/^Чемпионат Республики Казахстан/,'Чемпионат РК').replace(/^Республиканский турнир/,'Респ. турнир')}
 function calRow(e,href,nx){const [b,sm]=calDate(e);const past=evPast(e);const intl=e.country==='out';
   const main=e.discipline||e.title,sub=[e.discipline?calShort(e.title):'',e.place||'Место уточняется'].filter(Boolean).join(' · ');
-  let soon='';if(nx){const d=Math.max(0,Math.round((new Date(e.d1+'T00:00')-new Date(almatyToday()+'T00:00'))/864e5));soon=`<span class="cal-tg nx">${d?'через '+d+' '+plW3(d,['день','дня','дней']):'идёт'}</span>`}
-  const tg=past?'<span class="cal-tg done">Завершён</span>':soon+(e.tag?`<span class="cal-tg a">${esc(e.tag)}</span>`:'')+(intl&&!e.tag?'<span class="cal-tg cal-intl">Международный</span>':'');
+  let soon='';if(nx){const d=Math.max(0,Math.round((new Date(e.d1+'T00:00')-new Date(almatyToday()+'T00:00'))/864e5));soon=`<span class="cal-nxl">${d?'Через '+d+' '+plW3(d,['день','дня','дней']):'Идёт сейчас'}</span>`}
+  const tg=past?'<span class="cal-tg done">Завершён</span>':(e.tag?`<span class="cal-tg a">${esc(e.tag)}</span>`:'')+(intl&&!e.tag?'<span class="cal-tg cal-intl">Международный</span>':'');
   const tag=href?'a':'div';
-  return`<${tag} class="cal-r${e.country==='kz'?' kz':''}${past?' past':''}${nx?' next':''}"${href?` href="${href}"`:''}><div class="cal-d${e.d1?'':' tbd'}"><b>${esc(b)}</b><span>${esc(sm)}</span></div><div class="cal-t"><b>${esc(main)}</b><span class="cal-sb">${esc(sub)}</span></div><div class="cal-tgs">${tg}</div></${tag}>`}
+  return`<${tag} class="cal-r${e.country==='kz'?' kz':''}${past?' past':''}${nx?' next':''}"${href?` href="${href}"`:''}><div class="cal-d${e.d1?'':' tbd'}"><b>${esc(b)}</b><span>${esc(sm)}</span></div><div class="cal-t">${soon}<b>${esc(main)}</b><span class="cal-sb">${esc(sub)}</span></div><div class="cal-tgs">${tg}</div></${tag}>`}
 function calIcs(e){if(!e||e.d1.length!==10)return;const end=new Date(e.d2+'T00:00Z');end.setUTCDate(end.getUTCDate()+1);const z=x=>String(x).replace(/[\;,]/g,m=>'\\'+m).replace(/[\r\n]+/g,' ');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//kazbilliard//RU','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+e.id+'@kazbilliard.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+e.d1.replace(/-/g,''),'DTEND;VALUE=DATE:'+end.toISOString().slice(0,10).replace(/-/g,''),'SUMMARY:'+z(e.title+(e.tag?' · '+e.tag.toLowerCase():'')+(e.discipline?' ('+e.discipline+')':'')),'LOCATION:'+z(e.place),'URL:https://kazbilliard.com/calendar','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+z(e.title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='kazbilliard-'+e.d1+'.ics';document.body.appendChild(a);a.click();a.remove();toast('Откройте файл — событие добавится в календарь')}
