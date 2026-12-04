@@ -2243,7 +2243,7 @@ function render(){if(BOOTING)return;RENDER_N++;syncPath();setTimeout(()=>{tabsIn
   if(ADM){nav.innerHTML='';const lg=document.querySelector('a.logo');if(lg)lg.setAttribute('href','#admin')}
   renderTicker(false);
   {const pt=document.getElementById('ptabs');const cur=(h===''||h==='home')?'home':h;const on=!ADM&&['home','rating','clubs','coaches','calendar'].includes(cur);
-   pt.innerHTML=on?`<div class="ptabs-in">${[['home','Турниры'],['clubs','Клубы'],['coaches','Тренеры'],['rating','Рейтинг'],['calendar','Календарь']].map(([k,t])=>`<a href="#${k}" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''}>${t}</a>`).join('')}</div>`:'';pt.style.display=on?'':'none';if(on){const w=pt.querySelector('.ptabs-in'),a=pt.querySelector('a.on');if(w&&a){w.scrollTop=0;w.scrollLeft=Math.max(0,a.offsetLeft+a.offsetWidth-w.clientWidth+16)}}}
+   pt.innerHTML=on?`<div class="ptabs-in">${[['home','Турниры'],['clubs','Клубы'],['coaches','Тренеры'],['rating','Рейтинг'],['calendar','Календарь ФБС']].map(([k,t])=>`<a href="#${k}" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''}>${t}</a>`).join('')}</div>`:'';pt.style.display=on?'':'none';if(on){const w=pt.querySelector('.ptabs-in'),a=pt.querySelector('a.on');if(w&&a){w.scrollTop=0;w.scrollLeft=Math.max(0,a.offsetLeft+a.offsetWidth-w.clientWidth+16)}}}
   const app=document.getElementById('app');
   document.body.classList.remove('gonly','sbd','ctb','obs','admv');document.documentElement.classList.remove('obs');
   if(h.startsWith('tablo-')){app.innerHTML=renderObs(h.slice(6));setTimeout(fitObs,0);return}

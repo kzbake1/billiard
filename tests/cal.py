@@ -18,7 +18,7 @@ with sync_playwright() as p:
         ck('ФБС РК' in pg.inner_text('.fc-hero') and pg.locator('.fc-r.next').count()==1 and 'через' in pg.inner_text('.fc-r.next').lower() and 'Динамичная пирамида' in pg.inner_text('.fc-r.next'),nm+' next')
         ck(pg.locator('.fc-r.past').count()==0,nm+' past hidden');pg.click('[data-act=calPast]');pg.wait_for_timeout(200);ck(pg.locator('.fc-r.past').count()==1 and pg.locator('#app .fc-r').count()==5,nm+' past shown');pg.click('[data-act=calPast]');pg.wait_for_timeout(200)
         ck('даты уточняются' in pg.inner_text('#app').lower(),nm+' tbd group')
-        ck(pg.locator('#ptabs a.on').inner_text().strip()=='Календарь',nm+' tab')
+        ck(pg.locator('#ptabs a.on').inner_text().strip()=='Календарь ФБС',nm+' tab')
         ck(pg.evaluate('document.documentElement.scrollWidth<=innerWidth'),nm+' no h-scroll')
         ck(pg.evaluate("(()=>{const w=document.querySelector('.ptabs-in');return w.scrollHeight<=w.clientHeight})()"),nm+' tabs no v-scroll')
         ck(pg.locator('.fc-r .cal-ad').count()==0,nm+' no row buttons')
