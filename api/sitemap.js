@@ -1,7 +1,7 @@
 const SB='https://dhsrklircobualygdacz.supabase.co',KEY='sb_publishable_CoPq83PXPQWtfTzMECB7jg_VI-tjPyM';
 async function get(path){const r=await fetch(SB+'/rest/v1/'+path,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});if(!r.ok)return[];return r.json()}
 module.exports=async(req,res)=>{
-  const B='https://kazbilliard.com';const u=[[B+'/','daily'],[B+'/clubs','weekly'],[B+'/coaches','weekly'],[B+'/rating','weekly']];
+  const B='https://kazbilliard.com';const u=[[B+'/','daily'],[B+'/clubs','weekly'],[B+'/coaches','weekly'],[B+'/rating','weekly'],[B+'/calendar','weekly']];
   try{const [cl,co,ts]=await Promise.all([get('club?select=id,name,is_test&deleted_at=is.null'),get('coach?select=id&deleted_at=is.null&hidden=is.false'),
       get('tournament?select=id,club_id,pub:data->pub,parent:data->parent,date:data->>date&deleted_at=is.null&limit=5000')]);
     const test=new Set(cl.filter(c=>c.is_test).map(c=>c.id));
