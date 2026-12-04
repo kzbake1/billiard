@@ -1638,6 +1638,15 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
  .fc-r{grid-template-columns:56px minmax(0,1fr) 16px;gap:12px;padding:12px}.fc-r.lnk{grid-template-columns:56px minmax(0,1fr)}.fc-leaf{width:56px}.fc-leaf b{font-size:15.5px;padding:7px 0 8px}.fc-t>b{font-size:15px}.fc-t>span{font-size:13px}
  .fc-x{padding:0 12px 16px 12px}.fc-x .btn{width:100%;justify-content:center}}
 @media(max-width:375px){.fc-chip{font-size:12px;padding:8px 4px}.fc-seg button{font-size:13px}}
+
+.fc-hero{padding:36px 44px 34px}
+.fc-chip{padding:6px 11px;font-size:13px;gap:6px}.fc-chip i{width:6px;height:6px}
+.fc-r,.fc-r.lnk{grid-template-columns:84px minmax(0,1fr);gap:16px;cursor:default}a.fc-r{cursor:pointer}
+.fc-d{display:flex;flex-direction:column;gap:3px;line-height:1.1}.fc-d b{font-size:19px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.fc-d span{font-size:12.5px;color:var(--muted);white-space:nowrap}.fc-d span i{font-style:normal}.fc-d span i::before{content:' · '}
+.fc-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dc);margin-right:8px;vertical-align:2px;flex:none}
+.d-x .fc-dot{display:none}
+@media(max-width:720px){.fc-hero{padding:24px 22px}.fc-chip{padding:6px 6px;font-size:12.5px;gap:5px}
+ .fc-r,.fc-r.lnk{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:13px 14px}.fc-d b{font-size:17px}.fc-d span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -2213,10 +2222,11 @@ function calRow(e,href,nx,flat){const [b,sm]=calDate(e);const past=evPast(e);con
   const main=e.discipline||e.title;const sub=[past?'<em>Завершён</em>':e.tag?`<strong>${esc(e.tag)}</strong>`:'',e.discipline?esc(calShort(e.title)):'',esc(e.place||'место уточняется')].filter(Boolean).join(' · ');
   let soon='';if(nx&&!past&&exact){const d=Math.max(0,Math.round((new Date(e.d1+'T00:00')-new Date(almatyToday()+'T00:00'))/864e5));soon=`<span class="fc-nx">${d?'Через '+d+' '+plW3(d,['день','дня','дней']):'Идёт сейчас'}</span>`}
   const cls=`fc-r d-${fcKey(e)}${past?' past':''}${soon?' next':''}`;
-  const inner=`<div class="fc-leaf"><i>${esc(band)}</i><b>${esc(body)}</b></div><div class="fc-t">${soon}<b>${esc(main)}</b><span>${sub}</span></div>`;
+  let wd='';if(exact&&e.d1.slice(0,7)===e.d2.slice(0,7)){const x=new Date(e.d1+'T00:00'),y=new Date(e.d2+'T00:00');wd=e.d1===e.d2?WD[x.getDay()]:WD[x.getDay()]+'–'+WD[y.getDay()]}
+  const inner=`<div class="fc-d"><b>${esc(body)}</b><span>${esc(exact?sm:band)}${wd?`<i>${wd}</i>`:''}</span></div><div class="fc-t">${soon}<b><i class="fc-dot"></i>${esc(main)}</b><span>${sub}</span></div>`;
   if(href)return`<a class="${cls} lnk" href="${href}">${inner}</a>`;
   if(flat)return`<a class="${cls} lnk" href="#calendar">${inner}</a>`;
-  return`<div class="${cls}" role="button" tabindex="0" aria-expanded="false" data-act="calOpen">${inner}${FC_CH}</div><div class="fc-x d-${fcKey(e)}" hidden><dl><dt>Турнир</dt><dd>${esc(e.title)}${e.tag?' · '+esc(e.tag.toLowerCase()):''}</dd>${e.discipline?`<dt>Игра</dt><dd>${esc(e.discipline)}</dd>`:''}<dt>Когда</dt><dd>${esc(fcWhen(e))}</dd><dt>Где</dt><dd>${esc(e.place||'Место уточняется')}</dd></dl>${exact&&!past?`<button class="btn blue" data-act="calIcs" data-id="${esc(e.id)}">${CI.add}Добавить в календарь</button>`:''}</div>`}
+  return`<div class="${cls} lnk">${inner}</div>`}
 function calIcs(e){if(!e||e.d1.length!==10)return;const end=new Date(e.d2+'T00:00Z');end.setUTCDate(end.getUTCDate()+1);const z=x=>String(x).replace(/[\;,]/g,m=>'\\'+m).replace(/[\r\n]+/g,' ');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//kazbilliard//RU','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+e.id+'@kazbilliard.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+e.d1.replace(/-/g,''),'DTEND;VALUE=DATE:'+end.toISOString().slice(0,10).replace(/-/g,''),'SUMMARY:'+z(e.title+(e.tag?' · '+e.tag.toLowerCase():'')+(e.discipline?' ('+e.discipline+')':'')),'LOCATION:'+z(e.place),'URL:https://kazbilliard.com/calendar','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+z(e.title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='kazbilliard-'+e.d1+'.ics';document.body.appendChild(a);a.click();a.remove();toast('Откройте файл — событие добавится в календарь')}
@@ -2230,9 +2240,8 @@ function renderCal(){if(S.cal===undefined){loadCal();return`<div class="empty" r
   const dl=[['Пирамида','p'],['Heyball','h'],['Пул','u'],['Снукер','s']].filter(([x])=>S.cal.some(e=>dOk(e,x)));
   const nk=up.filter(e=>e.country==='kz').length,no=up.length-nk;
   const ms=CMG.map((_,i)=>{const k=Y+'-'+String(i+1).padStart(2,'0'),n=(groups[k]||[]).filter(e=>!evPast(e)).length;return`<button data-act="calGo" data-v="${k}"${n?'':' disabled'}${N&&N.d1.slice(0,7)===k&&n?' class="nx"':''} aria-label="${CMN[i]}: ${n}"><b>${n||'·'}</b><span>${CMN[i].slice(0,3)}</span></button>`}).join('');
-  return`<section class="fc-hero"><div class="fc-yr" aria-hidden="true">${Y}</div><div class="fc-ey">ФБС РК · официальный календарь</div><h1>Календарь соревнований</h1>
-  <p class="fc-sum"><b>${up.length}</b> ${plW3(up.length,['турнир','турнира','турниров'])} · <b>${nk}</b> в Казахстане · <b>${no}</b> за рубежом</p>
-  <div class="fc-ms" role="group" aria-label="Месяцы ${Y} года">${ms}</div></section>
+  return`<section class="fc-hero"><div class="fc-ey">ФБС РК · официальный календарь</div><h1>Календарь соревнований ${Y}</h1>
+  <p class="fc-sum"><b>${up.length}</b> ${plW3(up.length,['турнир','турнира','турниров'])} · <b>${nk}</b> в Казахстане · <b>${no}</b> за рубежом</p></section>
   <div class="fc-f"><div class="fc-seg" role="tablist">${[['','Все'],['kz','Казахстан'],['out','За рубежом']].map(([k,t])=>`<button role="tab" class="${f===k?'on':''}" aria-selected="${f===k}" data-act="calF" data-v="${k}">${t}</button>`).join('')}</div>
   <div class="fc-chips">${dl.map(([x,k])=>`<button class="fc-chip d-${k}${dsc===x?' on':''}" aria-pressed="${dsc===x}" data-act="calD" data-v="${x}"><i></i>${x}</button>`).join('')}</div></div>
   ${ks.map(k=>{const n=groups[k].length;return`<section class="fc-m" id="fc-${k}"><div class="fc-mh"><h2>${k==='z'?'Даты уточняются':CMN[+k.slice(5)-1]}</h2>${k==='z'?'':`<span>${k.slice(0,4)}</span>`}<em>${n} ${plW3(n,['турнир','турнира','турниров'])}</em></div><div class="fc-l">${groups[k].map(e=>calRow(e,'',N&&e.id===N.id)).join('')}</div></section>`}).join('')||'<div class="panel empty" style="margin-top:24px">По этим фильтрам турниров нет</div>'}

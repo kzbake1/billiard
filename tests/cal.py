@@ -26,10 +26,6 @@ with sync_playwright() as p:
         pg.click('[data-act=calF][data-v=kz]');pg.wait_for_timeout(200);ck(pg.locator('#app .fc-r').count()==1,nm+' filter kz')
         pg.click('[data-act=calF][data-v=""]');pg.click('[data-act=calD][data-v=Heyball]');pg.wait_for_timeout(200);ck(pg.locator('#app .fc-r').count()==1,nm+' filter heyball')
         pg.click('[data-act=calD][data-v=Heyball]');pg.wait_for_timeout(200)
-        pg.click('#app .fc-r.next');pg.wait_for_timeout(150);ck(pg.locator('.fc-x:visible').count()==1,nm+' expand')
-        with pg.expect_download() as d:pg.click('.fc-x:visible [data-act=calIcs]')
-        ics=open(d.value.path(),encoding='utf-8').read();ck('DTSTART;VALUE=DATE:20270111' in ics and 'DTEND;VALUE=DATE:20270114' in ics,nm+' ics')
-        pg.click('.fc-ms button.nx');pg.wait_for_timeout(200)
         pg.evaluate("location.hash='#home'");pg.wait_for_timeout(500)
         ck('Календарь ФБС РК' in pg.inner_text('#app') and pg.locator('#app .fc-r').count()==1,nm+' home block')
         if nm=='pc':
