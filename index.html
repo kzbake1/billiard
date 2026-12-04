@@ -1580,6 +1580,14 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 @media(max-width:720px){.cal-hero{padding:24px 20px 20px;border-radius:14px}.cal-hero::after{width:260px;height:260px}.cal-hero h1{font-size:30px}.cal-hero>p{font-size:14px}
  .cal-st{gap:6px 16px;margin:16px 0 18px;font-size:13px}.cal-st span:nth-child(4){display:none}
  .cal-hero .cal-f{display:grid;grid-template-columns:1fr;gap:8px}.cal-tabs{display:flex}.cal-tabs button{flex:1;padding:9px 4px;font-size:14px}.cal-hero .cal-sel{max-width:none!important;width:100%!important}}
+
+.cal-f.cal-f{display:flex;gap:10px;align-items:center;margin:20px 0 0;padding:0;flex-wrap:nowrap}
+.cal-tabs{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px;display:inline-flex}
+.cal-tabs button{color:var(--sub);padding:8px 16px}.cal-tabs button.on{background:var(--accent);color:#fff}
+.cal-f .cal-sel{height:46px;border:1px solid var(--line)!important}
+.cal-hero{margin:0}.cal-st{margin:20px 0 0}
+@media(max-width:720px){.cal-f.cal-f{display:flex;margin:14px 0 0}.cal-tabs{flex:1;min-width:0;display:flex}.cal-tabs button{flex:1 1 auto;padding:8px 6px;font-size:13.5px}.cal-f .cal-sel{width:auto!important;max-width:112px!important;flex:none;padding:0 26px 0 10px!important;background-position:right 10px center!important;font-size:13.5px!important}.cal-st{margin:16px 0 0}}
+@media(max-width:375px){.cal-tabs button{font-size:12.5px;padding:8px 4px}.cal-f .cal-sel{max-width:104px!important;font-size:12.5px!important}}
 </style>
 </head>
 <body>
@@ -2168,8 +2176,9 @@ function renderCal(){if(S.cal===undefined){loadCal();return`<div class="empty" r
   return`<section class="cal-hero"><div class="cal-ey">ФБС РК · официальный календарь</div><h1>Календарь соревнований${yrs.length?' '+yrs.join('–'):''}</h1>
   <p>Чемпионаты Казахстана, кубки и международные турниры Федерации бильярдного спорта РК.</p>
   <div class="cal-st">${st.map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join('')}${days!=null?`<span><b>${days}</b>${plW3(days,['день','дня','дней'])} до ближайшего</span>`:''}</div>
+</section>
   <div class="cal-f"><div class="cal-tabs" role="tablist">${[['','Все'],['kz','Казахстан'],['out','За рубежом']].map(([k,t])=>`<button role="tab" class="${f===k?'on':''}" aria-selected="${f===k}" data-act="calF" data-v="${k}">${t}</button>`).join('')}</div>
-  <select class="cal-sel${dsc?' on':''}" aria-label="Дисциплина" onchange="UI.calD=this.value;render()"><option value="">Все игры</option>${dl.map(x=>`<option${dsc===x?' selected':''}>${x}</option>`).join('')}</select></div></section>
+  <select class="cal-sel${dsc?' on':''}" aria-label="Дисциплина" onchange="UI.calD=this.value;render()"><option value="">Все игры</option>${dl.map(x=>`<option${dsc===x?' selected':''}>${x}</option>`).join('')}</select></div>
   ${ks.map(k=>`<section class="cal-m"><h3 class="cal-mh">${k==='z'?'Даты уточняются':CMN[+k.slice(5)-1]+' '+k.slice(0,4)}</h3><div class="cal-l">${groups[k].map(e=>calRow(e,'',N&&e.id===N.id)).join('')}</div></section>`).join('')||'<div class="panel empty">Ничего не найдено</div>'}
   ${nPast?`<button class="lnk cal-pb" data-act="calPast">${UI.calPast?'Скрыть прошедшие':'Показать прошедшие · '+nPast}</button>`:''}
   <p class="cal-nt">${CI.info}<span>Источник — официальный календарь Федерации бильярдного спорта Республики Казахстан. Даты и места проведения могут меняться.</span></p>`}
