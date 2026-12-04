@@ -63,6 +63,10 @@
       "destination": "/api/page?k=rating"
     },
     {
+      "source": "/calendar",
+      "destination": "/api/page?k=calendar"
+    },
+    {
       "source": "/club/:id",
       "destination": "/api/page?k=club&id=:id"
     },

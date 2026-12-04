@@ -46,6 +46,7 @@ def go(pg, js, wait=500):
 
 # (имя, вход: None|'club'|'admin', телефон?, действия JS по шагам)
 SCREENS = [
+ ('calendar', None, ["location.hash='#calendar';scrollTo(0,0)"]),
  ('home', None, ["location.hash='#home';scrollTo(0,0)"]),
  ('grid', None, ["location.hash='#t-vt1'", "UI.tab['vt1']='grid';render();scrollTo(0,0)"]),
  ('result', None, ["location.hash='#t-vt2'", "UI.tab['vt2']='result';render();scrollTo(0,0)"]),
