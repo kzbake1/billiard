@@ -1805,8 +1805,9 @@ function mk(ctx,id,a,b,meta){
     if(ok&&r.done){m.state='done';m.res=r;if(r.tp==='both'){m.winner=BYE;m.loser=BYE}else{const aw=r.tp?r.tp==='b':r.sa>r.sb;m.winner=aw?a:b;m.loser=aw?b:a}}
     else{m.state=ok&&(r.live||r.call)?'live':'ready';if(ok&&(r.live||r.call))m.res=r;m.winner=TBD('Поб. №'+no);m.loser=TBD('Пр. №'+no)}
   } else {
-    m.state='wait';m.winner=TBD('Поб. №'+no);
-    m.loser=(a.t==='bye'||b.t==='bye')?BYE:TBD('Пр. №'+no);
+    const by1=a.t==='bye'||b.t==='bye';
+    if(by1&&ctx.T.bv>=3){m.state='bye';m.winner=a.t==='bye'?b:a}else{m.state='wait';m.winner=TBD('Поб. №'+no)}
+    m.loser=by1?BYE:TBD('Пр. №'+no);
   }
   ctx.all.push(m);return m;
 }
@@ -1830,7 +1831,10 @@ const TSMAP={'8|4|0':{d:{2:[1,0]},p:[0,1]},'16|4|1':{d:{2:[3,2,1,0],3:[0,1]},p:[
  '4|0|0':{d:{2:[0]}},'8|0|0':{d:{2:[1,0],3:[0]}},'16|0|0':{d:{2:[3,2,1,0],3:[0,1],4:[0]}},'32|0|0':{d:{2:[7,6,5,4,3,2,1,0],3:[1,0,3,2],4:[1,0],5:[0]}},
  '64|0|0':{d:{2:[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0],3:[2,3,0,1,6,7,4,5],4:[0,1,2,3],5:[1,0],6:[0]}}};
 function buildDE(ctx,ids){
-  const TSV=ctx.T.bv>=2;const slots=placeSeeds(seatSlots(ctx.T),TSV);const N=slots.length,R=Math.log2(N);const K=playoffK(ctx.T,ids.length);
+  const TSV=ctx.T.bv>=2;let raw=seatSlots(ctx.T);const N=nextPow2(Math.max(2,raw.length)),R=Math.log2(N);const K=playoffK(ctx.T,ids.length);
+  // bv≥3 (с 05.12.2026): в сжатой схеме (24-16, 12-8, 48-32) сначала целиком заполняется раунд 1, во второй раунд напрямую идут только первые номера; свободные места — во втором раунде
+  if(ctx.T.bv>=3&&N>=16&&ids.length<=N*3/4){const n0=ctx.T.players.filter(p=>!p.seat).length,d=Math.max(0,n0-N/2),by=[];for(let i=0;i<N*3/4;i++){const sd=i<d?i+1:i<d+N/2?N/4+1+(i-d):d+1+(i-n0);by[sd-1]=raw[i]||BYE}for(let i=0;i<by.length;i++)if(!by[i])by[i]=BYE;raw=by}
+  const slots=placeSeeds(raw,TSV);
   const Wr=K?R-Math.log2(K)+1:R;
   const compact=N>=16&&ids.length<=N*3/4,sd=sOrd(N,TSV),kept=[];const tsm=TSV?TSMAP[N+'|'+K+'|'+(compact?1:0)]:null;
   const wb=[],losers=[];let cur=slots;
@@ -2731,7 +2735,7 @@ function qLeft(t){const b=build(t);if(!b.stop||b.finished)return[];return b.all.
 function qSrc(T){return S.tournaments.filter(t=>t.id!==T.id&&t.clubId===T.clubId&&t.stopAt&&!t.parent&&!t.deleted&&t.status!=='reg'&&(stQuals(t).length||t.closed||qLeft(t).length<=4)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6)}
 function finQuals(T){const ids=[];stKids(T).forEach(t=>{const b=build(t);if(b.stop)[...b.up,...b.low].forEach(s=>{if(s.t==='p')ids.push(s.id)})});return ids.map(id=>T.players.find(p=>p.id===id)).filter(Boolean)}
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function kidT(T,x){return Object.assign({id:uid(),po2:1,bv:2,parent:T.id,clubId:T.clubId,city:T.city,discipline:T.discipline,date:T.date,time:T.time||'',dateEnd:T.dateEnd||'',category:T.category,status:'live',results:{},applications:[],seedMode:'list',groups:{count:4,advance:2},drawn:true,createdAt:Date.now()},x)}
+function kidT(T,x){return Object.assign({id:uid(),po2:1,bv:3,parent:T.id,clubId:T.clubId,city:T.city,discipline:T.discipline,date:T.date,time:T.time||'',dateEnd:T.dateEnd||'',category:T.category,status:'live',results:{},applications:[],seedMode:'list',groups:{count:4,advance:2},drawn:true,createdAt:Date.now()},x)}
 const FREE={k:'',v:true};
 function hasFree(T){const k=T.id+'|'+RENDER_N;if(FREE.k!==k){const c=club(T.clubId);FREE.k=k;FREE.v=(c.tables||6)>blockedT(T).size}return FREE.v}
 function mCard(T,m,mk){
@@ -3264,6 +3268,7 @@ function renderCreate(){
     <div class="field"><label>Дисциплина</label><select data-w="disc">${DISC.map(d=>`<option ${w.disc===d?'selected':''}>${d}</option>`).join('')}</select></div>
     <div class="wz-row2 wz-dt"><div class="field"><label>Дата</label><input type="date" data-w="date" value="${w.date}"></div><div class="field"><label>Время начала</label><div class="tm${w.time?'':' e'}"><input type="time" data-w="time" value="${esc(w.time)}" oninput="this.parentNode.classList.toggle('e',!this.value)"><span>--:--</span></div></div></div>
     ${w.match?`<div class="field"><label>Игра до побед</label><input type="number" min="1" max="50" inputmode="numeric" data-w="mRace" value="${esc(w.mRace||8)}" style="max-width:140px"><p class="muted" style="font-size:13px;margin:6px 0 0">Сколько партий нужно выиграть, чтобы победить в матче.</p></div>`:''}
+    ${w.match?'':`<div class="field"><label>Игра до побед</label><input type="number" min="1" max="999" inputmode="numeric" data-w="race" value="${esc(w.race)}" style="max-width:140px"><p class="muted" style="font-size:13px;margin:6px 0 0">Сколько партий нужно выиграть в матче. Для пирамиды с продолжением — до скольких шаров.</p></div>`}
     <div class="ov-w" id="w-ov">${ovHTML(w.date,w.dateEnd,'')}</div>
     <div class="wz-pub"><button class="pm-sw${w.pub?' on':''}" data-act="wPub" data-v="${w.pub?0:1}" role="switch" aria-checked="${!!w.pub}"><i></i>Показывать на сайте</button><span class="mut2">${w.pub?`Игроки увидят ${kind} сразу после сохранения.`:`Черновик: ${kind} видите только вы.`}</span></div>
     <details class="wz-more" ${more?'open':''} ontoggle="if(UI.wiz)UI.wiz.more=this.open"><summary>Дополнительно<span>${w.match||w.pair?'категория, несколько дней, организатор, трансляция':'категория, организатор, трансляция, другой формат'}</span></summary>
@@ -3860,6 +3865,7 @@ function editTHTML(T){const pub=UI.ePub===undefined?isPub(T):UI.ePub;const kind=
   <div class="field"><label>Название</label><input id="e-title" value="${esc(T.title)}"></div>
   <div class="field"><label>Дисциплина</label><select id="e-disc">${DISC.map(d=>`<option ${T.discipline===d?'selected':''}>${d}</option>`).join('')}</select></div>
   <div class="wz-row2 wz-dt"><div class="field"><label>Дата</label><input id="e-date" type="date" value="${esc(T.date)}"></div><div class="field"><label>Время начала</label><div class="tm${T.time?'':' e'}"><input id="e-time" type="time" value="${esc(T.time||'')}" oninput="this.parentNode.classList.toggle('e',!this.value)"><span>--:--</span></div></div></div>
+  ${!T.match&&T.status==='reg'?`<div class="field"><label>Игра до побед</label><input id="e-race" type="number" min="1" max="999" inputmode="numeric" value="${esc(T.raceTo||4)}" style="max-width:140px"><p class="muted" style="font-size:13px;margin:6px 0 0">Сколько партий нужно выиграть в матче. Для пирамиды с продолжением — до скольких шаров.</p></div>`:''}
   <div class="ov-w" id="e-ov">${ovHTML(T.date,T.dateEnd,T.id)}</div>
   <div class="wz-pub"><button class="pm-sw${pub?' on':''}" data-act="ePub" data-v="${pub?0:1}" role="switch" aria-checked="${!!pub}"><i></i>Показывать на сайте</button><span class="mut2">${pub?`Игроки видят ${kind} на сайте.`:`Черновик: ${kind} видите только вы.`}</span></div>
   <details class="wz-more" ${more?'open':''} ontoggle="UI.eMore=this.open"><summary>Дополнительно<span>категория, несколько дней, организатор, трансляция</span></summary>
@@ -3888,7 +3894,7 @@ function addPlayer(T,c,first,last,birth,city,rank,x,pre){
   if(p){if(T.players.some(q=>q.id===p.id))return'Этот игрок уже в турнире';Object.assign(p,Object.fromEntries(Object.entries(x||{}).filter(([k,v])=>v)))}
   else{p=mkPlayer(first,last,birth,city,rank,x);c.roster=c.roster||[];c.roster.push(p)}
   T.players.push(pub(Object.assign({},p,{city:city||p.city,rank:rank||p.rank})));return''}
-function wizMake(status){if(subBlocked())return;const w=UI.wiz;const T={id:uid(),po2:1,bv:2,title:w.title.trim(),clubId:S.session,city:w.city,discipline:w.disc,format:w.format,playoff:w.format==='de'?w.playoff:undefined,raceTo:/продолжением/i.test(w.disc||'')&&w.race<10?50:w.race,date:w.date,time:w.time||'',dateEnd:w.dateEnd&&w.dateEnd!==w.date?w.dateEnd:'',category:w.cat,link:normUrl(w.link),video:normUrl(w.video),pub:w.pub,orgName:(w.orgName||'').trim().slice(0,80),orgPhone:(w.orgPhone||'').trim().slice(0,30),status,players:w.players.map(pub),applications:[],results:{},seedMode:w.seed,groups:{count:w.gc,advance:w.ga},createdAt:Date.now()};if(w.match){T.match=true;T.format='se';T.raceTo=Math.max(1,Math.min(50,Math.round(+w.mRace||8)));if(w.autoTitle)T.autoTitle=true}else if(w.pair)T.pair=true;S.tournaments.unshift(T);UI.wiz=null;save();return T}
+function wizMake(status){if(subBlocked())return;const w=UI.wiz;const T={id:uid(),po2:1,bv:3,title:w.title.trim(),clubId:S.session,city:w.city,discipline:w.disc,format:w.format,playoff:w.format==='de'?w.playoff:undefined,raceTo:(n=>/продолжением/i.test(w.disc||'')?(n<10?50:Math.min(999,n)):Math.min(25,n))(Math.max(1,Math.floor(+w.race)||4)),date:w.date,time:w.time||'',dateEnd:w.dateEnd&&w.dateEnd!==w.date?w.dateEnd:'',category:w.cat,link:normUrl(w.link),video:normUrl(w.video),pub:w.pub,orgName:(w.orgName||'').trim().slice(0,80),orgPhone:(w.orgPhone||'').trim().slice(0,30),status,players:w.players.map(pub),applications:[],results:{},seedMode:w.seed,groups:{count:w.gc,advance:w.ga},createdAt:Date.now()};if(w.match){T.match=true;T.format='se';T.raceTo=Math.max(1,Math.min(50,Math.round(+w.mRace||8)));if(w.autoTitle)T.autoTitle=true}else if(w.pair)T.pair=true;S.tournaments.unshift(T);UI.wiz=null;save();return T}
 /* ============ pult ============ */
 function renderPult(T){
   const b=build(T);CUR={T,b};const c=club(T.clubId);const n=c.tables||6;
@@ -4414,7 +4420,7 @@ const A={
   saveT(){const T=CUR&&CUR.T;if(!T||!isOwner(T))return;const v=i=>document.getElementById(i).value.trim();const e=document.getElementById('e-err');
     const er=tErr(v('e-date'),v('e-end'),v('e-link'),v('e-video'))||phErr(v('e-oph'));if(er){e.textContent=er;return}if(!v('e-title')){e.textContent='Введите название';return}
     {const tv=[];let bad='';document.querySelectorAll('#e-tv .tvrow').forEach(w=>{const k=+w.querySelector('.tv-k').value,u=normUrl(w.querySelector('.tv-u').value);if(!okUrl(u))bad='Проверьте ссылку ТВ-стола '+k;if(tv.some(x=>x.table===k))bad='Стол '+k+' указан дважды';tv.push({table:k,video:u.slice(0,300)})});if(bad){e.textContent=bad;return}T.tv=tv.sort((a,b)=>a.table-b.table)}
-    Object.assign(T,{title:v('e-title'),discipline:v('e-disc'),category:v('e-cat'),date:v('e-date'),time:v('e-time'),dateEnd:v('e-end')&&v('e-end')!==v('e-date')?v('e-end'):'',link:normUrl(v('e-link')),video:normUrl(v('e-video')),orgName:v('e-org').slice(0,80),orgPhone:v('e-oph').slice(0,30)});if(isCont(T)&&(T.raceTo||0)<10)T.raceTo=50;else if(!isCont(T)&&(T.raceTo||0)>25)T.raceTo=4;
+    Object.assign(T,{title:v('e-title'),discipline:v('e-disc'),category:v('e-cat'),date:v('e-date'),time:v('e-time'),dateEnd:v('e-end')&&v('e-end')!==v('e-date')?v('e-end'):'',link:normUrl(v('e-link')),video:normUrl(v('e-video')),orgName:v('e-org').slice(0,80),orgPhone:v('e-oph').slice(0,30)});{const er=document.getElementById('e-race'),n=er?Math.floor(+er.value):0;if(n>=1)T.raceTo=Math.min(999,n)}if(isCont(T)&&(T.raceTo||0)<10)T.raceTo=50;else if(!isCont(T)&&(T.raceTo||0)>25)T.raceTo=4;
     if(UI.ePub!==undefined)T.pub=UI.ePub;UI.ePub=undefined;save();closeModal();render();toast('Сохранено')},
   pubT(){const T=CUR&&CUR.T;if(!T||!isOwner(T))return;T.pub=true;save();render();toast('Турнир опубликован')},
   askDel(el){const T=tById(el.dataset.id);UI.tmenu=null;render();if(!T)return;const n=T.players.length;openModal(`<div class="dlg-h"><h3>${T.match?'Удалить встречу?':'Удалить турнир?'}</h3><button class="x" data-act="close">×</button></div><p style="margin:0 0 6px"><b>${esc(T.title)}</b></p><p class="muted" style="margin:0 0 20px">Турнир пропадёт с сайта вместе с сеткой и результатами${n?' — '+partW(T,n):''}. Игроки останутся в базе клуба.</p><div class="pm-acts"><button class="btn red" data-act="delT" data-id="${T.id}">Да, удалить</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
@@ -4476,7 +4482,7 @@ const A={
     const raceTo=Math.max(1,Math.floor(+g('f-race')||0));if(!raceTo){e.textContent='Укажите, до скольких побед игра';return}
     const format=document.querySelector('input[name=fmt]:checked').value;
     const gc=Math.max(2,Math.floor(+g('f-gc')||2)),ga=Math.max(1,Math.floor(+g('f-ga')||1));
-    const T={id:uid(),po2:1,title,clubId:S.session,bv:2,city:g('f-city'),discipline:g('f-disc'),format,raceTo,date:g('f-date'),status:'reg',players:[],applications:[],results:{},seedMode:'list',groups:{count:gc,advance:ga},createdAt:Date.now()};
+    const T={id:uid(),po2:1,title,clubId:S.session,bv:3,city:g('f-city'),discipline:g('f-disc'),format,raceTo,date:g('f-date'),status:'reg',players:[],applications:[],results:{},seedMode:'list',groups:{count:gc,advance:ga},createdAt:Date.now()};
     S.tournaments.unshift(T);save();UI.tab[T.id]='people';go('t-'+T.id);toast('Турнир создан — добавьте игроков')},
   async addP(){const T=CUR.T,c=club(T.clubId);if(T.status!=='reg'){toast('Турнир уже идёт — состав менять нельзя');return}const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('np-err');
     const last=v('np-last'),first=v('np-first'),birth=v('np-birth'),y=+birth;
@@ -4526,7 +4532,7 @@ const A={
   schNum(el){const u=UI.sch,k=el.dataset.k,lim={gc:[2,16],ga:[1,8],race:[1,25]}[k];u[k]=Math.max(lim[0],Math.min(lim[1],u[k]+(+el.dataset.d)));openModal(schHTML(CUR.T))},
   matchStart(){const T=CUR.T;if(!isOwner(T)||!T.match||T.players.length!==2)return;T.players.forEach((p,i)=>{p.no=i+1;p.seed=false});T.drawn=true;T.format='se';T.third=false;T.seedMode='list';delete T.draw;delete T.poPerm;
     if(T.autoTitle){T.title=surname(fio(T.players[0]))+' — '+surname(fio(T.players[1]));delete T.autoTitle}T.status='live';T.results={};UI.tab[T.id]='grid';save();render();toast('Встреча началась')},
-  schApply(){const T=CUR.T,u=UI.sch,e=document.getElementById('sch-err');if(!isOwner(T))return;if(T.status==='reg'&&(!T.drawn||T.players.some(p=>!p.no))){e.textContent='Сначала проведите жеребьёвку';return}if(Object.keys(T.results||{}).length&&T.status!=='reg'){e.textContent='Матчи уже сыграны — схему менять нельзя';return}
+  schApply(){const T=CUR.T,u=UI.sch,e=document.getElementById('sch-err');if(!isOwner(T))return;if(T.status==='reg'&&(!T.drawn||T.players.some(p=>!p.no))){e.textContent='Сначала проведите жеребьёвку';return}if(Object.keys(T.results||{}).length&&T.status!=='reg'){e.textContent='Матчи уже сыграны — схему менять нельзя';return}if(T.bv===2&&!Object.keys(T.results||{}).length)T.bv=3;
     if(u.format==='gp'&&u.ga>=Math.floor(T.players.length/u.gc)){e.textContent='Из группы выходит слишком много игроков для такого состава';return}
     T.format=u.format;T.playoff=u.format==='de'?u.playoff:undefined;const pK=playoffK({playoff:u.playoff},T.players.length);const stK=u.stop&&u.format==='de'&&!T.parent&&pK?([pK,pK/2,pK/4].filter(x=>x>=4).includes(u.stopN)?u.stopN:pK):0;if(stK)T.stopAt=stK;else if(!T.parent)delete T.stopAt;T.third=!!u.third&&u.format!=='rr'&&!stK;T.groups={count:u.gc,advance:u.ga};T.raceTo=u.race;T.seedMode='list';delete T.draw;delete T.poPerm;
     T.players.sort((x,y)=>(x.no||1e9)-(y.no||1e9));T.status='live';T.results={};UI.tab[T.id]='grid';save();closeModal();render();toast('Сетка построена')},
