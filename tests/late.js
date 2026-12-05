@@ -2,10 +2,10 @@
 globalThis.location={hostname:'test.kazbilliard.com',hash:'',origin:'https://test.kazbilliard.com'};const fs=require('fs');const h=fs.readFileSync(__dirname+'/../index.html','utf8');
 let js=h.split('<script>')[1].split('/* ============ helpers')[0];js=js.replace(/function save\(\)\{[^\n]*\n/,'function save(){}\n');
 eval(js+';globalThis.E={build,simulate,lateSpots};');
-let fails=0,cases=0,added=0;
+const BV=+process.env.BV||3;let fails=0,cases=0,added=0;
 const snap=b=>Object.fromEntries(b.all.filter(m=>m.state==='done').map(m=>[m.id,m.a.id+'|'+m.b.id+'|'+m.res.sa+':'+m.res.sb]));
 for(const f of ['se','de','rr','gp'])for(const po of (f==='de'?['auto',4,8,16]:['auto']))for(let n=5;n<=40;n++)for(const k of [0,1,3,8]){
-  const T={id:'t',results:{},players:[...Array(n)].map((_,i)=>({id:'p'+i,name:'p'+i,no:i+1})),format:f,raceTo:2,status:'live',playoff:po,bv:2,po2:1,groups:{count:2,advance:2}};
+  const T={id:'t',results:{},players:[...Array(n)].map((_,i)=>({id:'p'+i,name:'p'+i,no:i+1})),format:f,raceTo:2,status:'live',playoff:po,bv:BV,po2:1,groups:{count:2,advance:2}};
   if(f==='rr'&&n>16)continue;E.simulate(T,k);const b0=E.build(T);const s0=snap(b0);const r=E.lateSpots(T);cases++;
   if(!r.spots)continue;
   for(const sp of r.spots){const T2=JSON.parse(JSON.stringify(T));T2.players.push(Object.assign({id:'L',name:'L',no:99},sp.extra));const b1=E.build(T2);const s1=snap(b1);
@@ -28,5 +28,5 @@ console.log('chain fails',chainFails);
 let deepFails=0,deep=0;
 const lostOf=T=>{const b=E.build(T);const seen=new Set();b.all.forEach(m=>{if(m.a.t==='p')seen.add(m.a.id);if(m.b.t==='p')seen.add(m.b.id)});return T.players.filter(p=>!seen.has(p.id))};
 function rec(T,d,tag){if(d===0)return;const r=E.lateSpots(T);if(!r.spots)return;for(const sp of r.spots){const T2=JSON.parse(JSON.stringify(T));T2.players.push(Object.assign({id:'L'+d,name:'L',no:sp.extra.seat||99},sp.extra));deep++;const l=lostOf(T2);if(l.length){deepFails++;if(deepFails<4)console.log('DEEP LOST',tag,JSON.stringify(T2.players.filter(p=>p.seat).map(p=>p.seat)),l.map(p=>p.no))}else rec(T2,d-1,tag)}}
-for(const po of [8,16])for(let n=10;n<=30;n++)for(const k of [0,3]){const T={id:'d',results:{},players:[...Array(n)].map((_,i)=>({id:'p'+i,name:'p'+i,no:i+1})),format:'de',raceTo:2,status:'live',playoff:po,bv:2,po2:1};E.simulate(T,k);rec(T,3,po+'/'+n+'/'+k)}
+for(const po of [8,16])for(let n=10;n<=30;n++)for(const k of [0,3]){const T={id:'d',results:{},players:[...Array(n)].map((_,i)=>({id:'p'+i,name:'p'+i,no:i+1})),format:'de',raceTo:2,status:'live',playoff:po,bv:BV,po2:1};E.simulate(T,k);rec(T,3,po+'/'+n+'/'+k)}
 console.log('deep',deep,'deep fails',deepFails);
