@@ -10,7 +10,7 @@ for(const f of ['se','de','rr','gp'])for(const po of (f==='de'?['auto',4,8,16]:[
   if(!r.spots)continue;
   for(const sp of r.spots){const T2=JSON.parse(JSON.stringify(T));T2.players.push(Object.assign({id:'L',name:'L',no:99},sp.extra));const b1=E.build(T2);const s1=snap(b1);
     for(const id in s0)if(s1[id]!==s0[id]){fails++;console.log('CHANGED',f,n,k,JSON.stringify(sp.extra),id);break}
-    if(!b1.all.some(m=>(m.a.id==='L'||m.b.id==='L')&&m.state==='ready')){fails++;console.log('NOMATCH',f,n,k,JSON.stringify(sp.extra))}
+    if(!b1.all.some(m=>(m.a.id==='L'||m.b.id==='L')&&(m.state==='ready'||(BV>=3&&m.state==='wait')))){fails++;console.log('NOMATCH',f,n,k,JSON.stringify(sp.extra))}
     {const seen=new Set();b1.all.forEach(m=>{if(m.a.t==='p')seen.add(m.a.id);if(m.b.t==='p')seen.add(m.b.id)});const lost=T2.players.filter(p=>!seen.has(p.id));if(lost.length){fails++;console.log('LOST',f,po,n,k,JSON.stringify(sp.extra),lost.map(p=>p.no))}}
     E.simulate(T2,99999);const b2=E.build(T2);const pl=b2.places?b2.places.flatMap(p=>p.ids):[];
     if(!b2.finished||!pl.includes('L')||new Set(pl).size!==n+1){fails++;console.log('NOFINISH',f,n,k,JSON.stringify(sp.extra),b2.finished,pl.length)}

@@ -1909,7 +1909,7 @@ function lateSpots(T){
   const tryT=extra=>{const t2=Object.assign({},T,{players:[...T.players,Object.assign({id:'__late',name:'?'},extra)]});const b=build(t2);const by={};b.all.forEach(m=>by[m.id]=m);
     const seen=new Set();b.all.forEach(m=>{if(m.a&&m.a.t==='p')seen.add(m.a.id);if(m.b&&m.b.t==='p')seen.add(m.b.id)});if(t2.players.some(p=>!seen.has(p.id)))return null;
     for(const m of kept){const x=by[m.id];if(!x||x.state!==m.state||x.a.id!==m.a.id||x.b.id!==m.b.id)return null}
-    const my=b.all.find(m=>(m.a.id==='__late'||m.b.id==='__late')&&m.state==='ready');if(!my)return null;
+    const my=b.all.find(m=>(m.a.id==='__late'||m.b.id==='__late')&&(m.state==='ready'||(T.bv>=3&&m.state==='wait')));if(!my)return null;
     const op=my.a.id==='__late'?my.b:my.a;return{extra,op:op.t==='p'?op.id:null}};
   const out=[];const n=T.players.length;
   if(T.format==='se'||T.format==='de'){
@@ -4588,7 +4588,7 @@ const A={
     const sp=r.spots[Math.floor(Math.random()*r.spots.length)];UI.late={p,sp};
     const op=sp.op?pname(T,P(sp.op)):'';
     const where=sp.extra.seat?`место №${sp.extra.seat} в сетке`:sp.extra.lgrp!=null?`группа ${LETTERS[sp.extra.lgrp]}`:'круговая таблица';
-    openModal(`<h3>Добавить опоздавшего?</h3><p><b>${esc(fio(p))}</b> — ${where}${r.spots.length>1?` <span class="muted">(жребий среди ${r.spots.length} свободных мест)</span>`:''}.</p>${op?`<p>Первая встреча — с <b>${esc(op)}</b>.</p>`:''}<p class="muted" style="font-size:13px">Сыгранные встречи не меняются. Убрать игрока после добавления нельзя.</p><div class="pm-acts"><button class="btn blue" data-act="lateOk">Добавить</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
+    openModal(`<h3>Добавить опоздавшего?</h3><p><b>${esc(fio(p))}</b> — ${where}${r.spots.length>1?` <span class="muted">(жребий среди ${r.spots.length} свободных мест)</span>`:''}.</p>${op?`<p>Первая встреча — с <b>${esc(op)}</b>.</p>`:T.bv>=3&&T.format==='de'&&sp.extra.seat?'<p>Игрок выйдет сразу во второй раунд — сыграет с победителем встречи первого раунда.</p>':''}<p class="muted" style="font-size:13px">Сыгранные встречи не меняются. Убрать игрока после добавления нельзя.</p><div class="pm-acts"><button class="btn blue" data-act="lateOk">Добавить</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
   lateOk(){const T=CUR.T,c=club(T.clubId),L=UI.late;if(!L||!isOwner(T))return;const r=lateSpots(T);
     const ok=r.spots&&r.spots.some(s=>JSON.stringify(s.extra)===JSON.stringify(L.sp.extra));if(!ok){closeModal();toast('Место уже занято — попробуйте ещё раз');return}
     let p=L.p;if(p._new){p=mkPlayer(p.first,p.last,'',c.city||'','',{});c.roster=c.roster||[];c.roster.push(p)}
