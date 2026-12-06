@@ -1744,6 +1744,7 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 /* iPhone: без тёмного прямоугольника нажатия (оставался на карточке после возврата назад); вместо него лёгкий отклик */
 html{-webkit-tap-highlight-color:transparent}a,button,[data-act]{-webkit-tap-highlight-color:transparent}
 @media(hover:none){.hrow:active,.fc-r:active{background:#F4F6FA}}
+.pp-hero .pp-src{margin:2px 0 6px;font-size:12.5px;line-height:1.35;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2581,7 +2582,7 @@ function renderPlayer(id){const H=pHist(id);
   const OP={};H.ms.forEach(x=>{const o=OP[x.opp]||(OP[x.opp]={id:x.opp,name:x.oppName,photo:'',w:0,l:0});if(x.oppPh&&!o.photo)o.photo=x.oppPh;x.win?o.w++:o.l++});
   const ops=Object.values(OP).sort((a,b)=>(b.w+b.l)-(a.w+a.l)||b.w-a.w).slice(0,5);
   const opH=ops.length?`<div class="hlist pp-h">${ops.map(o=>`<a class="pp-r pp-o" href="#p-${o.id}"><i class="pp-av${o.photo?' im':''}">${pAv(o,o.name)}</i><span class="pp-t"><b>${esc(o.name)}</b><small>${o.w+o.l} ${plW(o.w+o.l,['встреча','встречи','встреч'])}</small></span><em class="pp-h2 ${o.w>o.l?'w':o.w<o.l?'l':''}">${o.w}:${o.l}</em></a>`).join('')}</div>`:'';
-  return back+`<section class="chero pp-hero"><div class="ch-av${p.photo?' im':''}">${pAv(p,nm)}</div><div><div class="ch-ey">Игрок</div><h1>${esc(nm)}</h1>${meta?`<div class="ch-meta">${meta}</div>`:''}<div class="ch-ac"><button class="btn p" data-act="shareP" data-id="${esc(id)}">${IC.share||''}Поделиться</button></div></div></section>`+
+  return back+`<section class="chero pp-hero"><div class="ch-av${p.photo?' im':''}">${pAv(p,nm)}</div><div><div class="ch-ey">Игрок</div><h1>${esc(nm)}</h1><p class="pp-src">Статистика только по турнирам, сыгранным на kazbilliard.com</p>${meta?`<div class="ch-meta">${meta}</div>`:''}<div class="ch-ac"><button class="btn p" data-act="shareP" data-id="${esc(id)}">${IC.share||''}Поделиться</button></div></div></section>`+
     stats+(medal||formH?`<div class="pp-2">${medal?`<div class="panel pp-b"><h3>Призовые места</h3>${medal}</div>`:''}${formH?`<div class="panel pp-b"><h3>Последние матчи</h3>${formH}<p class="muted pp-lg"><span class="w">В</span> победа · <span class="l">П</span> поражение, слева — самый свежий</p></div>`:''}</div>`:'')+
     (A=>{const pr=a=>{const m=/(\d+) из (\d+)/.exec(a[4]||'');return m?[+m[1],+m[2]]:null};const k=A.filter(a=>a[3]).length;
       const card=a=>{const p=!a[3]&&pr(a);const pc=p?Math.round(p[0]*100/p[1]):0;return`<div class="pp-a${a[3]?' on':''}"><i>${ACH_I[a[0]]}</i><span><b>${a[1]}</b><small>${a[2]}</small>${a[3]?'<em class="pp-ok">✓ Получено</em>':p?`<i class="pp-pb"><u style="width:${Math.max(4,pc)}%"></u></i><em class="pp-pn">${p[0]} из ${p[1]}</em>`:'<em class="pp-pn">Ещё не получено</em>'}</span></div>`};
@@ -2657,7 +2658,7 @@ function matchBody(T,b){const own=isOwner(T);const m=b.all[0];if(!m)return'';con
   const st=d?`<span class="mx-st">Встреча завершена${mdur(r)?' · '+mdur(r):''}</span>`:lv?`<span class="mx-st live"><i></i>${r.paused?'Пауза':'Идёт'}${r.table?' · '+esc(tlabel(c,r.table)):''}</span>`:`<span class="mx-st">Встреча ещё не началась</span>`;
   const frH=fr.length||(lv&&T.balls)?`<div class="mx-fr"><span>Партии</span>${fr.map(f=>`<b class="${f.w==='a'?'wa':'wb'}">${f.a}:${f.b}</b>`).join('')}${lv&&T.balls?`<em>сейчас ${r.ba||0}:${r.bb||0}</em>`:''}</div>`:'';
   const acts=[own&&!d?`<button class="btn blue" data-act="match" data-mid="${m.id}">${rdy?'Начать встречу':'Вести счёт'}</button>`:'',
-    d?`<button class="btn blue" data-act="shareRes">${IC.share||''}Поделиться</button>`:'',
+    d&&isOwner(T)?`<button class="btn blue" data-act="shareRes">${IC.share||''}Поделиться</button>`:'',
     own&&d?`<button class="btn ghost" data-act="match" data-mid="${m.id}">Счёт и правки</button>`:'',
     own?`<a class="btn ghost" href="#s-${T.id}-${m.id}" target="_blank" rel="noopener">${IC.board||''}Табло</a>`:'',
     own?`<button class="btn ghost" data-act="obsMatch">Ссылка для OBS</button>`:'',
@@ -3116,7 +3117,7 @@ function renderResult(T,b){
     return`<div class="empty">Итоговые места появятся после финала.<br>Сыграно матчей: ${done} из ${tot}</div>`;
   }
   const cbar=isOwner(T)?(T.closed?`<div class="cbar done">${IC.lock||''}<span><b>Турнир закрыт</b> — итоги окончательные, правки отключены.</span><button class="lnk" data-act="reopenT">Открыть для правок</button></div>`:`<div class="cbar"><span><b>Все матчи сыграны.</b> Проверьте итоги и закройте турнир — после этого результаты нельзя будет случайно изменить.</span><button class="btn blue sm" data-act="closeAsk">Закрыть турнир</button></div>`):'';
-  return`${cbar}<div class="panel res-panel" style="max-width:720px"><div class="ph"><h3>Итоговые места</h3></div><div class="res-act"><button class="btn blue res-share" data-act="shareRes">${IC.share||''}Поделиться</button>${isOwner(T)?`<div class="ptools"><button data-act="printPlaces">${IC.print}Печать</button><button data-act="xlsT">${IC.xls}Excel</button></div>`:''}</div><ul class="places">${b.places.filter(p=>p.from<=8).map(p=>`<li><span class="pl${p.from<=3?' top':''}">${p.from===p.to?p.from:p.from+'–'+p.to}</span><span class="pn">${p.ids.map(id=>`<a class="pl-lk" href="#p-${id}">${esc(pname(T,P(id)))}</a>`).join('')}${p.label?`<span class="muted">${p.label}</span>`:''}</span></li>`).join('')}</ul></div>`;
+  return`${cbar}<div class="panel res-panel" style="max-width:720px"><div class="ph"><h3>Итоговые места</h3></div>${isOwner(T)?`<div class="res-act"><button class="btn blue res-share" data-act="shareRes">${IC.share||''}Поделиться</button><div class="ptools"><button data-act="printPlaces">${IC.print}Печать</button><button data-act="xlsT">${IC.xls}Excel</button></div></div>`:''}<ul class="places">${b.places.filter(p=>p.from<=8).map(p=>`<li><span class="pl${p.from<=3?' top':''}">${p.from===p.to?p.from:p.from+'–'+p.to}</span><span class="pn">${p.ids.map(id=>`<a class="pl-lk" href="#p-${id}">${esc(pname(T,P(id)))}</a>`).join('')}${p.label?`<span class="muted">${p.label}</span>`:''}</span></li>`).join('')}</ul></div>`;
 }
 
 /* ============ cabinet ============ */
@@ -3182,7 +3183,7 @@ const CT_ACTS=({
     const text=c.done<0?`Ничья ${big} · ${c.disc}`:`${c.p[w]} победил ${big} · ${c.disc}`;
     try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();toast('Картинка сохранена')},
-  async shareRes(){if(!CUR||!CUR.T)return;const T=CUR.T,b=CUR.b;if(!b||!b.finished)return;toast('Готовлю картинку…');
+  async shareRes(){if(!CUR||!CUR.T)return;const T=CUR.T,b=CUR.b;if(!b||!b.finished||!isOwner(T))return;toast('Готовлю картинку…');
     const W=1080,H=1350;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
     try{await Promise.all([400,600,700].map(w=>document.fonts.load(w+' 40px Inter')))}catch(e){}
     const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
