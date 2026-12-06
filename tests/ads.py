@@ -5,7 +5,7 @@ U='https://dhsrklircobualygdacz.supabase.co/storage/v1/object/public/ad-image/11
 mock=open('/home/claude/test/mock.js').read()
 mock=mock.replace("promo_use:[]};","promo_use:[],site_day:[{day:'2026-11-20',visits:40,mobile:30}],ad:[],ad_stat:[{ad_id:'11111111-1111-1111-1111-111111111111',day:'2026-11-20',views:100,clicks:3}]};",1)
 mock=mock.replace(" if(!isA)return{data:null,error:{message:'Только для администратора'}};",
- " if(n==='current_ad_v2'){window.__hits=window.__hits||[];return{data:window.__AD?[window.__AD]:[]}}if(n==='ad_hit'){(window.__hits=window.__hits||[]).push(a.p_kind);return{data:null}}if(n==='site_hit'){(window.__sv=window.__sv||[]).push(a.p_mobile);return{data:null}}\n if(!isA)return{data:null,error:{message:'Только для администратора'}};",1)
+ " if(n==='current_ads'){window.__hits=window.__hits||[];return{data:window.__AD?(Array.isArray(window.__AD)?window.__AD:[window.__AD]):[]}}if(n==='ad_hit'){(window.__hits=window.__hits||[]).push(a.p_kind);return{data:null}}if(n==='site_hit'){(window.__sv=window.__sv||[]).push(a.p_mobile);return{data:null}}\n if(!isA)return{data:null,error:{message:'Только для администратора'}};",1)
 assert 'current_ad' in mock
 AD="{id:'11111111-1111-1111-1111-111111111111',advertiser:'Кий-Мастер',link:'https://example.kz/kiy',eyebrow:'КИЙ-МАСТЕР · АЛМАТЫ',title:'Наклейки <b>и</b> ремонт',subtitle:'За один день',button:'Подробнее'}"
 bad=[]
@@ -19,16 +19,16 @@ with sync_playwright() as p:
         return pg
     # 1. баннер есть, стоит после обложки, подпись «Реклама», ссылка рекламодателя, показ засчитан
     pg=page(AD);pg.goto('file:///home/claude/site_t/index.html');pg.wait_for_timeout(900)
-    a=pg.query_selector('a.hads')
+    a=pg.query_selector('.rk-ds a.hads')
     if not a:bad.append('no banner')
     else:
         if a.get_attribute('href')!='https://example.kz/kiy':bad.append('href')
         if 'Реклама' not in a.inner_text():bad.append('label')
         if 'Наклейки <b>и</b> ремонт' not in a.inner_text():bad.append('title escaped')
-        if pg.evaluate("getComputedStyle(document.querySelector('a.hads')).backgroundColor")!='rgb(22, 103, 255)':bad.append('not blue')
-        if not pg.evaluate("document.querySelector('.hhero').nextElementSibling.classList.contains('hads')"):bad.append('not after hero')
+        if pg.evaluate("getComputedStyle(document.querySelector('.rk-ds a.hads')).backgroundColor")!='rgb(22, 103, 255)':bad.append('not blue')
+        if not pg.evaluate("document.querySelector('.hhero').nextElementSibling.classList.contains('rk-rot')"):bad.append('not after hero')
         if pg.evaluate("(window.__hits||[]).filter(x=>x==='view').length")!=1:bad.append('view count')
-        pg.evaluate("document.querySelector('a.hads').addEventListener('click',e=>e.preventDefault())");a.click();pg.wait_for_timeout(200)
+        pg.evaluate("document.querySelector('.rk-ds a.hads').addEventListener('click',e=>e.preventDefault())");a.click();pg.wait_for_timeout(200)
         if 'click' not in pg.evaluate("window.__hits||[]"):bad.append('click count')
     pg.close()
     # 1б. посещаемость: один заход в день с браузера, не больше
@@ -43,9 +43,9 @@ with sync_playwright() as p:
     # 2. нет рекламы — жёлтая полоса «Здесь может быть ваша реклама» с WhatsApp, на телефоне тоже
     pg=page('null');pg.goto('file:///home/claude/site_t/index.html');pg.wait_for_timeout(900)
     if pg.query_selector('.hads'):bad.append('banner without ad')
-    f=pg.query_selector('a.hfree')
+    f=pg.query_selector('.rk-ds a.hfree')
     if not f or 'Здесь может быть ваша реклама' not in f.inner_text() or not f.get_attribute('href').startswith('https://wa.me/77764308322'):bad.append('free banner')
-    elif not pg.evaluate("document.querySelector('.hhero').nextElementSibling.classList.contains('hfree')"):bad.append('free not after hero')
+    elif not pg.evaluate("document.querySelector('.hhero').nextElementSibling.querySelector('.hfree')"):bad.append('free not after hero')
     pg.close()
     pg=page('null',390);pg.goto('file:///home/claude/site_t/index.html');pg.wait_for_timeout(900)
     bx=pg.query_selector('a.hfree').bounding_box()
@@ -62,7 +62,7 @@ with sync_playwright() as p:
     IMG=AD.replace("title:'Наклейки <b>и</b> ремонт'","title:'',img_mobile:'/ads/chimba-m.webp'")
     for w,want in ((390,'img'),(1280,'free')):
         pg=page(IMG,w);pg.goto('file:///home/claude/site_t/index.html');pg.wait_for_timeout(900)
-        vi=pg.evaluate("(()=>{const v=s=>{const e=document.querySelector(s);return !!e&&e.getBoundingClientRect().height>0};return{img:v('.hads-img'),free:v('a.hfree')}})()")
+        vi=pg.evaluate("(()=>{const v=s=>[...document.querySelectorAll(s)].some(e=>e.getBoundingClientRect().height>0);return{img:v('.hads-img'),free:v('a.hfree')}})()")
         if want=='img' and not (vi['img'] and not vi['free']):bad.append('phone img %r'%vi)
         if want=='free' and not (vi['free'] and not vi['img']):bad.append('desktop free %r'%vi)
         if want=='img':
@@ -103,6 +103,17 @@ with sync_playwright() as p:
     if 'Кий-Мастер' not in pg.inner_text('body'):bad.append('not in list')
     pg.click('[data-act=rkToggle]');pg.wait_for_timeout(800)
     if pg.evaluate("window.__DB.ad[0].enabled")!=False:bad.append('toggle')
+    pg.close()
+    # 6. два баннера меняются каждые 5 секунд, показ засчитывается каждому
+    AD2="[{id:'11111111-1111-1111-1111-111111111111',advertiser:'Chimba',title:'',img_mobile:'/ads/chimba-m.webp'},{id:'22222222-2222-2222-2222-222222222222',advertiser:'Billiards Shop',link:'https://www.instagram.com/billiards_shop_kz/',title:'',img_mobile:'/ads/billiards-shop-m.webp',img_desktop:'/ads/billiards-shop-d.webp'}]"
+    pg=page(AD2,390);pg.goto('file:///home/claude/site_t/index.html');pg.wait_for_timeout(900)
+    on=lambda:pg.evaluate("(document.querySelector('.rk-ms>.on')||{}).dataset.rkid")
+    a1=on();pg.wait_for_timeout(5300);a2=on();pg.wait_for_timeout(5300);a3=on()
+    if not(a1 and a2 and a1!=a2 and a3==a1):bad.append('rotate %r'%[a1,a2,a3])
+    if pg.evaluate("(window.__hits||[]).filter(x=>x==='view').length")!=2:bad.append('rotate views %r'%pg.evaluate("window.__hits"))
+    pg.close()
+    pg=page(AD2,1280);pg.goto('file:///home/claude/site_t/index.html');pg.wait_for_timeout(900)
+    if pg.evaluate("document.querySelectorAll('.rk-ds>*').length")!=1 or not pg.evaluate("document.querySelector('.rk-ds>.on').dataset.rkid.startsWith('2222')"):bad.append('desktop only shop')
     pg.close()
     b.close()
 print(errs,bad)
