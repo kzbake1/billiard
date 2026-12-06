@@ -2042,6 +2042,11 @@ function merge3(b,l,s){b=b||{};l=l||{};s=s||{};const out={};const ks=o=>Object.k
       // оба меняли идущий матч: побеждает более поздняя правка счёта (et); без отметок — больший счёт (старая вкладка не откатывает счёт назад)
       else if(!rs[k].done&&!rl[k].done){const el=+rl[k].et||0,es=+rs[k].et||0,pr=x=>(+x.sa||0)+(+x.sb||0)+((x.fr||[]).length)/100+((+x.ba||0)+(+x.bb||0))/1e4;if(es>el||(!es&&!el&&pr(rs[k])>pr(rl[k])))v=rs[k]}}
     if(v!==undefined)R[k]=v}
+  // один стол — одна встреча: если на этом устройстве начали встречу за столом, который уже занят встречей с другого устройства (телефон организатора и компьютер), своя встреча не начинается
+  const onT=x=>x&&!x.done&&(x.live||x.call)&&x.table;
+  for(const k of Object.keys(R)){if(!onT(R[k])||jsq(rl[k])===jsq(rb[k])||jsq(R[k])!==jsq(rl[k])||(onT(rb[k])&&rb[k].table===R[k].table))continue;
+    const j=Object.keys(R).find(j=>j!==k&&onT(R[j])&&R[j].table===R[k].table&&jsq(R[j])===jsq(rs[j]));
+    if(j){if(rb[k]!==undefined)R[k]=rb[k];else delete R[k];if(typeof toast==='function'&&typeof setTimeout==='function')setTimeout(()=>toast('Стол '+rs[j].table+' уже занят — встречу начали с другого устройства. Выберите другой стол'),50)}}
   out.results=R;return out}
 function applyData(T,d){Object.keys(T).forEach(k=>{if(k!=='id'&&k!=='clubId')delete T[k]});Object.assign(T,JSON.parse(jsq(d)))}
 async function saveT1(T){const base=JSON.parse(SNAP.t[T.id]);const sent=tData(T);let r={};
