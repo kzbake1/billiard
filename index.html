@@ -1735,6 +1735,11 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 @media(max-width:720px){.cb-seg{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;margin-bottom:12px!important}.cb-seg button{flex:1 1 auto;font-size:12.5px!important;padding:7px 6px!important;white-space:nowrap}
  .cb-sec>.kc-h{display:block!important;margin-bottom:14px!important}.cb-sec>.kc-h h2{font-size:22px!important;margin-bottom:12px!important}.cb-sec>.kc-h .btn{width:100%;justify-content:center;height:44px}
  .cb-b h3:empty{display:none}}
+/* заглушка олимпийки после отбора — видна картина, но не играется */
+.round.ghost{opacity:.55;pointer-events:none;user-select:none}
+.round.ghost .round-title{color:var(--muted)!important}
+.round.ghost .m.s-gh{background:rgba(255,255,255,.6);border:1px dashed var(--line2);box-shadow:none}
+.round.ghost .m.s-gh .row{background:transparent;min-height:30px}
 </style>
 </head>
 <body>
@@ -2740,6 +2745,7 @@ function kidT(T,x){return Object.assign({id:uid(),po2:1,bv:Math.max(3,T.bv||0),p
 const FREE={k:'',v:true};
 function hasFree(T){const k=T.id+'|'+RENDER_N;if(FREE.k!==k){const c=club(T.clubId);FREE.k=k;FREE.v=(c.tables||6)>blockedT(T).size}return FREE.v}
 function mCard(T,m,mk){
+  if(m.gh)return'<div class="mw gh" aria-hidden="true"><div class="m-meta"><span>&nbsp;</span></div><div class="m s-gh"><div class="row tbd"><span class="n">&nbsp;</span><span class="sc"></span></div><div class="row tbd"><span class="n">&nbsp;</span><span class="sc"></span></div></div></div>';
   const r=m.res,showSc=m.state==='done'||m.state==='live';
   const cls=s=>{if(s.t==='tbd')return'tbd';if(s.t==='bye')return'wo';if(m.state!=='done')return'';return m.winner.t==='p'&&m.winner.id===s.id?'win':'lose'};
   const fo=foraOf(T,m);
@@ -2751,8 +2757,8 @@ function mCard(T,m,mk){
 function bracketHTML(T,rounds,opt){opt=opt||{};
   const rs=rounds.map((rd,i)=>{const n=rd.matches.length,nx=rounds[i+1]?rounds[i+1].matches.length:0;const join=!!nx&&n===nx*2;const step=join?2:1;const groups=[];
     for(let k=0;k<n;k+=step)groups.push(rd.matches.slice(k,k+step));
-    const hid=m=>false;
-    return`<div class="round${nx?' conn':''}${i>0?' instub':''}${opt.po===i?' po-start':''}"><div class="round-title">${rd.title}<small>${rd.sub||'&nbsp;'}</small></div><div class="round-body">${groups.map(g=>`<div class="pair${join&&!g.some(hid)?' join':''}">${g.map(m=>`<div class="slot${hid(m)?' hid':''}"><div class="sw">${mCard(T,m,opt.mk&&opt.mk[m.no])}${opt.cap&&opt.cap(m,i)?`<div class="cap">${opt.cap(m,i)}</div>`:''}</div></div>`).join('')}</div>`).join('')}${opt.extra&&i===rounds.length-1?`<div class="p3abs">${opt.extra}</div>`:''}</div></div>`}).join('');
+    const hid=m=>false;if(rd.gh)opt=Object.assign({},opt,{cap:null});
+    return`<div class="round${nx?' conn':''}${i>0?' instub':''}${rd.gh?' ghost':''}${opt.po===i?' po-start':''}"><div class="round-title">${rd.title}<small>${rd.sub||'&nbsp;'}</small></div><div class="round-body">${groups.map(g=>`<div class="pair${join&&!g.some(hid)?' join':''}">${g.map(m=>`<div class="slot${hid(m)?' hid':''}"><div class="sw">${mCard(T,m,opt.mk&&opt.mk[m.no])}${opt.cap&&opt.cap(m,i)?`<div class="cap">${opt.cap(m,i)}</div>`:''}</div></div>`).join('')}</div>`).join('')}${opt.extra&&i===rounds.length-1?`<div class="p3abs">${opt.extra}</div>`:''}</div></div>`}).join('');
   const inU=opt.cls==='mir'||opt.cls==='ub';
   return inU?`<div class="bracket ${opt.cls}">${rs}</div>`:(ztQ(),`<div class="bracket${opt.cls?' '+opt.cls:''}"><div class="bk-in zm zt" style="zoom:${ZOOM}${opt.extra&&rounds.length<=2?';padding-bottom:170px':''}">${rs}</div></div>`);
 }
@@ -2889,7 +2895,9 @@ function uniHTML(T,b){const f=flow(T);const L=b.lb.length;const pl=[];let p=b.K+
   const poSub=k=>{const n=b.rounds[k].matches.length;if(b.q)return k===R-1?'':'';return k===R-1?'':n===2&&b.third?'проигравший — в матч за 3 место':'проигравший — '+(n>1?(n+1)+'–'+(2*n):'3–4')+' место'};
   const lbR=b.lb.map((rd,i)=>({title:'Нижняя · раунд '+(i+1),sub:f.full?'проигравший — '+pl[i]+' место':'',matches:rd.matches})),wbR=b.wb.map((rd,i)=>({title:'Верхняя · раунд '+(i+1),matches:rd.matches}));
   requestAnimationFrame(uniInit);
-  return`<div class="uni" data-id="${T.id}"><div class="uni-in zm zt" style="zoom:${ZOOM}">${bracketHTML(T,lbR,{cap:capL,cls:'mir',mk})}${bracketHTML(T,[...wbR,...b.rounds.map((rd,k)=>({title:rd.title,sub:poSub(k),matches:rd.matches}))],{cap:capU,cls:'ub',po:b.wb.length,mk,extra:thirdBox(T,b)})}</div></div>`}
+  return`<div class="uni" data-id="${T.id}"><div class="uni-in zm zt" style="zoom:${ZOOM}">${bracketHTML(T,lbR,{cap:capL,cls:'mir',mk})}${bracketHTML(T,[...wbR,...b.rounds.map((rd,k)=>({title:rd.title,sub:poSub(k),matches:rd.matches})),...ghostR(b)],{cap:capU,cls:'ub',po:b.wb.length,mk,extra:thirdBox(T,b)})}</div></div>`}
+// отборочная сетка (играют, пока не останется N): дальше рисуем олимпийку бледной заглушкой — без имён, номеров и нажатий, только для полной картины
+function ghostR(b){if(!b.stop||!b.K)return[];const out=[];for(let n=(+b.stopN||b.K)/2;n>=1;n/=2)out.push({title:n===1?'Финал':'1/'+n+' финала',gh:1,matches:[...Array(n)].map(()=>({gh:1}))});return out}
 const capSE=rounds=>({cls:'capd',cap:(m,i)=>i===rounds.length-1?'<b>Финал</b>':i===rounds.length-2?'<b>Полуфинал</b>':''});
 const LEGEND=`<div class="legend"><i><span class="r">●</span> играют</i><i><span class="g">●</span> на очереди</i></div>`;
 function thirdBox(T,b){return b.third?`<div class="p3t">Матч за 3 место</div>${mCard(T,b.third)}`:''}
