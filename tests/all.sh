@@ -9,6 +9,7 @@ EXPECT="fails 0" chk t2 sh -c "node tests/t2.js | grep -c 'fails 0' | grep -q 2 
 EXPECT="fails 0" chk merge_done node tests/merge_done.js
 EXPECT="deep fails 0" chk late node tests/late.js
 EXPECT="deep fails 0" chk late_old env BV=2 node tests/late.js
+EXPECT="deep fails 0" chk late_v3 env BV=3 node tests/late.js
 EXPECT="fails 0" chk r1first node tests/r1first.js
 EXPECT="^\[\]$" chk console python3 tests/console_errors.py
 EXPECT="hits 0 jslinks 0" chk xss python3 tests/xss.py

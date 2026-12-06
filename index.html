@@ -1857,7 +1857,8 @@ function buildDE(ctx,ids){
   if(K){const h=K/2,sh=h/2;const ps=[];const T=ctx.T;
     const perm=T.draw&&Array.isArray(T.poPerm)&&T.poPerm.length===h?T.poPerm:null;
     // po2: с 28.11.2026 победители нижней сетки в плей-офф разводятся «через четверть» (как у Tournament Service): при 1/8 — №33→№44, №34→№43…; у старых турниров — прежняя схема
-    const xo=T.po2&&h>=8?h/2-1:1,tp=tsm&&tsm.p&&tsm.p.length===h?tsm.p:null;for(let i=0;i<h;i++){ps.push(cur[i],T.draw?(perm?lc[perm[i]]:TBD('По жребию')):lc[tp?tp[i]:h===2&&Wr%2===0?i:i^xo])}
+    // bv≥4 (с 06.12.2026): в сжатой схеме победители нижней сетки выходят в другую половину олимпийки (№17→№29 … №24→№28) — с тем, кому проиграл, повторная встреча только в финале
+    const X4=T.bv>=4&&compact&&K===N/2&&h>=4;const xo=T.po2&&h>=8?h/2-1:1,tp=tsm&&tsm.p&&tsm.p.length===h?tsm.p:null;for(let i=0;i<h;i++){ps.push(cur[i],T.draw?(perm?lc[perm[i]]:TBD('По жребию')):lc[X4?(i+h/2)%h:tp?tp[i]:h===2&&Wr%2===0?i:i^xo])}
     const se=buildSE(ctx,ps,'p');if(T.stopAt&&+T.stopAt<K){const cut=Math.round(Math.log2(K/+T.stopAt));const rs=se.rounds.slice(0,cut);const drop=new Set(se.rounds.slice(cut).flatMap(r=>r.matches));if(se.third)drop.add(se.third);for(let i=ctx.all.length-1;i>=0;i--)if(drop.has(ctx.all[i]))ctx.all.splice(i,1);return{wb,lb,rounds:rs,champ:BYE,third:null,K,stop:true,q:rs[rs.length-1].matches.map(m=>m.winner),stopN:+T.stopAt,name:(compact?N*3/4:N)+'-'+K,draw:!!T.draw,drawn:!!perm,up:cur,low:lc}}return{wb,lb,rounds:se.rounds,champ:se.champ,third:se.third,K,name:(compact?N*3/4:N)+'-'+K,draw:!!T.draw,drawn:!!perm,up:cur,low:lc}}
   const wbChamp=cur[0],lbChamp=lc[0];
   const gf=mk(ctx,'gf',wbChamp,lbChamp);let final=gf,gf2=null;
@@ -2735,7 +2736,7 @@ function qLeft(t){const b=build(t);if(!b.stop||b.finished)return[];return b.all.
 function qSrc(T){return S.tournaments.filter(t=>t.id!==T.id&&t.clubId===T.clubId&&t.stopAt&&!t.parent&&!t.deleted&&t.status!=='reg'&&(stQuals(t).length||t.closed||qLeft(t).length<=4)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6)}
 function finQuals(T){const ids=[];stKids(T).forEach(t=>{const b=build(t);if(b.stop)[...b.up,...b.low].forEach(s=>{if(s.t==='p')ids.push(s.id)})});return ids.map(id=>T.players.find(p=>p.id===id)).filter(Boolean)}
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function kidT(T,x){return Object.assign({id:uid(),po2:1,bv:3,parent:T.id,clubId:T.clubId,city:T.city,discipline:T.discipline,date:T.date,time:T.time||'',dateEnd:T.dateEnd||'',category:T.category,status:'live',results:{},applications:[],seedMode:'list',groups:{count:4,advance:2},drawn:true,createdAt:Date.now()},x)}
+function kidT(T,x){return Object.assign({id:uid(),po2:1,bv:Math.max(3,T.bv||0),parent:T.id,clubId:T.clubId,city:T.city,discipline:T.discipline,date:T.date,time:T.time||'',dateEnd:T.dateEnd||'',category:T.category,status:'live',results:{},applications:[],seedMode:'list',groups:{count:4,advance:2},drawn:true,createdAt:Date.now()},x)}
 const FREE={k:'',v:true};
 function hasFree(T){const k=T.id+'|'+RENDER_N;if(FREE.k!==k){const c=club(T.clubId);FREE.k=k;FREE.v=(c.tables||6)>blockedT(T).size}return FREE.v}
 function mCard(T,m,mk){
@@ -3896,7 +3897,7 @@ function addPlayer(T,c,first,last,birth,city,rank,x,pre){
   if(p){if(T.players.some(q=>q.id===p.id))return'Этот игрок уже в турнире';Object.assign(p,Object.fromEntries(Object.entries(x||{}).filter(([k,v])=>v)))}
   else{p=mkPlayer(first,last,birth,city,rank,x);c.roster=c.roster||[];c.roster.push(p)}
   T.players.push(pub(Object.assign({},p,{city:city||p.city,rank:rank||p.rank})));return''}
-function wizMake(status){if(subBlocked())return;const w=UI.wiz;const T={id:uid(),po2:1,bv:3,title:w.title.trim(),clubId:S.session,city:w.city,discipline:w.disc,format:w.format,playoff:w.format==='de'?w.playoff:undefined,raceTo:(n=>/продолжением/i.test(w.disc||'')?(n<10?50:Math.min(999,n)):Math.min(25,n))(Math.max(1,Math.floor(+w.race)||4)),date:w.date,time:w.time||'',dateEnd:w.dateEnd&&w.dateEnd!==w.date?w.dateEnd:'',category:w.cat,link:normUrl(w.link),video:normUrl(w.video),pub:w.pub,orgName:(w.orgName||'').trim().slice(0,80),orgPhone:(w.orgPhone||'').trim().slice(0,30),status,players:w.players.map(pub),applications:[],results:{},seedMode:w.seed,groups:{count:w.gc,advance:w.ga},createdAt:Date.now()};if(w.match){T.match=true;T.format='se';T.raceTo=Math.max(1,Math.min(50,Math.round(+w.mRace||8)));if(w.autoTitle)T.autoTitle=true}else if(w.pair)T.pair=true;S.tournaments.unshift(T);UI.wiz=null;save();return T}
+function wizMake(status){if(subBlocked())return;const w=UI.wiz;const T={id:uid(),po2:1,bv:4,title:w.title.trim(),clubId:S.session,city:w.city,discipline:w.disc,format:w.format,playoff:w.format==='de'?w.playoff:undefined,raceTo:(n=>/продолжением/i.test(w.disc||'')?(n<10?50:Math.min(999,n)):Math.min(25,n))(Math.max(1,Math.floor(+w.race)||4)),date:w.date,time:w.time||'',dateEnd:w.dateEnd&&w.dateEnd!==w.date?w.dateEnd:'',category:w.cat,link:normUrl(w.link),video:normUrl(w.video),pub:w.pub,orgName:(w.orgName||'').trim().slice(0,80),orgPhone:(w.orgPhone||'').trim().slice(0,30),status,players:w.players.map(pub),applications:[],results:{},seedMode:w.seed,groups:{count:w.gc,advance:w.ga},createdAt:Date.now()};if(w.match){T.match=true;T.format='se';T.raceTo=Math.max(1,Math.min(50,Math.round(+w.mRace||8)));if(w.autoTitle)T.autoTitle=true}else if(w.pair)T.pair=true;S.tournaments.unshift(T);UI.wiz=null;save();return T}
 /* ============ pult ============ */
 function renderPult(T){
   const b=build(T);CUR={T,b};const c=club(T.clubId);const n=c.tables||6;
@@ -4484,7 +4485,7 @@ const A={
     const raceTo=Math.max(1,Math.floor(+g('f-race')||0));if(!raceTo){e.textContent='Укажите, до скольких побед игра';return}
     const format=document.querySelector('input[name=fmt]:checked').value;
     const gc=Math.max(2,Math.floor(+g('f-gc')||2)),ga=Math.max(1,Math.floor(+g('f-ga')||1));
-    const T={id:uid(),po2:1,title,clubId:S.session,bv:3,city:g('f-city'),discipline:g('f-disc'),format,raceTo,date:g('f-date'),status:'reg',players:[],applications:[],results:{},seedMode:'list',groups:{count:gc,advance:ga},createdAt:Date.now()};
+    const T={id:uid(),po2:1,title,clubId:S.session,bv:4,city:g('f-city'),discipline:g('f-disc'),format,raceTo,date:g('f-date'),status:'reg',players:[],applications:[],results:{},seedMode:'list',groups:{count:gc,advance:ga},createdAt:Date.now()};
     S.tournaments.unshift(T);save();UI.tab[T.id]='people';go('t-'+T.id);toast('Турнир создан — добавьте игроков')},
   async addP(){const T=CUR.T,c=club(T.clubId);if(T.status!=='reg'){toast('Турнир уже идёт — состав менять нельзя');return}const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('np-err');
     const last=v('np-last'),first=v('np-first'),birth=v('np-birth'),y=+birth;
