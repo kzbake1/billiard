@@ -3231,7 +3231,7 @@ const CT_ACTS=({
     const ad=[c.city,c.address].filter(Boolean).join(', ');if(ad){g.font=f(400,26);g.fillStyle='#C9DAFF';g.fillText(' · '+ad,80+cw2,fy)}
     g.font=f(600,26);g.fillStyle='#fff';g.textAlign='right';g.fillText('kazbilliard.com',1000,fy);g.textAlign='left';
     const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name=`kazbilliard-itogi-${T.title}.png`.replace(/[\\/:*?"<>|\s]+/g,'_');const file=new File([blob],name,{type:'image/png'});
-    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:`Итоги турнира «${T.title}»${c.name?' · '+c.name:''}\n${location.origin}/t/${T.id}?s=d`});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){/* только картинка: текст со ссылкой мессенджеры (WhatsApp, Telegram) шлют отдельным сообщением с превью ссылки — получался второй баннер */await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();toast('Картинка сохранена')},
   ctTurn(el){CT.turn=+el.dataset.i;CT.ser=0;ctSave();render()},
   ctMiss(){const c=CT;if(c.turn==null||c.done!=null)return;A._ctPush();c.turn=1-c.turn;c.ser=0;ctSave();render()},
