@@ -1741,6 +1741,9 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 .round.ghost .m.s-gh{background:rgba(255,255,255,.6);border:1px dashed var(--line2);box-shadow:none}
 .round.ghost .m.s-gh .row{background:transparent;min-height:30px}
 .cap:has(.cl){flex-direction:column;align-items:flex-start;gap:2px}.cap .cl{display:flex;align-items:center;gap:5px}
+/* iPhone: без тёмного прямоугольника нажатия (оставался на карточке после возврата назад); вместо него лёгкий отклик */
+html{-webkit-tap-highlight-color:transparent}a,button,[data-act]{-webkit-tap-highlight-color:transparent}
+@media(hover:none){.hrow:active,.fc-r:active{background:#F4F6FA}}
 </style>
 </head>
 <body>
