@@ -2840,6 +2840,8 @@ const FLOW={};
 function flow(T){const key=T.id+'|'+T.players.map(p=>p.id+(p.seat?':'+p.seat:'')+(typeof p.lgrp==='number'?'g'+p.lgrp:'')).join(',')+'|'+T.playoff+'|'+(T.poPerm||'')+'|'+(T.bv||0);if(FLOW[T.id]&&FLOW[T.id].key===key)return FLOW[T.id];
   const b=build(Object.assign({},T,{results:{},status:'live'}));const w={},l={};
   b.all.forEach(m=>[m.a,m.b].forEach(x=>{if(x.t!=='tbd')return;const k=/^(Поб|Пр)\. №(\d+)$/.exec(x.label||'');if(k){const o=k[1]==='Поб'?w:l;if(!o[k[2]])o[k[2]]=m.no}}));
+  // bv≥3: встреча «без соперника» пропускает игрока дальше — показываем, в какую встречу он выходит
+  if(T.bv>=3)b.all.forEach((m,i)=>{if(m.state!=='bye'||!m.winner||m.winner.t==='bye'||w[m.no])return;for(let j=i+1;j<b.all.length;j++){const x=b.all[j];if(x.a===m.winner||x.b===m.winner){w[m.no]=x.no;break}}});
   return FLOW[T.id]={key,w,l,full:!b.all.some(m=>m.state==='bye')}}
 const UNI_X={};
 /* подсказка «куда падает»: наведение на №N рисует линию к матчу N */
