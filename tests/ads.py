@@ -105,7 +105,7 @@ with sync_playwright() as p:
     if pg.evaluate("window.__DB.ad[0].enabled")!=False:bad.append('toggle')
     pg.close()
     # 6. два баннера меняются каждые 5 секунд, показ засчитывается каждому
-    AD2="[{id:'11111111-1111-1111-1111-111111111111',advertiser:'Chimba',title:'',img_mobile:'/ads/chimba-m.webp'},{id:'22222222-2222-2222-2222-222222222222',advertiser:'Billiards Shop',link:'https://www.instagram.com/billiards_shop_kz/',title:'',img_mobile:'/ads/billiards-shop-photo-m.webp',img_desktop:'/ads/billiards-shop-photo-d.webp'}]"
+    AD2="[{id:'11111111-1111-1111-1111-111111111111',advertiser:'Chimba',title:'',img_mobile:'/ads/chimba-m.webp'},{id:'22222222-2222-2222-2222-222222222222',advertiser:'Billiards Shop',link:'https://www.instagram.com/billiards_shop_kz/',title:'',img_mobile:'/ads/billiards-shop-cues-m.webp',img_desktop:'/ads/billiards-shop-cues-d.webp'}]"
     pg=page(AD2,390);pg.goto('file:///home/claude/site_t/index.html');pg.wait_for_timeout(900)
     on=lambda:pg.evaluate("(document.querySelector('.rk-ms>.on')||{}).dataset.rkid")
     a1=on();pg.wait_for_timeout(5300);a2=on();pg.wait_for_timeout(5300);a3=on()
