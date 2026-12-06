@@ -2837,9 +2837,9 @@ function hlPlayer(pid){if(pid===HL)return;HL=pid;
   document.addEventListener('click',e=>{if(hov())return;if(CUR&&CUR.T&&isOwner(CUR.T)){if(HL)hlPlayer(null);return}const n=e.target.closest&&e.target.closest('.zm .m .row[data-pid] .n');if(n){e.stopPropagation();e.preventDefault();const p=n.parentElement.dataset.pid;hlPlayer(HL===p?null:p)}else if(HL&&!(e.target.closest&&e.target.closest('.zoomer')))hlPlayer(null)},true);
 })();
 const FLOW={};
-function flow(T){const key=T.id+'|'+T.players.map(p=>p.id+(p.seat?':'+p.seat:'')+(typeof p.lgrp==='number'?'g'+p.lgrp:'')).join(',')+'|'+T.playoff+'|'+(T.poPerm||'');if(FLOW[T.id]&&FLOW[T.id].key===key)return FLOW[T.id];
+function flow(T){const key=T.id+'|'+T.players.map(p=>p.id+(p.seat?':'+p.seat:'')+(typeof p.lgrp==='number'?'g'+p.lgrp:'')).join(',')+'|'+T.playoff+'|'+(T.poPerm||'')+'|'+(T.bv||0);if(FLOW[T.id]&&FLOW[T.id].key===key)return FLOW[T.id];
   const b=build(Object.assign({},T,{results:{},status:'live'}));const w={},l={};
-  b.all.forEach(m=>[m.a,m.b].forEach(x=>{if(x.t!=='tbd')return;const k=/^(Поб|Пр)\. №(\d+)$/.exec(x.label||'');if(k)(k[1]==='Поб'?w:l)[k[2]]=m.no}));
+  b.all.forEach(m=>[m.a,m.b].forEach(x=>{if(x.t!=='tbd')return;const k=/^(Поб|Пр)\. №(\d+)$/.exec(x.label||'');if(k){const o=k[1]==='Поб'?w:l;if(!o[k[2]])o[k[2]]=m.no}}));
   return FLOW[T.id]={key,w,l,full:!b.all.some(m=>m.state==='bye')}}
 const UNI_X={};
 /* подсказка «куда падает»: наведение на №N рисует линию к матчу N */
@@ -2882,7 +2882,7 @@ function uniHTML(T,b){const f=flow(T);const L=b.lb.length;const pl=[];let p=b.K+
   const ARL='<span class="ar">←</span>',ARR='<span class="ar">→</span>';
   const capL=(m,i)=>i===L-1?(f.w[m.no]?'победитель на '+tag(f.w[m.no]):b.stop&&!b.q?'победитель — выходит в финал':'победитель в олимпийку'):(b.stop&&i===L-1?'':'');
   const R=b.rounds.length;
-  const capU=(m,i)=>{if(i<b.wb.length){const lo=i>=1&&f.l[m.no]?'проигравший на '+tag(f.l[m.no]):'';return b.stop&&!b.q&&i===b.wb.length-1?'победитель — выходит в финал'+(lo?'<br>'+lo:''):lo}const k=i-b.wb.length;if(b.q)return k===R-1?'победитель — выходит в финал':'';return k===R-1?'<b>Финал</b>':k===R-2?'<b>Полуфинал</b>':''};
+  const capU=(m,i)=>{if(i<b.wb.length){const lo=(i>=1||T.bv>=3)&&f.l[m.no]?'проигравший на '+tag(f.l[m.no]):'';return b.stop&&!b.q&&i===b.wb.length-1?'победитель — выходит в финал'+(lo?'<br>'+lo:''):lo}const k=i-b.wb.length;if(b.q)return k===R-1?'победитель — выходит в финал':'';return k===R-1?'<b>Финал</b>':k===R-2?'<b>Полуфинал</b>':''};
   const poSub=k=>{const n=b.rounds[k].matches.length;if(b.q)return k===R-1?'':'';return k===R-1?'':n===2&&b.third?'проигравший — в матч за 3 место':'проигравший — '+(n>1?(n+1)+'–'+(2*n):'3–4')+' место'};
   const lbR=b.lb.map((rd,i)=>({title:'Нижняя · раунд '+(i+1),sub:f.full?'проигравший — '+pl[i]+' место':'',matches:rd.matches})),wbR=b.wb.map((rd,i)=>({title:'Верхняя · раунд '+(i+1),matches:rd.matches}));
   requestAnimationFrame(uniInit);
@@ -4294,7 +4294,7 @@ const A={
                 s.value=sh?rr[k]:'';const win=d&&m.winner.t==='p'&&m.winner.id===x.id;s.font={size:11,bold:true,color:{argb:d?(win?'FF0B7A47':'FFC4321F'):'FF111111'}};s.alignment={horizontal:'center'};
                 [n,s].forEach(z=>{z.fill={type:'pattern',pattern:'solid',fgColor:{argb:fill}}});
                 n.border={top:LN,bottom:LN,left:LN};s.border={top:LN,bottom:LN,right:LN}});
-              let cap='';if(rd.k==='w'&&rd.i>=1&&f.l[m.no])cap='проигравший на №'+f.l[m.no];else if(rd.k==='l'&&b.K&&rd.i===b.lb.length-1&&f.w[m.no])cap='победитель на №'+f.w[m.no];else if(last&&rd.k==='p')cap='Финал';else if(semi)cap='Полуфинал';
+              let cap='';if(rd.k==='w'&&(rd.i>=1||T.bv>=3)&&f.l[m.no])cap='проигравший на №'+f.l[m.no];else if(rd.k==='l'&&b.K&&rd.i===b.lb.length-1&&f.w[m.no])cap='победитель на №'+f.w[m.no];else if(last&&rd.k==='p')cap='Финал';else if(semi)cap='Полуфинал';
               if(cap){const x=cell(r0+3,c);x.value=cap;x.font={size:8,bold:cap==='Финал'||cap==='Полуфинал',color:{argb:cap==='Финал'||cap==='Полуфинал'?'FF111111':GR}}}});
             maxC=Math.max(maxC,c+3)});
           // connectors
