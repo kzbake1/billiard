@@ -2657,7 +2657,7 @@ function matchBody(T,b){const own=isOwner(T);const m=b.all[0];if(!m)return'';con
   const st=d?`<span class="mx-st">Встреча завершена${mdur(r)?' · '+mdur(r):''}</span>`:lv?`<span class="mx-st live"><i></i>${r.paused?'Пауза':'Идёт'}${r.table?' · '+esc(tlabel(c,r.table)):''}</span>`:`<span class="mx-st">Встреча ещё не началась</span>`;
   const frH=fr.length||(lv&&T.balls)?`<div class="mx-fr"><span>Партии</span>${fr.map(f=>`<b class="${f.w==='a'?'wa':'wb'}">${f.a}:${f.b}</b>`).join('')}${lv&&T.balls?`<em>сейчас ${r.ba||0}:${r.bb||0}</em>`:''}</div>`:'';
   const acts=[own&&!d?`<button class="btn blue" data-act="match" data-mid="${m.id}">${rdy?'Начать встречу':'Вести счёт'}</button>`:'',
-    d?`<button class="btn blue" data-act="shareRes">${IC.share||''}Поделиться</button>`:'',
+    d&&isOwner(T)?`<button class="btn blue" data-act="shareRes">${IC.share||''}Поделиться</button>`:'',
     own&&d?`<button class="btn ghost" data-act="match" data-mid="${m.id}">Счёт и правки</button>`:'',
     own?`<a class="btn ghost" href="#s-${T.id}-${m.id}" target="_blank" rel="noopener">${IC.board||''}Табло</a>`:'',
     own?`<button class="btn ghost" data-act="obsMatch">Ссылка для OBS</button>`:'',
@@ -3116,7 +3116,7 @@ function renderResult(T,b){
     return`<div class="empty">Итоговые места появятся после финала.<br>Сыграно матчей: ${done} из ${tot}</div>`;
   }
   const cbar=isOwner(T)?(T.closed?`<div class="cbar done">${IC.lock||''}<span><b>Турнир закрыт</b> — итоги окончательные, правки отключены.</span><button class="lnk" data-act="reopenT">Открыть для правок</button></div>`:`<div class="cbar"><span><b>Все матчи сыграны.</b> Проверьте итоги и закройте турнир — после этого результаты нельзя будет случайно изменить.</span><button class="btn blue sm" data-act="closeAsk">Закрыть турнир</button></div>`):'';
-  return`${cbar}<div class="panel res-panel" style="max-width:720px"><div class="ph"><h3>Итоговые места</h3></div><div class="res-act"><button class="btn blue res-share" data-act="shareRes">${IC.share||''}Поделиться</button>${isOwner(T)?`<div class="ptools"><button data-act="printPlaces">${IC.print}Печать</button><button data-act="xlsT">${IC.xls}Excel</button></div>`:''}</div><ul class="places">${b.places.filter(p=>p.from<=8).map(p=>`<li><span class="pl${p.from<=3?' top':''}">${p.from===p.to?p.from:p.from+'–'+p.to}</span><span class="pn">${p.ids.map(id=>`<a class="pl-lk" href="#p-${id}">${esc(pname(T,P(id)))}</a>`).join('')}${p.label?`<span class="muted">${p.label}</span>`:''}</span></li>`).join('')}</ul></div>`;
+  return`${cbar}<div class="panel res-panel" style="max-width:720px"><div class="ph"><h3>Итоговые места</h3></div>${isOwner(T)?`<div class="res-act"><button class="btn blue res-share" data-act="shareRes">${IC.share||''}Поделиться</button><div class="ptools"><button data-act="printPlaces">${IC.print}Печать</button><button data-act="xlsT">${IC.xls}Excel</button></div></div>`:''}<ul class="places">${b.places.filter(p=>p.from<=8).map(p=>`<li><span class="pl${p.from<=3?' top':''}">${p.from===p.to?p.from:p.from+'–'+p.to}</span><span class="pn">${p.ids.map(id=>`<a class="pl-lk" href="#p-${id}">${esc(pname(T,P(id)))}</a>`).join('')}${p.label?`<span class="muted">${p.label}</span>`:''}</span></li>`).join('')}</ul></div>`;
 }
 
 /* ============ cabinet ============ */
@@ -3182,7 +3182,7 @@ const CT_ACTS=({
     const text=c.done<0?`Ничья ${big} · ${c.disc}`:`${c.p[w]} победил ${big} · ${c.disc}`;
     try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==='AbortError')return}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();toast('Картинка сохранена')},
-  async shareRes(){if(!CUR||!CUR.T)return;const T=CUR.T,b=CUR.b;if(!b||!b.finished)return;toast('Готовлю картинку…');
+  async shareRes(){if(!CUR||!CUR.T)return;const T=CUR.T,b=CUR.b;if(!b||!b.finished||!isOwner(T))return;toast('Готовлю картинку…');
     const W=1080,H=1350;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
     try{await Promise.all([400,600,700].map(w=>document.fonts.load(w+' 40px Inter')))}catch(e){}
     const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
