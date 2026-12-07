@@ -8,6 +8,7 @@ chk(){ name="$1"; shift; out=$("$@" 2>&1); echo "$out" | grep -Eq "$EXPECT" || {
 EXPECT="fails 0" chk t2 sh -c "node tests/t2.js | grep -c 'fails 0' | grep -q 2 && echo 'fails 0'"
 EXPECT="fails 0" chk merge_done node tests/merge_done.js
 EXPECT="clash fails 0" chk clash node tests/clash.js
+EXPECT="resync ok" chk resync python3 tests/resync.py
 EXPECT="deep fails 0" chk late node tests/late.js
 EXPECT="deep fails 0" chk late_old env BV=2 node tests/late.js
 EXPECT="deep fails 0" chk late_v3 env BV=3 node tests/late.js

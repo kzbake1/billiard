@@ -2146,7 +2146,11 @@ async function boot(){const T0BOOT=Date.now();
   const rs=()=>{if(document.visibilityState==='visible')resyncT()};document.addEventListener('visibilitychange',rs);window.addEventListener('focus',rs);window.addEventListener('online',rs);setInterval(rs,15000);
 }
 let RS_AT=0;async function resyncT(){if(!sb||Date.now()-RS_AT<4000)return;RS_AT=Date.now();
-  const ids=new Set(S.tournaments.filter(t=>(S.session&&t.clubId===S.session&&!t.deleted&&(t.status!=='done'||t.stopAt))||(CUR&&CUR.T&&CUR.T.id===t.id)).map(t=>t.id));if(!ids.size)return;
+  const ids=new Set(S.tournaments.filter(t=>(S.session&&t.clubId===S.session&&!t.deleted&&(t.status!=='done'||t.stopAt))||(CUR&&CUR.T&&CUR.T.id===t.id)).map(t=>t.id));
+  // 08.12.2026: идущие турниры других клубов (главная, списки) тоже сверяем — сначала только номер версии, целиком качаем лишь изменившиеся
+  const lv=S.tournaments.filter(t=>t.status==='live'&&!t.deleted&&!ids.has(t.id)).map(t=>t.id).slice(0,30);
+  if(lv.length)try{const {data}=await sb.from('tournament').select('id,r:data->_r').in('id',lv);(data||[]).forEach(x=>{if(+x.r>((REV&&REV[x.id])||0))ids.add(x.id)})}catch(e){}
+  if(!ids.size)return;
   try{const {data,error}=await sb.from('tournament').select('id,club_id,data,deleted_at,rating').in('id',[...ids]);if(error||!data)return;data.forEach(r=>onRemote({new:r}))}catch(e){}}
 const NAMES=['Ержан Сагындыков','Данияр Омаров','Алексей Ким','Нурлан Жумабаев','Руслан Ахметов','Сергей Петренко','Тимур Касымов','Арман Нуртаев','Виктор Ли','Бауыржан Есенов','Олжас Абдрахманов','Дмитрий Соколов','Айдос Мухамеджанов','Максим Волков','Ильяс Тулегенов','Канат Бекмуратов','Асхат Иманов','Павел Никитин','Ербол Сейткали','Марат Исмаилов','Азамат Калиев','Евгений Морозов','Жандос Ахмедьяров','Андрей Цой'];
 const CITIES=['Алматы','Астана','Актобе','Шымкент','Караганда'];
