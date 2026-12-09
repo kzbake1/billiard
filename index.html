@@ -1745,6 +1745,7 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 html{-webkit-tap-highlight-color:transparent}a,button,[data-act]{-webkit-tap-highlight-color:transparent}
 @media(hover:none){.hrow:active,.fc-r:active{background:#F4F6FA}}
 .pp-hero .pp-src{margin:2px 0 6px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.rp-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FAFBFC}.rp-box b{display:block;font-size:14px}.rp-box span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}@media(max-width:560px){.rp-box{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -2102,6 +2103,8 @@ async function loadSession(){
   S.sub=null;if(mc.data){sb.rpc('my_subscription').then(r=>{S.sub=r.data?cleanData(r.data):null;if(location.hash==='#cabinet'||location.hash==='#price')render()});}
   if(mc.data){let c=S.clubs.find(x=>x.id===mc.data);if(!c){const q=await sb.from('club').select('id,name,city,tables,floors,address,phone,instagram,tiktok,logo,is_test,created_at').eq('id',mc.data).maybeSingle();if(q.data){c=Object.assign({roster:[]},cleanData(q.data));S.clubs.push(c)}}if(c){S.session=c.id;const pl=await loadPlayers();PL_T=Date.now();c.roster=pl||[];SNAP.players=pl?Object.fromEntries(pl.map(p=>[p.id,JSON.stringify(pub(p))])):null;
     SNAP.club=JSON.stringify([c.name,c.city,c.tables,c.address,c.phone,c.instagram,c.tiktok,c.logo,c.floors||[]]);}}
+  // 09.12.2026: турниры грузятся до входа (как гость) — после входа подтягиваем закрытые (неопубликованные) турниры своего клуба, иначе их не видно в кабинете, а их столы при этом заняты
+  if(S.session&&!BOOTING)try{const q=await sb.from('tournament').select('id,club_id,data,rating').eq('club_id',S.session).is('deleted_at',null);(q.data||[]).forEach(r=>{if(!S.tournaments.some(t=>t.id===r.id))onRemote({new:r})})}catch(e){}
   SNAP.own={};S.tournaments.forEach(T=>{if(T.clubId===S.session)SNAP.own[T.id]=1});
 }
 async function load(){
@@ -3079,8 +3082,12 @@ function drawCheck(){const T=CUR.T,u=UI.dm;if(!T||!u)return false;const n=T.play
   const st=document.getElementById('dr-st'),ok=!miss&&!bad&&!dup;
   if(st)st.innerHTML=ok?'<span class="ok">Все номера на месте</span>':[miss?'Без номера: '+miss:'',dup?'Повторяются номера: '+Object.keys(cnt).filter(k=>cnt[k]>1).join(', '):'',bad?'Номер вне 1–'+n+': '+bad:''].filter(Boolean).join(' · ');
   const b=document.getElementById('dr-ok');if(b)b.disabled=!ok;return ok}
+// 09.12.2026: замена игрока, который ещё не начинал играть (ни одной начатой или сыгранной встречи) — в идущем турнире
+function canRep(T,id){if(!isOwner(T)||T.status!=='live'||T.match||T.pair)return false;
+  return !Object.values(T.results||{}).some(r=>r&&(r.a===id||r.b===id)&&(r.done||r.live||(+r.sa||0)+(+r.sb||0)>0||r.tp))}
 function editPHTML(T,p){const reg=T.status==='reg';
   return`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>Участник</b>${p.no?`<span>жребий №${p.no}</span>`:''}</div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>
+  ${canRep(T,p.id)?`<div class="rp-box"><div><b>Не сможет играть?</b><span>Поставьте вместо него другого игрока — он займёт это место в сетке.</span></div><button class="btn ghost" data-act="repOpen" data-id="${p.id}">Заменить игрока</button></div>`:''}
   <div class="ep-ph"><i class="ep-av${p.photo?' im':''}">${pAv(p)}</i><div class="lg-tx"><b>Фото игрока</b><span>Только с согласия игрока. Будет видно в его профиле на сайте.</span><div class="lg-bt"><label class="btn sm ghost">${p.photo?'Заменить':'Добавить фото'}<input type="file" accept="image/png,image/jpeg,image/webp" data-pphoto="${esc(p.id)}" hidden></label>${p.photo?`<button class="btn sm ghost" data-act="pPhotoDel" data-id="${esc(p.id)}">Убрать</button>`:''}</div></div></div>
   <div class="wz-row2"><div class="field"><label>Имя</label><input id="ep-first" value="${esc(p.first||p.name.split(' ').slice(1).join(' '))}"></div><div class="field"><label>Фамилия</label><input id="ep-last" value="${esc(p.last||p.name.split(' ')[0])}"></div></div>
   <div class="wz-row2"><div class="field"><label>Пол</label><select id="ep-sex"><option ${p.sex!=='Ж'?'selected':''}>М</option><option ${p.sex==='Ж'?'selected':''}>Ж</option></select></div><div class="field"><label>Год рождения</label><input id="ep-birth" type="number" inputmode="numeric" value="${esc(byear(p))}"></div></div>
@@ -4625,6 +4632,33 @@ const A={
     const op=sp.op?pname(T,P(sp.op)):'';
     const where=sp.extra.seat?`место №${sp.extra.seat} в сетке`:sp.extra.lgrp!=null?`группа ${LETTERS[sp.extra.lgrp]}`:'круговая таблица';
     openModal(`<h3>Добавить опоздавшего?</h3><p><b>${esc(fio(p))}</b> — ${where}${r.spots.length>1?` <span class="muted">(жребий среди ${r.spots.length} свободных мест)</span>`:''}.</p>${op?`<p>Первая встреча — с <b>${esc(op)}</b>.</p>`:T.bv>=3&&T.format==='de'&&sp.extra.seat?'<p>Игрок выйдет сразу во второй раунд — сыграет с победителем встречи первого раунда.</p>':''}<p class="muted" style="font-size:13px">Сыгранные встречи не меняются. Убрать игрока после добавления нельзя.</p><div class="pm-acts"><button class="btn blue" data-act="lateOk">Добавить</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
+  repOpen(el){const T=CUR.T;const p=T.players.find(x=>x.id===el.dataset.id);if(!p||!canRep(T,p.id))return;UI.rep={old:p.id};
+    openModal(`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>Заменить игрока</b><span>${esc(fio(p))}${p.no?` · №${p.no}`:''}</span></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>
+     <p class="muted" style="margin:0 0 12px;font-size:13px">Новый игрок займёт место ${esc(fio(p))} в сетке и сыграет его встречи. ${esc(fio(p))} уйдёт из турнира — в его статистику турнир не попадёт.</p>
+     <div class="row2"><div class="field"><label>Имя</label><input id="rp-first" autocomplete="off"></div><div class="field"><label>Фамилия</label><input id="rp-last" autocomplete="off"></div></div><div id="rp-sim"></div>
+     <div class="err" id="rp-err"></div><div class="pm-acts"><button class="btn blue" data-act="repFind">Дальше</button><button class="btn ghost" data-act="close">Отмена</button></div></div>`)},
+  repSim(){const el=document.getElementById('rp-sim');if(!el||!CUR)return;const T=CUR.T,c=club(T.clubId);const l=(document.getElementById('rp-last').value||'').trim().toLowerCase(),f=(document.getElementById('rp-first').value||'').trim().toLowerCase();if((l+f).length<2){el.innerHTML='';return}
+    const inT=new Set(T.players.map(p=>p.id));const L=(c.roster||[]).filter(p=>!inT.has(p.id)&&pMatch(p,l+' '+f)).slice(0,5);
+    el.innerHTML=L.length?`<div class="np-sim"><b>Есть в базе — нажмите, чтобы выбрать</b>${L.map(p=>`<button type="button" class="np-sr np-go" data-act="repFind" data-id="${p.id}"><span><b>${esc(fio(p))}${vfP(p)}</b><small>${esc([byear(p),p.city,p.club,p.rank].filter(Boolean).join(' · '))||'без данных'}</small></span><i class="np-pl" aria-label="Выбрать">${IC.plus}</i></button>`).join('')}</div>`:''},
+  async repFind(el){const T=CUR.T,c=club(T.clubId),R=UI.rep;if(!R||!isOwner(T))return;const e=document.getElementById('rp-err')||{};e.textContent='';
+    let p=null;const rid=el&&el.dataset&&el.dataset.id;
+    if(rid){p=(c.roster||[]).find(x=>x.id===rid);if(!p)return}
+    else{const v=id=>(document.getElementById(id).value||'').trim();const last=v('rp-last'),first=v('rp-first');{const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}
+      const pre=await pickBase(c,first,last,'');p=pre||{_new:true,first,last,name:last+' '+first}}
+    if(p.id&&T.players.some(q=>q.id===p.id)){e.textContent='Этот игрок уже в турнире';return}
+    const o=T.players.find(x=>x.id===R.old);if(!o)return;R.p=p;
+    openModal(`<h3>Заменить игрока?</h3><p><b>${esc(fio(o))}</b> → <b>${esc(fio(p))}</b></p><p class="muted" style="font-size:13px">${esc(fio(p))} встанет на то же место в сетке${o.no?` (№${o.no})`:''}. Сыгранные встречи не меняются.</p><div class="pm-acts"><button class="btn blue" data-act="repOk">Заменить</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
+  repOk(){const T=CUR.T,c=club(T.clubId),R=UI.rep;if(!R||!R.p||!isOwner(T))return;
+    if(!canRep(T,R.old)){closeModal();UI.rep=null;toast('Игрок уже начал играть — замена невозможна');return}
+    let p=R.p;if(p.id&&T.players.some(q=>q.id===p.id)){closeModal();toast('Этот игрок уже в турнире');return}
+    if(p._new){p=mkPlayer(p.first,p.last,'',c.city||'','',{});c.roster=c.roster||[];c.roster.push(p)}
+    const i=T.players.findIndex(x=>x.id===R.old);if(i<0)return;const o=T.players[i];
+    const keep={};['no','seat','seed','lgrp','grp','group','pos'].forEach(k=>{if(o[k]!==undefined)keep[k]=o[k]});
+    T.players[i]=Object.assign(pub(Object.assign({country:'Казахстан',club:c.name},p)),keep);
+    Object.values(T.results||{}).forEach(r=>{if(!r)return;if(r.a===o.id)r.a=p.id;if(r.b===o.id)r.b=p.id});
+    // остальные ссылки на игрока (группы, жеребьёвка, посев) — тоже на нового
+    for(const k of Object.keys(T)){if(['players','results','id','title'].includes(k)||!T[k]||typeof T[k]!=='object')continue;const j=JSON.stringify(T[k]);if(j.includes('"'+o.id+'"'))T[k]=JSON.parse(j.split('"'+o.id+'"').join('"'+p.id+'"'))}
+    UI.rep=null;closeModal();save();render();toast(fio(o)+' заменён на '+fio(p))},
   lateOk(){const T=CUR.T,c=club(T.clubId),L=UI.late;if(!L||!isOwner(T))return;const r=lateSpots(T);
     const ok=r.spots&&r.spots.some(s=>JSON.stringify(s.extra)===JSON.stringify(L.sp.extra));if(!ok){closeModal();toast('Место уже занято — попробуйте ещё раз');return}
     let p=L.p;if(p._new){p=mkPlayer(p.first,p.last,'',c.city||'','',{});c.roster=c.roster||[];c.roster.push(p)}
@@ -4672,7 +4706,7 @@ document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.ct=
 document.addEventListener('pointerdown',e=>{const r=document.getElementById('find-res');if(!r||!r.innerHTML)return;if(e.target.closest('#find-res')||e.target.id==='pq')return;r.innerHTML=''});
 document.addEventListener('focusin',e=>{if(e.target.id==='pq')renderFind()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.id==='pq'){const r=document.getElementById('find-res');if(r)r.innerHTML='';e.target.blur()}});
-document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.dn!=null&&UI.dm){UI.dm.nums[e.target.dataset.dn]=e.target.value;drawCheck();return}if(e.target.id==='sch-race'&&UI.sch){UI.sch.race=Math.max(1,Math.min(999,Math.floor(+e.target.value||0)||1))}if(e.target.id==='ad-promo'){adPromoCheck();return}if(e.target.id==='cpr-in'){const er=document.getElementById('cpr-err');if(er)er.textContent=''}if(e.target.id==='ac-promo'){const h=document.getElementById('ac-phint'),c=e.target.value.trim().toUpperCase(),p=AD.promos.find(x=>x.code===c);if(h)h.textContent=!c?'':!p?'Такого промокода нет':!p.active?'Промокод выключен':p.kind==='months'?`${promoWhat(p)} к бесплатному периоду сразу`:`${promoWhat(p)} — применится к первой оплате`;return}if(e.target.id==='ad-q'){AD.q=e.target.value;const t=document.getElementById('ad-tbl');if(t)t.innerHTML=adClubsTable()}if(e.target.id==='pq'){UI.pq=e.target.value;renderFind()}if(e.target.id==='q'){UI.filter.q=e.target.value;renderGrid()}if(e.target.id==='rs-q')renderRoster();if(e.target.id==='np-last'||e.target.id==='np-first')A.npSim();if(e.target.id==='lt-last'||e.target.id==='lt-first')A.lateSim();if(e.target.id==='wq'&&UI.wiz){UI.wiz.q=e.target.value;renderWizRoster()}if(e.target.dataset&&e.target.dataset.w&&UI.wiz){UI.wiz[e.target.dataset.w]=e.target.value;const t=document.getElementById('ws-title');if(t&&e.target.dataset.w==='title')t.textContent=e.target.value||'Без названия'}});
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.dn!=null&&UI.dm){UI.dm.nums[e.target.dataset.dn]=e.target.value;drawCheck();return}if(e.target.id==='sch-race'&&UI.sch){UI.sch.race=Math.max(1,Math.min(999,Math.floor(+e.target.value||0)||1))}if(e.target.id==='ad-promo'){adPromoCheck();return}if(e.target.id==='cpr-in'){const er=document.getElementById('cpr-err');if(er)er.textContent=''}if(e.target.id==='ac-promo'){const h=document.getElementById('ac-phint'),c=e.target.value.trim().toUpperCase(),p=AD.promos.find(x=>x.code===c);if(h)h.textContent=!c?'':!p?'Такого промокода нет':!p.active?'Промокод выключен':p.kind==='months'?`${promoWhat(p)} к бесплатному периоду сразу`:`${promoWhat(p)} — применится к первой оплате`;return}if(e.target.id==='ad-q'){AD.q=e.target.value;const t=document.getElementById('ad-tbl');if(t)t.innerHTML=adClubsTable()}if(e.target.id==='pq'){UI.pq=e.target.value;renderFind()}if(e.target.id==='q'){UI.filter.q=e.target.value;renderGrid()}if(e.target.id==='rs-q')renderRoster();if(e.target.id==='np-last'||e.target.id==='np-first')A.npSim();if(e.target.id==='lt-last'||e.target.id==='lt-first')A.lateSim();if(e.target.id==='rp-last'||e.target.id==='rp-first')A.repSim();if(e.target.id==='wq'&&UI.wiz){UI.wiz.q=e.target.value;renderWizRoster()}if(e.target.dataset&&e.target.dataset.w&&UI.wiz){UI.wiz[e.target.dataset.w]=e.target.value;const t=document.getElementById('ws-title');if(t&&e.target.dataset.w==='title')t.textContent=e.target.value||'Без названия'}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Enter'&&e.target.id==='mfa-code'){const b=document.querySelector('[data-act=mfaGo]');if(b&&!b.disabled)b.click();return}if(e.key==='Enter'&&e.target.id==='cpr-in'){const b=document.querySelector('[data-act=cprApply]');if(b)b.click();return}if(e.key==='Enter'&&e.target.id==='lg-pass'){const b=document.querySelector('[data-act=login]');b&&b.click()}if(e.key==='Enter'&&document.getElementById('sa')&&document.getElementById('modal').classList.contains('open')){const b=document.querySelector('[data-act=saveRes]');b&&b.click()}});
 // ошибки в браузере пишем в базу (client_error), чтобы видеть, что сломалось у людей
 const ERR_SENT=new Set();function errReport(e){try{const msg=String(e&&(e.stack||e.message)||e).slice(0,1900);if(!msg||ERR_SENT.has(msg)||ERR_SENT.size>20)return;ERR_SENT.add(msg);
