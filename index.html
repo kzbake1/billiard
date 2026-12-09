@@ -2364,7 +2364,9 @@ function calHome(){if(S.cal===undefined){loadCal();return''}const t=almatyToday(
 function renderHome(){
   const all=S.tournaments.filter(inList).map(T=>({T,b:T.status==='reg'?null:build(T)}));
   const live=all.filter(x=>x.T.status==='live'&&!x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
-  const soon=all.filter(x=>x.T.status==='reg').sort((x,y)=>(x.T.date||'').localeCompare(y.T.date||''));
+  // 09.12.2026: не начатый турнир, у которого дата уже прошла (по времени Казахстана), на главной не показываем — он остаётся на странице клуба и в кабинете
+  const kzToday=new Date(Date.now()+5*36e5).toISOString().slice(0,10);
+  const soon=all.filter(x=>x.T.status==='reg'&&!(x.T.date&&(x.T.dateEnd||x.T.date)<kzToday)).sort((x,y)=>(x.T.date||'').localeCompare(y.T.date||''));
   const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
   const more=UI.homeMore;const dn=more?done:done.slice(0,4);
   const nClubs=S.clubs.filter(c=>c.name&&!testHidden(c.id)).length;
