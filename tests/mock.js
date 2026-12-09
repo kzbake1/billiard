@@ -21,9 +21,9 @@ function RPC(n,a){const isA=!!user&&user.id==='u-admin';
  if(n==='set_club_sub'){let r=DB.club_admin.find(x=>x.club_id===a.p_club);if(!r){r={club_id:a.p_club,status:'ok',contact_name:'',contact_phone:'',admin_note:''};DB.club_admin.push(r)}r[a.p_field]=a.p_value===''&&/until/.test(a.p_field)?null:a.p_value;return{data:{ok:true}}}
  return{data:null}}
 let user=null;const USERS={'club@x.kz':{id:'u-club',pass:'12345678'},'admin@x.kz':{id:'u-admin',pass:'12345678'}};
-function q(t){const st={t,f:[],op:'select',single:false};const api={select(){return api},is(k,v){st.f.push(r=>r[k]===v);return api},eq(k,v){st.f.push(r=>r[k]===v);return api},order(){return api},limit(){return api},maybeSingle(){st.single=true;return api},
+function q(t){const st={t,f:[],op:'select',single:false};const api={select(c){st.cols=c;return api},in(k,v){st.f.push(r=>(v||[]).includes(r[k]));return api},is(k,v){st.f.push(r=>r[k]===v);return api},eq(k,v){st.f.push(r=>r[k]===v);return api},order(){return api},limit(){return api},maybeSingle(){st.single=true;return api},
  insert(v){st.op='insert';st.v=v;return api},range(){return api},upsert(v){st.op='upsert';st.v=v;return api},update(v){st.op='update';st.v=v;return api},
- then(res){let out;const rows=DB[t].filter(r=>st.f.every(f=>f(r)));
+ then(res){let out;let rows=DB[t].filter(r=>st.f.every(f=>f(r)));if(st.op==='select'&&st.cols&&/->/.test(st.cols))rows=rows.map(r=>{const o={};st.cols.split(',').forEach(c=>{c=c.trim();const m=/^(\w+):(\w+)->(\w+)$/.exec(c);if(m)o[m[1]]=r[m[2]]&&r[m[2]][m[3]];else o[c]=r[c]});return o});
   if(st.op==='insert'){if(t==='promo'&&st.v.used==null)st.v.used=0;if(JSON.stringify(st.v).match(/"birth":"\d{4}-/)){out={error:{message:'check'}}}else{DB[t].push(Object.assign({deleted_at:null},t==='fed_event'&&!st.v.id?{id:'e'+Date.now().toString(16).padStart(35,'0').slice(0,35)}:{},st.v));out={error:null}}}
   else if(st.op==='upsert'){st.v.forEach(v=>{const r=DB[t].find(x=>x.id===v.id);if(r)Object.assign(r,v);else DB[t].push(Object.assign({merged_into:null},JSON.parse(JSON.stringify(v))))});out={error:null}}
   else if(st.op==='update'){rows.forEach(r=>Object.assign(r,st.v));out={error:null}}
