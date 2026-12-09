@@ -2102,6 +2102,8 @@ async function loadSession(){
   S.sub=null;if(mc.data){sb.rpc('my_subscription').then(r=>{S.sub=r.data?cleanData(r.data):null;if(location.hash==='#cabinet'||location.hash==='#price')render()});}
   if(mc.data){let c=S.clubs.find(x=>x.id===mc.data);if(!c){const q=await sb.from('club').select('id,name,city,tables,floors,address,phone,instagram,tiktok,logo,is_test,created_at').eq('id',mc.data).maybeSingle();if(q.data){c=Object.assign({roster:[]},cleanData(q.data));S.clubs.push(c)}}if(c){S.session=c.id;const pl=await loadPlayers();PL_T=Date.now();c.roster=pl||[];SNAP.players=pl?Object.fromEntries(pl.map(p=>[p.id,JSON.stringify(pub(p))])):null;
     SNAP.club=JSON.stringify([c.name,c.city,c.tables,c.address,c.phone,c.instagram,c.tiktok,c.logo,c.floors||[]]);}}
+  // 09.12.2026: турниры грузятся до входа (как гость) — после входа подтягиваем закрытые (неопубликованные) турниры своего клуба, иначе их не видно в кабинете, а их столы при этом заняты
+  if(S.session&&!BOOTING)try{const q=await sb.from('tournament').select('id,club_id,data,rating').eq('club_id',S.session).is('deleted_at',null);(q.data||[]).forEach(r=>{if(!S.tournaments.some(t=>t.id===r.id))onRemote({new:r})})}catch(e){}
   SNAP.own={};S.tournaments.forEach(T=>{if(T.clubId===S.session)SNAP.own[T.id]=1});
 }
 async function load(){
