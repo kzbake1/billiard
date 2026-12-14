@@ -2148,6 +2148,9 @@ async function boot(){const T0BOOT=Date.now();
   // страховка от «застывших» вкладок: фоновая вкладка может потерять живое соединение — при возврате на вкладку и раз в 15 с подтягиваем свежие данные
   const rs=()=>{if(document.visibilityState==='visible')resyncT()};document.addEventListener('visibilitychange',rs);window.addEventListener('focus',rs);window.addEventListener('online',rs);setInterval(rs,15000);
 }
+// свежие данные других идущих турниров клуба (не дольше 3 с; нет связи — работаем с тем, что есть)
+async function clubFresh(T){if(!sb)return;const ids=S.tournaments.filter(t=>t.clubId===T.clubId&&t.id!==T.id&&!t.deleted&&t.status==='live').map(t=>t.id);if(!ids.length)return;
+  try{const q=sb.from('tournament').select('id,club_id,data,deleted_at,rating').in('id',ids);const {data}=await Promise.race([q,new Promise(r=>setTimeout(()=>r({}),3000))]);(data||[]).forEach(r=>onRemote({new:r}))}catch(e){}}
 let RS_AT=0;async function resyncT(){if(!sb||Date.now()-RS_AT<4000)return;RS_AT=Date.now();
   const ids=new Set(S.tournaments.filter(t=>(S.session&&t.clubId===S.session&&!t.deleted&&(t.status!=='done'||t.stopAt))||(CUR&&CUR.T&&CUR.T.id===t.id)).map(t=>t.id));
   // 08.12.2026: идущие турниры других клубов (главная, списки) тоже сверяем — сначала только номер версии, целиком качаем лишь изменившиеся
@@ -2766,7 +2769,10 @@ function finHTML(T){const u=UI.fn;const q=finQuals(T);const gs=finGroups(T);cons
   <div class="pm-acts"><button class="btn blue" data-act="finApply">Собрать и начать</button><button class="btn ghost" data-act="close">Отмена</button></div></div>`}
 function stQuals(t){const b=build(t);if(!b.stop||!b.finished)return[];return(b.q||[...b.up,...b.low]).filter(s=>s.t==='p').map(s=>t.players.find(p=>p.id===s.id)).filter(Boolean)}
 function qLeft(t){const b=build(t);if(!b.stop||b.finished)return[];return b.all.filter(m=>m.state!=='done'&&m.state!=='bye').map(m=>m.no)}
-function qSrc(T){return S.tournaments.filter(t=>t.id!==T.id&&t.clubId===T.clubId&&t.stopAt&&!t.parent&&!t.deleted&&t.status!=='reg'&&(stQuals(t).length||t.closed||qLeft(t).length<=4)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6)}
+// 14.12.2026: отбор не показываем, если его вышедшие уже взяты в другой турнир клуба (финал сыгран/собран) или отбор старше 3 дней
+function qUsed(T,t){const q=stQuals(t);if(!q.length)return false;return S.tournaments.some(x=>x.id!==T.id&&x.id!==t.id&&x.clubId===t.clubId&&!x.deleted&&(x.players||[]).length&&q.filter(p=>x.players.some(y=>y.id===p.id)).length>=Math.ceil(q.length/2))}
+function qSrc(T){const lim=new Date(Date.now()+5*36e5-3*864e5).toISOString().slice(0,10);
+  return S.tournaments.filter(t=>t.id!==T.id&&t.clubId===T.clubId&&t.stopAt&&!t.parent&&!t.deleted&&t.status!=='reg'&&(t.dateEnd||t.date||'')>=lim&&!qUsed(T,t)&&(stQuals(t).length||t.closed||qLeft(t).length<=4)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6)}
 function finQuals(T){const ids=[];stKids(T).forEach(t=>{const b=build(t);if(b.stop)[...b.up,...b.low].forEach(s=>{if(s.t==='p')ids.push(s.id)})});return ids.map(id=>T.players.find(p=>p.id===id)).filter(Boolean)}
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function kidT(T,x){return Object.assign({id:uid(),po2:1,bv:Math.max(3,T.bv||0),parent:T.id,clubId:T.clubId,city:T.city,discipline:T.discipline,date:T.date,time:T.time||'',dateEnd:T.dateEnd||'',category:T.category,status:'live',results:{},applications:[],seedMode:'list',groups:{count:4,advance:2},drawn:true,createdAt:Date.now()},x)}
@@ -2826,13 +2832,21 @@ let ZOOM=1;try{ZOOM=Math.min(1.5,Math.max(.4,+localStorage.getItem('kb-zoom')||1
 function zoomCtl(){return`<div class="zoomer"><button data-act="zoom" data-d="-1" aria-label="Уменьшить">−</button><button class="zv" data-act="zoom" data-d="0" title="Сбросить масштаб">${Math.round(ZOOM*100)}%</button><button data-act="zoom" data-d="1" aria-label="Увеличить">+</button></div>`}
 // Зум сетки — CSS zoom: браузер сам пересчитывает размеры и прокрутку (Safari, Chrome, Firefox 126+).
 const zSc=e=>e.closest('.uni,.bracket')||e.parentElement;
+// 13.12.2026: Safari на компьютере не даёт тексту стать мельче ~9px при CSS zoom — сетка «разъезжалась» на малом масштабе.
+// Там мелкий масштаб добираем через transform (текст уменьшается вместе с сеткой), а место под сетку подрезаем отрицательными отступами.
+const SAF_Z=(()=>{try{const u=navigator.userAgent;return/Safari\//.test(u)&&/Macintosh/.test(u)&&!/Chrome|Chromium|CriOS|FxiOS|Edg\//.test(u)&&!(navigator.maxTouchPoints>0)}catch(e){return false}})();
+const Z_MIN=.7;
+function zApply(e,z){if(!SAF_Z||z>=Z_MIN){e.style.zoom=z;if(e.style.transform){e.style.transform='';e.style.transformOrigin='';e.style.marginRight='';e.style.marginBottom=''}return}
+  const zB=z/Z_MIN;e.style.transform='';e.style.marginRight='';e.style.marginBottom='';e.style.zoom=Z_MIN;
+  const r=e.getBoundingClientRect();e.style.transformOrigin='0 0';e.style.transform='scale('+zB+')';
+  e.style.marginRight=(-(r.width*(1-zB))/Z_MIN)+'px';e.style.marginBottom=(-(r.height*(1-zB))/Z_MIN)+'px'}
 function setZoom(z,cx,cy){z=Math.round(Math.min(1.5,Math.max(.4,z))*100)/100;if(z===ZOOM)return;const z0=ZOOM;ZOOM=z;
   document.querySelectorAll('.zm').forEach(e=>{const sc=zSc(e),pr=sc.getBoundingClientRect(),er=e.getBoundingClientRect();
     const vs=sc.scrollHeight>sc.clientHeight+2;
     const fx=cx==null?pr.left+sc.clientWidth/2:cx;
     const fy=cy==null?(Math.max(pr.top,0)+Math.min(pr.bottom,innerHeight))/2:cy;
     const lx=(fx-er.left)/z0,ly=(fy-er.top)/z0;
-    e.style.zoom=z;
+    zApply(e,z);
     const e2=e.getBoundingClientRect();
     sc.scrollLeft+=e2.left+lx*z-fx;
     const dy=e2.top+ly*z-fy;if(vs&&sc.scrollHeight>sc.clientHeight+2)sc.scrollTop+=dy;else if(cy!=null)window.scrollBy(0,dy)});
@@ -2910,7 +2924,7 @@ function midLine(e){let ln=e.querySelector(':scope>.bk-mid');const rs=[...e.quer
   const sl=fin.querySelector('.slot'),so=offIn(sl,e),co=offIn(card,e);if(!so||!co){if(ln)ln.remove();return}
   if(!ln){ln=document.createElement('div');ln.className='bk-mid';ln.setAttribute('aria-hidden','true');e.prepend(ln)}
   ln.style.top=(so.y+sl.offsetHeight/2-.5).toFixed(1)+'px';ln.style.width=Math.max(0,Math.round(co.x))+'px'}
-function ztFit(e){midLine(e)}
+function ztFit(e){if(SAF_Z&&e.classList.contains('zm'))zApply(e,ZOOM);midLine(e)}
 function uniInit(){const el=document.querySelector('.uni');if(!el)return;el.querySelectorAll('.uni .bracket').forEach(bk=>{const rs=[...bk.children].filter(c=>c.classList.contains('round'));if(rs.length)bk.style.width=(rs.reduce((x,c)=>x+c.offsetWidth,0)+28*(rs.length-1))+'px'});el.querySelectorAll('.zt').forEach(ztFit);const k=el.dataset.id;if(UNI_X[k]==null){const ub=el.querySelector('.ub');UNI_X[k]=Math.max(0,ub.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft-130*ZOOM)}el.scrollLeft=UNI_X[k];el.onscroll=()=>{UNI_X[k]=el.scrollLeft}}
 function uniHTML(T,b){const f=flow(T);const L=b.lb.length;const pl=[];let p=b.K+1;for(let i=L-1;i>=0;i--){const n=b.lb[i].matches.length;pl[i]=n>1?p+'–'+(p+n-1):''+p;p+=n}
   const dests=new Set();b.wb.forEach((rd,i)=>{if(i>=1)rd.matches.forEach(m=>{if(f.l[m.no])dests.add(f.l[m.no])})});
@@ -4229,12 +4243,16 @@ const A={
     toast(was?`Стол ${k} вернулся в турнир`:ownAt(T)[k]?`Стол ${k} уйдёт гостям после встречи`:`Стол ${k} отдан гостям`)},
   guestAll(){const T=CUR&&CUR.T;if(!T||!isOwner(T))return;const n=club(T.clubId).tables||6;const o=ownAt(T);const g=new Set((T.guestT||[]).map(Number));let c=0;for(let k=1;k<=n;k++)if(!o[k]&&!g.has(k)){g.add(k);c++}T.guestT=[...g].sort((a,b)=>a-b);save();render();toast(`Гостям отдано столов: ${c}`)},
   guestNone(){const T=CUR&&CUR.T;if(!T||!isOwner(T))return;delete T.guestT;save();render();toast('Все столы вернулись в турнир')},
-  callAll(){const {T,b}=CUR;const occ=blockedT(T);const n=club(T.clubId).tables||6;const q=b.all.filter(m=>m.state==='ready').sort((x,y)=>x.no-y.no);let i=0,c=0;
+  callAll(el){const {T}=CUR;if(!(el&&el.fresh)&&sb){clubFresh(T).then(()=>{if(CUR&&CUR.T===T){CUR.b=build(T);A.callAll({fresh:1})}});return}const {b}=CUR;const occ=blockedT(T);const n=club(T.clubId).tables||6;const q=b.all.filter(m=>m.state==='ready').sort((x,y)=>x.no-y.no);let i=0,c=0;
     for(let k=1;k<=n&&i<q.length;k++){if(occ.has(k))continue;const m=q[i++];T.results[m.id]={a:m.a.id,b:m.b.id,sa:0,sb:0,live:true,done:false,table:k,ts:Date.now(),start:Date.now()};c++}
     save();render();toast(`Вызвано матчей: ${c}`);if(T.autoPrint&&c)printProtos(T,q.slice(0,c).map(m=>m.id))},
-  callT(el){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);if(!m)return;const k=+el.dataset.t;if(guestOff(T).has(k)){toast('Стол отдан гостям');return}if(busyTables(T.clubId).has(k)){toast('Стол уже занят');return}
-    T.results[m.id]={a:m.a.id,b:m.b.id,sa:0,sb:0,live:true,done:false,table:k,ts:Date.now(),start:Date.now()};save();render();refreshPult();toast(`Матч начат за столом ${k}`);if(T.autoPrint)printProtos(T,[m.id])},
-  startM(el){const t=document.getElementById('pm-t');if(!t)return;const {T}=CUR;const vi=document.getElementById('pm-vid');const vv=vi?normUrl(vi.value):'';if(vv&&!okUrl(vv)){toast('Проверьте ссылку');return}const pr=UI.pmRace&&UI.pmRace.mid===el.dataset.mid?UI.pmRace.v:0;UI.pmRace=null;A.callT({dataset:{mid:el.dataset.mid,t:t.value}});const r=T.results[el.dataset.mid];if(!r||!r.live)return;if(vv)r.video=vv.slice(0,300);if(pr&&pr!==T.raceTo)r.race=pr;save();render();closeModal()},
+  callT(el,done){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);if(!m)return;const k=+el.dataset.t;if(guestOff(T).has(k)){toast('Стол отдан гостям');return}
+    const oth=()=>clubLive(T.clubId).find(x=>x.m.res.table===k&&x.t!==T);
+    if(busyTables(T.clubId).has(k)){const x=oth();toast(x?`Стол ${k} занят: идёт встреча турнира «${x.t.title}»`:'Стол уже занят');return}
+    // 14.12.2026: перед вызовом сверяемся с базой — другие идущие турниры клуба могли занять стол с другого устройства
+    if(!el.fresh&&sb){clubFresh(T).then(()=>{if(!CUR||CUR.T!==T)return;CUR.b=build(T);if(oth()){const x=oth();toast(`Стол ${k} занят: идёт встреча турнира «${x.t.title}»`);render();refreshPult();return}A.callT({dataset:el.dataset,fresh:1},done)});return}
+    T.results[m.id]={a:m.a.id,b:m.b.id,sa:0,sb:0,live:true,done:false,table:k,ts:Date.now(),start:Date.now()};save();render();refreshPult();toast(`Матч начат за столом ${k}`);if(T.autoPrint)printProtos(T,[m.id]);if(done)done()},
+  startM(el){const t=document.getElementById('pm-t');if(!t)return;const {T}=CUR;const vi=document.getElementById('pm-vid');const vv=vi?normUrl(vi.value):'';if(vv&&!okUrl(vv)){toast('Проверьте ссылку');return}const pr=UI.pmRace&&UI.pmRace.mid===el.dataset.mid?UI.pmRace.v:0;UI.pmRace=null;A.callT({dataset:{mid:el.dataset.mid,t:t.value}},()=>{const r=T.results[el.dataset.mid];if(!r||!r.live)return;if(vv)r.video=vv.slice(0,300);if(pr&&pr!==T.raceTo)r.race=pr;save();render();closeModal()})},
   pmFo(el){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);if(!m||!m.res||!isOwner(T))return;const r=T.results[m.id];if(r.done)return;
     const g=k=>foOk((document.getElementById('pm-fo'+k)||{}).value)||FBX;const a=g('a'),bb=g('b');if(a===FBX&&bb===FBX)r.fo={a:FBX,b:FBX};else r.fo={a,b:bb};
     r.ba=Math.min(r.ba||0,a-1);r.bb=Math.min(r.bb||0,bb-1);save();render();refreshPult();toast(a===FBX&&bb===FBX?'Без форы · 8:8':'Фора '+a+':'+bb)},
