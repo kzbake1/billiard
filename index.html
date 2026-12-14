@@ -2766,7 +2766,10 @@ function finHTML(T){const u=UI.fn;const q=finQuals(T);const gs=finGroups(T);cons
   <div class="pm-acts"><button class="btn blue" data-act="finApply">Собрать и начать</button><button class="btn ghost" data-act="close">Отмена</button></div></div>`}
 function stQuals(t){const b=build(t);if(!b.stop||!b.finished)return[];return(b.q||[...b.up,...b.low]).filter(s=>s.t==='p').map(s=>t.players.find(p=>p.id===s.id)).filter(Boolean)}
 function qLeft(t){const b=build(t);if(!b.stop||b.finished)return[];return b.all.filter(m=>m.state!=='done'&&m.state!=='bye').map(m=>m.no)}
-function qSrc(T){return S.tournaments.filter(t=>t.id!==T.id&&t.clubId===T.clubId&&t.stopAt&&!t.parent&&!t.deleted&&t.status!=='reg'&&(stQuals(t).length||t.closed||qLeft(t).length<=4)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6)}
+// 14.12.2026: отбор не показываем, если его вышедшие уже взяты в другой турнир клуба (финал сыгран/собран) или отбор старше 3 дней
+function qUsed(T,t){const q=stQuals(t);if(!q.length)return false;return S.tournaments.some(x=>x.id!==T.id&&x.id!==t.id&&x.clubId===t.clubId&&!x.deleted&&(x.players||[]).length&&q.filter(p=>x.players.some(y=>y.id===p.id)).length>=Math.ceil(q.length/2))}
+function qSrc(T){const lim=new Date(Date.now()+5*36e5-3*864e5).toISOString().slice(0,10);
+  return S.tournaments.filter(t=>t.id!==T.id&&t.clubId===T.clubId&&t.stopAt&&!t.parent&&!t.deleted&&t.status!=='reg'&&(t.dateEnd||t.date||'')>=lim&&!qUsed(T,t)&&(stQuals(t).length||t.closed||qLeft(t).length<=4)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6)}
 function finQuals(T){const ids=[];stKids(T).forEach(t=>{const b=build(t);if(b.stop)[...b.up,...b.low].forEach(s=>{if(s.t==='p')ids.push(s.id)})});return ids.map(id=>T.players.find(p=>p.id===id)).filter(Boolean)}
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function kidT(T,x){return Object.assign({id:uid(),po2:1,bv:Math.max(3,T.bv||0),parent:T.id,clubId:T.clubId,city:T.city,discipline:T.discipline,date:T.date,time:T.time||'',dateEnd:T.dateEnd||'',category:T.category,status:'live',results:{},applications:[],seedMode:'list',groups:{count:4,advance:2},drawn:true,createdAt:Date.now()},x)}
