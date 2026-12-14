@@ -2770,7 +2770,8 @@ function finHTML(T){const u=UI.fn;const q=finQuals(T);const gs=finGroups(T);cons
 function stQuals(t){const b=build(t);if(!b.stop||!b.finished)return[];return(b.q||[...b.up,...b.low]).filter(s=>s.t==='p').map(s=>t.players.find(p=>p.id===s.id)).filter(Boolean)}
 function qLeft(t){const b=build(t);if(!b.stop||b.finished)return[];return b.all.filter(m=>m.state!=='done'&&m.state!=='bye').map(m=>m.no)}
 // 14.12.2026: отбор не показываем, если его вышедшие уже взяты в другой турнир клуба (финал сыгран/собран) или отбор старше 3 дней
-function qUsed(T,t){const q=stQuals(t);if(!q.length)return false;return S.tournaments.some(x=>x.id!==T.id&&x.id!==t.id&&x.clubId===t.clubId&&!x.deleted&&(x.players||[]).length&&q.filter(p=>x.players.some(y=>y.id===p.id)).length>=Math.ceil(q.length/2))}
+// 15.12.2026: «взят» — только финалом (не отбором), который не раньше этого отбора: те же игроки в прошлом финале не прячут новый отбор
+function qUsed(T,t){const q=stQuals(t);if(!q.length)return false;return S.tournaments.some(x=>x.id!==T.id&&x.id!==t.id&&x.clubId===t.clubId&&!x.deleted&&!x.stopAt&&(x.date||'')>=(t.date||'')&&(x.players||[]).length&&q.filter(p=>x.players.some(y=>y.id===p.id)).length>=Math.ceil(q.length/2))}
 function qSrc(T){const lim=new Date(Date.now()+5*36e5-3*864e5).toISOString().slice(0,10);
   return S.tournaments.filter(t=>t.id!==T.id&&t.clubId===T.clubId&&t.stopAt&&!t.parent&&!t.deleted&&t.status!=='reg'&&(t.dateEnd||t.date||'')>=lim&&!qUsed(T,t)&&(stQuals(t).length||t.closed||qLeft(t).length<=4)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6)}
 function finQuals(T){const ids=[];stKids(T).forEach(t=>{const b=build(t);if(b.stop)[...b.up,...b.low].forEach(s=>{if(s.t==='p')ids.push(s.id)})});return ids.map(id=>T.players.find(p=>p.id===id)).filter(Boolean)}

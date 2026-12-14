@@ -9,9 +9,10 @@ with sync_playwright() as p:
     r=pg.evaluate("""()=>{const d=n=>new Date(Date.now()+5*36e5-n*864e5).toISOString().slice(0,10);const cid='cq';S.clubs.push({id:cid,name:'К'});
       const P=k=>[...Array(8)].map((_,i)=>({id:k+i,name:k+i,no:i+1}));
       stQuals=t=>t._q||[];const mkQ=(id,title,date)=>{const pl=P(id);return {id,title,date,clubId:cid,format:'de',stopAt:4,status:'live',players:pl,results:{},_q:pl.slice(0,4)}};
-      const q1=mkQ('qa','СВЕЖИЙ',d(1)),q2=mkQ('qb','СТАРЫЙ',d(6)),q3=mkQ('qc','ИСПОЛЬЗОВАН',d(0));
-      S.tournaments.push(q1,q2,q3);const used=stQuals(q3);S.tournaments.push({id:'fin0',clubId:cid,title:'Финал вчера',date:d(0),status:'live',format:'se',players:used.map((p,i)=>({id:p.id,name:p.name,no:i+1})),results:{}});
+      const q1=mkQ('qa','СВЕЖИЙ',d(1)),q4=mkQ('qd','ПОВТОР',d(0)),q2=mkQ('qb','СТАРЫЙ',d(6)),q3=mkQ('qc','ИСПОЛЬЗОВАН',d(0));
+      S.tournaments.push(q1,q2,q3,q4);q4._q=q4.players.slice(0,4);const used=stQuals(q3);S.tournaments.push({id:'fin0',clubId:cid,title:'Финал вчера',date:d(0),status:'live',format:'se',players:used.map((p,i)=>({id:p.id,name:p.name,no:i+1})),results:{}});
+      S.tournaments.push({id:'fin00',clubId:cid,title:'Финал позавчера',date:d(2),status:'done',format:'se',players:q4._q.map((p,i)=>({id:p.id,name:p.name,no:i+1})),results:{}});
       const F={id:'fin1',clubId:cid,title:'Новый финал',date:d(0),status:'reg',format:'se',players:[],results:{}};S.tournaments.push(F);
       return {q1:stQuals(q1).length,list:qSrc(F).map(t=>t.title).join(',')}}""")
-    ok=r['list']=='СВЕЖИЙ' and not errs
+    ok=sorted(r['list'].split(','))==['ПОВТОР','СВЕЖИЙ'] and not errs
     print('qsrc','ok' if ok else 'FAIL',r,errs)
