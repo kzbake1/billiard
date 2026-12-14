@@ -2148,6 +2148,9 @@ async function boot(){const T0BOOT=Date.now();
   // страховка от «застывших» вкладок: фоновая вкладка может потерять живое соединение — при возврате на вкладку и раз в 15 с подтягиваем свежие данные
   const rs=()=>{if(document.visibilityState==='visible')resyncT()};document.addEventListener('visibilitychange',rs);window.addEventListener('focus',rs);window.addEventListener('online',rs);setInterval(rs,15000);
 }
+// свежие данные других идущих турниров клуба (не дольше 3 с; нет связи — работаем с тем, что есть)
+async function clubFresh(T){if(!sb)return;const ids=S.tournaments.filter(t=>t.clubId===T.clubId&&t.id!==T.id&&!t.deleted&&t.status==='live').map(t=>t.id);if(!ids.length)return;
+  try{const q=sb.from('tournament').select('id,club_id,data,deleted_at,rating').in('id',ids);const {data}=await Promise.race([q,new Promise(r=>setTimeout(()=>r({}),3000))]);(data||[]).forEach(r=>onRemote({new:r}))}catch(e){}}
 let RS_AT=0;async function resyncT(){if(!sb||Date.now()-RS_AT<4000)return;RS_AT=Date.now();
   const ids=new Set(S.tournaments.filter(t=>(S.session&&t.clubId===S.session&&!t.deleted&&(t.status!=='done'||t.stopAt))||(CUR&&CUR.T&&CUR.T.id===t.id)).map(t=>t.id));
   // 08.12.2026: идущие турниры других клубов (главная, списки) тоже сверяем — сначала только номер версии, целиком качаем лишь изменившиеся
@@ -4240,12 +4243,16 @@ const A={
     toast(was?`Стол ${k} вернулся в турнир`:ownAt(T)[k]?`Стол ${k} уйдёт гостям после встречи`:`Стол ${k} отдан гостям`)},
   guestAll(){const T=CUR&&CUR.T;if(!T||!isOwner(T))return;const n=club(T.clubId).tables||6;const o=ownAt(T);const g=new Set((T.guestT||[]).map(Number));let c=0;for(let k=1;k<=n;k++)if(!o[k]&&!g.has(k)){g.add(k);c++}T.guestT=[...g].sort((a,b)=>a-b);save();render();toast(`Гостям отдано столов: ${c}`)},
   guestNone(){const T=CUR&&CUR.T;if(!T||!isOwner(T))return;delete T.guestT;save();render();toast('Все столы вернулись в турнир')},
-  callAll(){const {T,b}=CUR;const occ=blockedT(T);const n=club(T.clubId).tables||6;const q=b.all.filter(m=>m.state==='ready').sort((x,y)=>x.no-y.no);let i=0,c=0;
+  callAll(el){const {T}=CUR;if(!(el&&el.fresh)&&sb){clubFresh(T).then(()=>{if(CUR&&CUR.T===T){CUR.b=build(T);A.callAll({fresh:1})}});return}const {b}=CUR;const occ=blockedT(T);const n=club(T.clubId).tables||6;const q=b.all.filter(m=>m.state==='ready').sort((x,y)=>x.no-y.no);let i=0,c=0;
     for(let k=1;k<=n&&i<q.length;k++){if(occ.has(k))continue;const m=q[i++];T.results[m.id]={a:m.a.id,b:m.b.id,sa:0,sb:0,live:true,done:false,table:k,ts:Date.now(),start:Date.now()};c++}
     save();render();toast(`Вызвано матчей: ${c}`);if(T.autoPrint&&c)printProtos(T,q.slice(0,c).map(m=>m.id))},
-  callT(el){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);if(!m)return;const k=+el.dataset.t;if(guestOff(T).has(k)){toast('Стол отдан гостям');return}if(busyTables(T.clubId).has(k)){toast('Стол уже занят');return}
-    T.results[m.id]={a:m.a.id,b:m.b.id,sa:0,sb:0,live:true,done:false,table:k,ts:Date.now(),start:Date.now()};save();render();refreshPult();toast(`Матч начат за столом ${k}`);if(T.autoPrint)printProtos(T,[m.id])},
-  startM(el){const t=document.getElementById('pm-t');if(!t)return;const {T}=CUR;const vi=document.getElementById('pm-vid');const vv=vi?normUrl(vi.value):'';if(vv&&!okUrl(vv)){toast('Проверьте ссылку');return}const pr=UI.pmRace&&UI.pmRace.mid===el.dataset.mid?UI.pmRace.v:0;UI.pmRace=null;A.callT({dataset:{mid:el.dataset.mid,t:t.value}});const r=T.results[el.dataset.mid];if(!r||!r.live)return;if(vv)r.video=vv.slice(0,300);if(pr&&pr!==T.raceTo)r.race=pr;save();render();closeModal()},
+  callT(el,done){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);if(!m)return;const k=+el.dataset.t;if(guestOff(T).has(k)){toast('Стол отдан гостям');return}
+    const oth=()=>clubLive(T.clubId).find(x=>x.m.res.table===k&&x.t!==T);
+    if(busyTables(T.clubId).has(k)){const x=oth();toast(x?`Стол ${k} занят: идёт встреча турнира «${x.t.title}»`:'Стол уже занят');return}
+    // 14.12.2026: перед вызовом сверяемся с базой — другие идущие турниры клуба могли занять стол с другого устройства
+    if(!el.fresh&&sb){clubFresh(T).then(()=>{if(!CUR||CUR.T!==T)return;CUR.b=build(T);if(oth()){const x=oth();toast(`Стол ${k} занят: идёт встреча турнира «${x.t.title}»`);render();refreshPult();return}A.callT({dataset:el.dataset,fresh:1},done)});return}
+    T.results[m.id]={a:m.a.id,b:m.b.id,sa:0,sb:0,live:true,done:false,table:k,ts:Date.now(),start:Date.now()};save();render();refreshPult();toast(`Матч начат за столом ${k}`);if(T.autoPrint)printProtos(T,[m.id]);if(done)done()},
+  startM(el){const t=document.getElementById('pm-t');if(!t)return;const {T}=CUR;const vi=document.getElementById('pm-vid');const vv=vi?normUrl(vi.value):'';if(vv&&!okUrl(vv)){toast('Проверьте ссылку');return}const pr=UI.pmRace&&UI.pmRace.mid===el.dataset.mid?UI.pmRace.v:0;UI.pmRace=null;A.callT({dataset:{mid:el.dataset.mid,t:t.value}},()=>{const r=T.results[el.dataset.mid];if(!r||!r.live)return;if(vv)r.video=vv.slice(0,300);if(pr&&pr!==T.raceTo)r.race=pr;save();render();closeModal()})},
   pmFo(el){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);if(!m||!m.res||!isOwner(T))return;const r=T.results[m.id];if(r.done)return;
     const g=k=>foOk((document.getElementById('pm-fo'+k)||{}).value)||FBX;const a=g('a'),bb=g('b');if(a===FBX&&bb===FBX)r.fo={a:FBX,b:FBX};else r.fo={a,b:bb};
     r.ba=Math.min(r.ba||0,a-1);r.bb=Math.min(r.bb||0,bb-1);save();render();refreshPult();toast(a===FBX&&bb===FBX?'Без форы · 8:8':'Фора '+a+':'+bb)},
