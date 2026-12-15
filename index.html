@@ -2970,6 +2970,10 @@ function renderGridTab0(T,b){
 }
 /* 15.12.2026: аккаунт «Организатор» (kind='org') — без своего клуба: у каждого турнира свой город, место и число столов */
 const isOrg=c=>!!c&&c.kind==='org';
+/* 16.12.2026: имя игрока, у которого уже есть сыгранные встречи, клуб не меняет — только админ (клубы переделывали чужие карточки под другого человека) */
+function pHasPlayed(id){return S.tournaments.some(t=>!t.deleted&&t.status!=='reg'&&Object.values(t.results||{}).some(r=>r&&r.done&&(r.a===id||r.b===id)))}
+const nmKey=(f,l)=>(String(l||'')+' '+String(f||'')).toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+const NM_LOCK='Этот игрок уже играл в турнирах — имя меняет только kazbilliard (WhatsApp +7 776 430 83 22). Если это другой человек, добавьте его как нового игрока.';
 function tc(T){const c=club(T.clubId)||{};if(!isOrg(c))return c;const v=T.venueId?club(T.venueId):null;const o=Object.create(c);o.tables=Math.max(1,Math.min(60,+T.tables||8));o.floors=[];o.address=v&&!isOrg(v)?v.address||'':'';o.city=T.city||c.city;o.obsId=T.id;return o}
 function tVen(T){if(!isOrg(club(T.clubId)))return null;const v=T.venueId?club(T.venueId):null;return v&&!isOrg(v)?{id:v.id,name:v.name}:T.venue?{name:T.venue}:null}
 const venClubs=()=>S.clubs.filter(c=>c.name&&!isOrg(c)&&!testHidden(c.id));
@@ -4427,6 +4431,7 @@ const A={
   rEdit(el){if(VF.has(el.dataset.id)){toast('Проверенного игрока меняет только kazbilliard');return}const p=(club(S.session).roster||[]).find(x=>x.id===el.dataset.id);if(p)openModal(rEditHTML(p))},
   rSave(el){const c=club(S.session);const p=(c.roster||[]).find(x=>x.id===el.dataset.id);if(!p)return;const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('re-err');
     const last=v('re-last'),first=v('re-first'),yb=v('re-birth'),y=+yb;{const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
+    if(nmKey(first,last)!==nmKey(p.first,p.last)&&pHasPlayed(p.id)){e.textContent=NM_LOCK;return}
     const upd={last,first,name:last+' '+first,birth:yb?String(y):'',city:normCity(v('re-city')),rank:v('re-rank')||'б/р'};Object.assign(p,upd);
     S.tournaments.filter(T=>T.clubId===c.id&&T.status==='reg').forEach(T=>T.players.forEach(q=>{if(q.id===p.id)Object.assign(q,upd)}));save();closeModal();render();toast('Сохранено')},
   adPNew(){AD.pDup=null;openModal(adPEditHTML(null))},
@@ -4602,6 +4607,7 @@ const A={
   editP(el){const T=CUR.T;if(!isOwner(T))return;if(VF.has(el.dataset.id)){toast('Проверенного игрока меняет только kazbilliard');return}const p=T.players.find(x=>x.id===el.dataset.id);if(p)openModal(editPHTML(T,p))},
   saveP(el){const T=CUR.T,c=club(T.clubId);const p=T.players.find(x=>x.id===el.dataset.id);if(!p)return;const v=id=>document.getElementById(id).value.trim();const e=document.getElementById('ep-err');
     const last=v('ep-last'),first=v('ep-first'),y=+v('ep-birth');const yb=v('ep-birth');{const ne=nmErr(first,last);if(ne){e.textContent=ne;return}}if(yb&&!(y>=1920&&y<=new Date().getFullYear())){e.textContent='Проверьте год рождения';return}
+    if(nmKey(first,last)!==nmKey(p.first,p.last)&&pHasPlayed(p.id)){e.textContent=NM_LOCK;return}
     const upd={last,first,name:last+' '+first,sex:v('ep-sex'),birth:yb?String(y):'',country:v('ep-st'),city:normCity(v('ep-gr')),club:v('ep-club'),rank:v('ep-rank'),lvl:v('ep-lvl')};Object.assign(p,upd);
     const r=(c.roster||[]).find(x=>x.id===p.id);if(r)Object.assign(r,upd);save();closeModal();render();toast('Сохранено')},
   drawT(){const T=CUR.T;if(T.status!=='reg')return;const a=T.players.map((p,i)=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
