@@ -1674,6 +1674,16 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 .hhero .hf-in{margin-top:22px;max-width:680px;gap:8px}.hhero .search{height:48px;font-size:15px;border-radius:12px}.hhero .btn.white{height:48px;font-size:14px;padding:0 18px;border-radius:12px}
 .hhero #find-res,.hhero .fr,.hhero .fr-no{max-width:680px}
 .hh-st{margin-top:18px;font-size:13px;gap:6px 22px;color:#D5E3FF}
+.hh-side{display:none}
+@media(min-width:1180px){.hh-side{display:flex;flex-direction:column;gap:10px;position:absolute;right:28px;top:28px;bottom:28px;width:min(380px,31%)}.hhero .hh-st{display:none}
+ .hh-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hh-nums>*{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:2px}
+ .hh-nums b{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.hh-nums span{font-size:12.5px;color:#D5E3FF}.hh-nums a:hover{background:rgba(255,255,255,.2)}
+ .hh-nx{flex:1;background:#fff;border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:0}
+ .hh-nx em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:6px}.hh-nx.lv em{color:#E5484D}.hh-nx.lv em i{width:7px;height:7px;border-radius:50%;background:#E5484D}
+ .hh-nx b{font-size:17px;font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.hh-nx span{font-size:13px;color:var(--muted)}.hh-nx:not(.no):hover{box-shadow:0 6px 20px rgba(0,0,0,.15)}
+ .hh-nx.no{background:rgba(255,255,255,.12);color:#fff}.hh-nx.no em{color:#D5E3FF}.hh-nx.no span{color:#D5E3FF}}
+@media(min-width:1180px){.h-none{display:none}}
+.h-none{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border:1px dashed var(--line,#DCE1EA);border-radius:14px;margin:0 0 28px;background:#fff}.h-none b{font-size:16px}.h-none span{font-size:14px;color:var(--muted)}
 .hfree,.hads,.hads-img{margin:-8px 0 28px;border-radius:14px}.hfree{min-height:64px;padding:10px 20px}.hfree-r b{font-size:15px!important}.hfree-s{font-size:13px!important}.hfree-b{font-size:13px!important}
 .hs{margin-bottom:28px}.hs-h{margin-bottom:10px;gap:8px}.hs-h h2{font-size:18px;font-weight:600;letter-spacing:-.01em}.hs-h span{font-size:13px}
 .hlist{border-radius:14px}.hhead{padding:8px 20px!important;font-size:10.5px!important}
@@ -2382,15 +2392,21 @@ function renderHome(){
   const nClubs=S.clubs.filter(c=>c.name&&!isOrg(c)&&!testHidden(c.id)).length;
   const sec=(t,n,body,extra='')=>`<section class="hs"><div class="hs-h"><h2>${t}</h2>${n?`<span>${n}</span>`:''}${extra}</div>${body}</section>`;
   const stats=[live.length?`<span><b>${live.length}</b> ${live.length===1?'идёт сейчас':'идут сейчас'}</span>`:'',soon.length?`<span><b>${soon.length}</b> скоро</span>`:'',nClubs?`<a class="hh-cl" href="#clubs"><b>${nClubs}</b> клуб${plural(nClubs)}</a>`:''].join('');
+  // 16.12.2026: справа в синем блоке — цифры платформы и ближайший/идущий турнир (было пустое место)
+  const nPl=new Set(all.filter(x=>x.b).flatMap(x=>(x.T.players||[]).map(p=>p.id))).size,nT=all.filter(x=>x.b&&!x.T.parent).length;
+  const nx=live[0]?{T:live[0].T,l:'Идёт сейчас',lv:1}:soon[0]?{T:soon[0].T,l:'Ближайший турнир'}:null;
+  const side=`<aside class="hh-side"><div class="hh-nums"><div><b>${nT}</b><span>${plW(nT,['турнир','турнира','турниров'])}</span></div><div><b>${nPl}</b><span>${plW(nPl,['игрок','игрока','игроков'])}</span></div><a href="#clubs"><b>${nClubs}</b><span>клуб${plural(nClubs)}</span></a></div>
+    ${nx?`<a class="hh-nx${nx.lv?' lv':''}" href="#t-${nx.T.id}"><em>${nx.lv?'<i></i>':''}${nx.l}</em><b>${esc(nx.T.title)}</b><span>${esc([nx.T.date?fdate(nx.T.date):'',club(nx.T.clubId).name].filter(Boolean).join(' · '))}</span></a>`:`<div class="hh-nx no"><em>Ближайший турнир</em><b>Пока не объявлен</b><span>Новые турниры клубов появятся здесь</span></div>`}</aside>`;
   const hero=`<section class="hhero"><div class="hh-ey">kazbilliard · турнирная платформа</div><h1>Бильярдные турниры Казахстана</h1><p>Сетка, счёт и столы — онлайн. Найдите себя и узнайте свой следующий матч.</p>
-  <div class="hf-in"><input id="pq" class="search" type="search" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Игрок, турнир или клуб" value="${esc(UI.pq||'')}">${S.session?`<button class="btn white" data-act="newT">${IC.plus}Новый турнир</button>`:''}</div><div id="find-res"></div>${stats?`<div class="hh-st">${stats}</div>`:''}</section>`;
+  <div class="hf-in"><input id="pq" class="search" type="search" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Игрок, турнир или клуб" value="${esc(UI.pq||'')}">${S.session?`<button class="btn white" data-act="newT">${IC.plus}Новый турнир</button>`:''}</div><div id="find-res"></div>${stats?`<div class="hh-st">${stats}</div>`:''}${side}</section>`;
   const join=`<section class="hjoin"><div><b>Проводите бильярдные турниры?</b><p>Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.</p></div><a class="btn blue" href="https://wa.me/77764308322" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a></section>`;
   const spons=`<section class="hsp"><p class="hsp-h">Спонсоры</p><div class="hsp-row"><img src="/sponsors/chimba.svg" alt="Chimba" loading="lazy"><img src="/sponsors/pro-billiards-kazakhstan.png" alt="Pro Billiards Kazakhstan" loading="lazy"></div></section>`;
   if(!all.length)return hero+rkBanner()+`<div class="empty">${S.session?'Турниров пока нет.<br><br><button class="btn blue big" data-act="newT">+ Создать первый турнир</button>':'Турниров пока нет. Они появятся здесь, когда клубы их создадут.'}</div>`+calHome()+(S.session?'':join)+spons;
   const cols=[soon.length?sec('Скоро',soon.length,`<div class="hlist">${hHead('',1)}${soon.map(x=>hSoon(x.T)).join('')}</div>`):'',
     done.length?sec('Завершённые','',`<div class="hlist hd">${hHead('Победитель',0)}${dn.map(x=>hDone(x.T,x.b)).join('')}</div>${done.length>4?`<button class="btn ghost hs-more" data-act="homeMore">${more?'Свернуть':'Показать все · '+done.length}</button>`:''}`):''].filter(Boolean);
-  return hero+rkBanner()+(live.length?sec('Сейчас идут',live.length,`<div class="hlist">${hHead('Статус',1)}${live.map(x=>hLiveRow(x.T,x.b)).join('')}</div>`):'')+
-    (cols.length?`<div class="hcols${cols.length===1?' one':''}">${cols.join('')}</div>`:'')+calHome()+(S.session?'':join)+spons;
+  const none=!live.length&&!soon.length?`<div class="h-none"><b>Сейчас турниров нет</b><span>Идущих и объявленных турниров пока нет — когда клубы их создадут, они появятся здесь.</span></div>`:'';
+  return hero+(live.length?sec('Сейчас идут',live.length,`<div class="hlist">${hHead('Статус',1)}${live.map(x=>hLiveRow(x.T,x.b)).join('')}</div>`):'')+none+
+    (cols.length?`<div class="hcols${cols.length===1?' one':''}">${cols.join('')}</div>`:'')+rkBanner()+calHome()+(S.session?'':join)+spons;
 }
 const RK_IMG=/^(https:\/\/dhsrklircobualygdacz\.supabase\.co\/storage\/v1\/object\/public\/ad-image\/|\/ads\/)[A-Za-z0-9\/_.?=-]+$/;
 function rkLinkOk(l){return /^https:\/\/[^\s"'<>]+$/.test(l||'')}
@@ -2628,7 +2644,7 @@ function homeClubs(list){const cs=clubOrd(list||S.clubs.filter(c=>c.name&&!isOrg
 function hSoon(T){const c=club(T.clubId);
   const ph=T.orgPhone||c.phone;return`<div class="hrow-o">`+hRow(T,'',``)+`<div class="hl-bt"><a class="btn sm ghost" href="#t-${T.id}">Подробнее</a></div></div>`}
 function hDone(T,b){const c=club(T.clubId);const w=b.places&&b.places[0]&&b.places[0].ids[0];
-  return hRow(T,`${hCat(T)}${esc(c.name)} · ${esc(T.city)} · ${esc(T.discipline)}`,b.stop?'':w?`<span class="hl-wl">${IC.trophy||''}победитель</span><em>${esc(pname(T,P(w)))}${vfS(T,P(w))}</em>`:'')}
+  return hRow(T,`${hCat(T)}${esc(c.name)} · ${esc(T.city)} · ${esc(T.discipline)}`,(b.stop||T.stopAt)?`<span class="hl-wl">отбор</span><em>вышли ${(T.stopAt||'')||(typeof stQuals==='function'?stQuals(T).length:'')}</em>`:w?`<span class="hl-wl">${IC.trophy||''}победитель</span><em>${esc(pname(T,P(w)))}${vfS(T,P(w))}</em>`:'')}
 function renderFind(){const el=document.getElementById('find-res');if(!el)return;const q=(UI.pq||'').trim().toLowerCase();
   if(q.length<2){el.innerHTML='';return}
   const out=[];
