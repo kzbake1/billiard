@@ -14,6 +14,7 @@ EXPECT="login_private ok" chk login_private python3 tests/login_private.py
 EXPECT="replace_p ok 393" chk replace_p python3 tests/replace_p.py
 EXPECT="qsrc ok" chk qsrc python3 tests/qsrc.py
 EXPECT="tbl_fresh ok" chk tbl_fresh python3 tests/tbl_fresh.py
+EXPECT="org ok" chk org python3 tests/org.py
 EXPECT="deep fails 0" chk late node tests/late.js
 EXPECT="deep fails 0" chk late_old env BV=2 node tests/late.js
 EXPECT="deep fails 0" chk late_v3 env BV=3 node tests/late.js
