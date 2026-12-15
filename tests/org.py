@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.screenshot(path='/tmp/org_create.png',full_page=True)
     R={}
     R['form']=pg.evaluate("()=>!!document.getElementById('w-tables')&&!!document.getElementById('w-venue')")
-    pg.fill('[data-w=title]','Кубок Pro Billiards');pg.select_option('#w-city','Шымкент');pg.fill('#w-tables','6');pg.fill('#w-venue','клуб шымкент')
+    pg.fill('[data-w=title]','Кубок Pro Billiards');pg.select_option('#w-city','Алматы');pg.fill('#w-tables','6');pg.fill('#w-venue','Клуб Шымкент')
     pg.dispatch_event('#w-venue','input');pg.click('[data-act=wSave]');pg.wait_for_timeout(600)
     R['T']=pg.evaluate("()=>{const T=S.tournaments.find(t=>t.title==='Кубок Pro Billiards');return T?[T.city,T.tables,T.venueId,T.venue]:null}")
     # второй турнир — в другом городе, своё место
