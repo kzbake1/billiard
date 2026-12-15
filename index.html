@@ -2149,12 +2149,16 @@ async function boot(){const T0BOOT=Date.now();
   const rs=()=>{if(document.visibilityState==='visible')resyncT()};document.addEventListener('visibilitychange',rs);window.addEventListener('focus',rs);window.addEventListener('online',rs);setInterval(rs,15000);
 }
 // свежие данные других идущих турниров клуба (не дольше 3 с; нет связи — работаем с тем, что есть)
-async function clubFresh(T){if(!sb)return;const ids=S.tournaments.filter(t=>t.clubId===T.clubId&&t.id!==T.id&&!t.deleted&&t.status==='live').map(t=>t.id);if(!ids.length)return;
+async function clubFresh(T){if(!sb)return;const ids=S.tournaments.filter(t=>t.clubId===T.clubId&&t.id!==T.id&&!t.deleted&&t.status==='live'&&!tFin(t)).map(t=>t.id);if(!ids.length)return;
   try{const q=sb.from('tournament').select('id,club_id,data,deleted_at,rating').in('id',ids);const {data}=await Promise.race([q,new Promise(r=>setTimeout(()=>r({}),3000))]);(data||[]).forEach(r=>onRemote({new:r}))}catch(e){}}
+// 15.12.2026: доигранные турниры не перекачиваем каждые 15 с (статус в базе у них так и остаётся «идёт»); отбор с остановкой — ещё 3 дня, пока из него набирают финал
+const kzDay=d=>new Date(Date.now()+5*36e5+d*864e5).toISOString().slice(0,10);
+function tFin(t){if(t.status==='reg')return false;if(t.status==='done')return true;try{return build(t).finished}catch(e){return false}}
+function tSyncable(t){if(t.deleted)return false;if(!tFin(t))return true;return!!t.stopAt&&(t.dateEnd||t.date||'')>=kzDay(-3)}
 let RS_AT=0;async function resyncT(){if(!sb||Date.now()-RS_AT<4000)return;RS_AT=Date.now();
-  const ids=new Set(S.tournaments.filter(t=>(S.session&&t.clubId===S.session&&!t.deleted&&(t.status!=='done'||t.stopAt))||(CUR&&CUR.T&&CUR.T.id===t.id)).map(t=>t.id));
+  const ids=new Set(S.tournaments.filter(t=>(S.session&&t.clubId===S.session&&tSyncable(t))||(CUR&&CUR.T&&CUR.T.id===t.id)).map(t=>t.id));
   // 08.12.2026: идущие турниры других клубов (главная, списки) тоже сверяем — сначала только номер версии, целиком качаем лишь изменившиеся
-  const lv=S.tournaments.filter(t=>t.status==='live'&&!t.deleted&&!ids.has(t.id)).map(t=>t.id).slice(0,30);
+  const lv=S.tournaments.filter(t=>t.status==='live'&&!t.deleted&&!ids.has(t.id)&&!tFin(t)).map(t=>t.id).slice(0,30);
   if(lv.length)try{const {data}=await sb.from('tournament').select('id,r:data->_r').in('id',lv);(data||[]).forEach(x=>{if(+x.r>((REV&&REV[x.id])||0))ids.add(x.id)})}catch(e){}
   if(!ids.size)return;
   try{const {data,error}=await sb.from('tournament').select('id,club_id,data,deleted_at,rating').in('id',[...ids]);if(error||!data)return;data.forEach(r=>onRemote({new:r}))}catch(e){}}
