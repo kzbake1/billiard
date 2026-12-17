@@ -241,7 +241,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .m.s-ready.nofree{border-color:var(--line);background:#fff}
 .m .row.wo .n{color:#D0D0D0}
 .de-h{font-size:15px;font-weight:600;margin:28px 0 12px}.de-h:first-of-type{margin-top:0}
-.final-box{max-width:260px}.round-body{position:relative}.p3abs{position:absolute;left:0;right:0;top:calc(50% + 74px)}.p3abs .mw{margin-top:22px}.p3t{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.final-box{max-width:260px}.round-body{position:relative}.p3abs{position:absolute;left:0;right:0;top:calc(50% + 92px);padding-top:16px;border-top:1px solid var(--line)}.p3abs .mw{margin-top:22px}.p3t{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:2px}.p3abs .m{background:var(--soft);box-shadow:none}.p3abs .row .n{font-size:.94em}
+.sw.fin .m{border:2px solid var(--accent);box-shadow:0 6px 18px rgba(22,103,255,.14)}.fin-t{position:absolute;bottom:100%;left:2px;margin-bottom:22px;font-size:13px;font-weight:700;color:var(--accent-ink);letter-spacing:.02em}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .legend i{font-style:normal}.legend .r{color:var(--live-ink)}.legend .g{color:var(--ok)}
 /* tables */
@@ -2836,9 +2837,9 @@ function bracketHTML(T,rounds,opt){opt=opt||{};
   const rs=rounds.map((rd,i)=>{const n=rd.matches.length,nx=rounds[i+1]?rounds[i+1].matches.length:0;const join=!!nx&&n===nx*2;const step=join?2:1;const groups=[];
     for(let k=0;k<n;k+=step)groups.push(rd.matches.slice(k,k+step));
     const hid=m=>false;if(rd.gh)opt=Object.assign({},opt,{cap:null});
-    return`<div class="round${nx?' conn':''}${i>0?' instub':''}${rd.gh?' ghost':''}${opt.po===i?' po-start':''}"><div class="round-title">${rd.title}<small>${rd.sub||'&nbsp;'}</small></div><div class="round-body">${groups.map(g=>`<div class="pair${join&&!g.some(hid)?' join':''}">${g.map(m=>`<div class="slot${hid(m)?' hid':''}"><div class="sw">${mCard(T,m,opt.mk&&opt.mk[m.no])}${opt.cap&&opt.cap(m,i)?`<div class="cap">${opt.cap(m,i)}</div>`:''}</div></div>`).join('')}</div>`).join('')}${opt.extra&&i===rounds.length-1?`<div class="p3abs">${opt.extra}</div>`:''}</div></div>`}).join('');
+    return`<div class="round${nx?' conn':''}${i>0?' instub':''}${rd.gh?' ghost':''}${opt.po===i?' po-start':''}"><div class="round-title">${rd.title}<small>${rd.sub||'&nbsp;'}</small></div><div class="round-body">${groups.map(g=>`<div class="pair${join&&!g.some(hid)?' join':''}">${g.map(m=>`<div class="slot${hid(m)?' hid':''}"><div class="sw${opt.fin&&i===rounds.length-1?' fin':''}">${opt.fin&&i===rounds.length-1?'<div class="fin-t">Финал</div>':''}${mCard(T,m,opt.mk&&opt.mk[m.no])}${opt.cap&&opt.cap(m,i)?`<div class="cap">${opt.cap(m,i)}</div>`:''}</div></div>`).join('')}</div>`).join('')}${opt.extra&&i===rounds.length-1?`<div class="p3abs">${opt.extra}</div>`:''}</div></div>`}).join('');
   const inU=opt.cls==='mir'||opt.cls==='ub';
-  return inU?`<div class="bracket ${opt.cls}">${rs}</div>`:(ztQ(),`<div class="bracket${opt.cls?' '+opt.cls:''}"><div class="bk-in zm zt" style="zoom:${ZOOM}${opt.extra&&rounds.length<=2?';padding-bottom:170px':''}">${rs}</div></div>`);
+  return inU?`<div class="bracket ${opt.cls}">${rs}</div>`:(ztQ(),`<div class="bracket${opt.cls?' '+opt.cls:''}"><div class="bk-in zm zt" style="zoom:${ZOOM}${opt.extra&&rounds.length<=2?';padding-bottom:200px':''}">${rs}</div></div>`);
 }
 function sidePanels(T,b){
   const live=b.all.filter(m=>m.state==='live'),ready=b.all.filter(m=>m.state==='ready').slice(0,5);
@@ -2984,7 +2985,7 @@ function uniHTML(T,b){const f=flow(T);const L=b.lb.length;const pl=[];let p=b.K+
   return`<div class="uni" data-id="${T.id}"><div class="uni-in zm zt" style="zoom:${ZOOM}">${bracketHTML(T,lbR,{cap:capL,cls:'mir',mk})}${bracketHTML(T,[...wbR,...b.rounds.map((rd,k)=>({title:rd.title,sub:poSub(k),matches:rd.matches})),...ghostR(b)],{cap:capU,cls:'ub',po:b.wb.length,mk,extra:thirdBox(T,b)})}</div></div>`}
 // отборочная сетка (играют, пока не останется N): дальше рисуем олимпийку бледной заглушкой — без имён, номеров и нажатий, только для полной картины
 function ghostR(b){if(!b.stop||!b.K)return[];const out=[];for(let n=(+b.stopN||b.K)/2;n>=1;n/=2)out.push({title:n===1?'Финал':'1/'+n+' финала',gh:1,matches:[...Array(n)].map(()=>({gh:1}))});return out}
-const capSE=rounds=>({cls:'capd',cap:(m,i)=>i===rounds.length-1?'<b>Финал</b>':i===rounds.length-2?'<b>Полуфинал</b>':''});
+const capSE=rounds=>({cls:'capd',fin:rounds.length>1,cap:(m,i)=>i===rounds.length-1?(rounds.length>1?'':'<b>Финал</b>'):i===rounds.length-2?'<b>Полуфинал</b>':''});
 const LEGEND=`<div class="legend"><i><span class="r">●</span> играют</i><i><span class="g">●</span> на очереди</i></div>`;
 function thirdBox(T,b){return b.third?`<div class="p3t">Матч за 3 место</div>${mCard(T,b.third)}`:''}
 function renderGridTab(T,b){const h=renderGridTab0(T,b);if(!(T.format==='se'||T.format==='de')||!isOwner(T))return h;
