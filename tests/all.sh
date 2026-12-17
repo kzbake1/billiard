@@ -21,6 +21,7 @@ name_lock	name_lock ok	python3 tests/name_lock.py
 audit2	audit2 ok	python3 tests/audit2.py
 home_ux	home_ux ok	python3 tests/home_ux.py
 qlinks	qlinks ok	python3 tests/qlinks.py
+save_hang	save_hang ok	python3 tests/save_hang.py
 late	deep fails 0	node tests/late.js
 late_old	deep fails 0	env BV=2 node tests/late.js
 late_v3	deep fails 0	env BV=3 node tests/late.js
