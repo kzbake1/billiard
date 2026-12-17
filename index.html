@@ -1786,6 +1786,30 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-act]{-webkit-tap-hig
 .hrow .hl-r:has(.hl-wl){margin-top:12px!important}
 .hrow .hl-r:has(.hpr),.hrow .hl-r:has(.stA){flex:1 1 100%!important;margin-top:12px!important}
 }
+
+/* 17.12.2026: главный блок — светлый, компактный (вариант 2) */
+.hhero.hv2{background:#fff;border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;gap:48px;padding:32px 40px;border-radius:16px;margin-bottom:28px}
+.hv2 .hh-main{flex:1;min-width:0}
+.hv2 h1{color:var(--ink)!important;font-size:34px!important;font-weight:600!important;margin:0!important;letter-spacing:-.02em}
+.hv2 .hh-main>p{margin:6px 0 0!important;font-size:15px!important;color:var(--muted)!important}
+.hv2 .hf-in{margin-top:20px!important;max-width:640px!important}
+.hv2 .search{background-color:var(--bg)!important;border:1px solid var(--line)!important;height:48px!important}
+.hv2 .search:focus{border-color:var(--accent)!important;background-color:#fff!important}
+.hv2 .btn.white{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;height:48px!important}
+.hv2 #find-res{max-width:640px}
+.hv2 .hh-side{display:flex!important;flex-direction:column;gap:16px;position:static!important;width:360px!important;flex:none}
+.hv2 .hh-nums{display:flex!important;gap:32px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.hv2 .hh-side:not(:has(.hh-nx)) .hh-nums{padding-bottom:0;border-bottom:0}
+.hv2 .hh-nums>*{background:none!important;padding:0!important;border-radius:0;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:2px}
+.hv2 .hh-nums b{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--accent)}.hv2 .hh-nums span{font-size:13px;color:var(--muted)}
+.hv2 .hh-nums a:hover span{color:var(--accent)}
+.hv2 .hh-nx{flex:none;background:var(--accent-soft);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.hv2 .hh-nx em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:6px}
+.hv2 .hh-nx.lv em{color:var(--live-ink)}.hv2 .hh-nx.lv em i{width:7px;height:7px;border-radius:50%;background:var(--live)}
+.hv2 .hh-nx b{font-size:16px;font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.hv2 .hh-nx span{font-size:13px;color:var(--sub)}
+.hv2 .hh-nx:hover{background:#DCE7FF}
+@media(max-width:1000px){.hhero.hv2{flex-direction:column;align-items:stretch;gap:20px}.hv2 .hh-side{width:auto!important}.hv2 .hh-nums{justify-content:space-between}}
+@media(max-width:640px){.hhero.hv2{padding:22px 18px!important;border-radius:14px}.hv2 h1{font-size:24px!important}.hv2 .hh-main>p{font-size:13.5px!important}.hv2 .hf-in{margin-top:16px!important}.hv2 .search,.hv2 .btn.white{height:46px!important}.hv2 .hh-nums b{font-size:22px}.hv2 .hh-nums span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -2428,9 +2452,9 @@ function renderHome(){
   const nPl=new Set(all.filter(x=>x.b).flatMap(x=>(x.T.players||[]).map(p=>p.id))).size,nT=all.filter(x=>x.b&&!x.T.parent).length;
   const nx=live[0]?{T:live[0].T,l:'Идёт сейчас',lv:1}:soon[0]?{T:soon[0].T,l:'Ближайший турнир'}:null;
   const side=`<aside class="hh-side"><div class="hh-nums"><div><b>${nT}</b><span>${plW(nT,['турнир','турнира','турниров'])}</span></div><div><b>${nPl}</b><span>${plW(nPl,['игрок','игрока','игроков'])}</span></div><a href="#clubs"><b>${nClubs}</b><span>клуб${plural(nClubs)}</span></a></div>
-    ${nx?`<a class="hh-nx${nx.lv?' lv':''}" href="#t-${nx.T.id}"><em>${nx.lv?'<i></i>':''}${nx.l}</em><b>${esc(nx.T.title)}</b><span>${esc([nx.T.date?fdate(nx.T.date):'',club(nx.T.clubId).name].filter(Boolean).join(' · '))}</span></a>`:`<div class="hh-nx no"><em>Ближайший турнир</em><b>Пока не объявлен</b><span>Новые турниры клубов появятся здесь</span></div>`}</aside>`;
-  const hero=`<section class="hhero"><div class="hh-ey">kazbilliard · турнирная платформа</div><h1>Бильярдные турниры Казахстана</h1><p>Сетка, счёт и столы — онлайн. Найдите себя и узнайте свой следующий матч.</p>
-  <div class="hf-in"><input id="pq" class="search" type="search" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Игрок, турнир или клуб" value="${esc(UI.pq||'')}">${S.session?`<button class="btn white" data-act="newT">${IC.plus}Новый турнир</button>`:''}</div><div id="find-res"></div>${stats?`<div class="hh-st">${stats}</div>`:''}${side}</section>`;
+    ${nx?`<a class="hh-nx${nx.lv?' lv':''}" href="#t-${nx.T.id}"><em>${nx.lv?'<i></i>':''}${nx.l}</em><b>${esc(nx.T.title)}</b><span>${esc([nx.lv?'':(nx.T.date?fdate(nx.T.date):''),club(nx.T.clubId).name,nx.T.city||club(nx.T.clubId).city].filter(Boolean).join(nx.lv?', ':' · '))}</span></a>`:''}</aside>`;
+  const hero=`<section class="hhero hv2"><div class="hh-main"><h1>Бильярдные турниры Казахстана</h1><p>Сетка, счёт и столы — онлайн. Найдите себя и узнайте свой следующий матч.</p>
+  <div class="hf-in"><input id="pq" class="search" type="search" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Игрок, турнир или клуб" value="${esc(UI.pq||'')}">${S.session?`<button class="btn white" data-act="newT">${IC.plus}Новый турнир</button>`:''}</div><div id="find-res"></div></div>${side}</section>`;
   const join=`<section class="hjoin"><div><b>Проводите бильярдные турниры?</b><p>Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.</p></div><a class="btn blue" href="https://wa.me/77764308322" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a></section>`;
   const spons=`<section class="hsp"><p class="hsp-h">Спонсоры</p><div class="hsp-row"><img src="/sponsors/chimba.svg" alt="Chimba" loading="lazy"><img src="/sponsors/pro-billiards-kazakhstan.png" alt="Pro Billiards Kazakhstan" loading="lazy"></div></section>`;
   if(!all.length)return hero+rkBanner()+`<div class="empty">${S.session?'Турниров пока нет.<br><br><button class="btn blue big" data-act="newT">+ Создать первый турнир</button>':'Турниров пока нет. Они появятся здесь, когда клубы их создадут.'}</div>`+calHome()+(S.session?'':join)+spons;

@@ -11,6 +11,6 @@ with sync_playwright() as p:
       for(let i=0;i<80;i++){const mm=build(Q).all.find(x=>x.state==='ready');if(!mm)break;Q.results[mm.id]={a:mm.a.id,b:mm.b.id,sa:2,sb:0,done:true}}
       S.tournaments.length=0;S.tournaments.push(Q);render();const app=document.getElementById('app');
       const side=app.querySelector('.hh-side');const none=app.querySelector('.h-none');
-      return [build(Q).finished,!!(build(Q).stop||Q.stopAt),side&&side.innerText.includes('Пока не объявлен'),!!none,app.innerText.includes('вышли 4'),getComputedStyle(side).display]}""")
+      return [build(Q).finished,!!(build(Q).stop||Q.stopAt),side&&!side.querySelector('.hh-nx')&&!side.innerText.includes('Пока не объявлен'),!!none,app.innerText.includes('вышли 4'),getComputedStyle(side).display]}""")
     ok=r[0] and r[1] and r[2] and r[3] and r[4] and r[5]=='flex' and not errs
     print('home_ux','ok' if ok else 'FAIL '+str(r)+' '+str(errs))
