@@ -1764,6 +1764,28 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-act]{-webkit-tap-hig
 @media(hover:none){.hrow:active,.fc-r:active{background:#F4F6FA}}
 .pp-hero .pp-src{margin:2px 0 6px;font-size:12.5px;line-height:1.35;color:var(--muted)}
 .rp-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FAFBFC}.rp-box b{display:block;font-size:14px}.rp-box span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}@media(max-width:560px){.rp-box{flex-direction:column;align-items:stretch}}
+
+/* 17.12.2026: карточка турнира на телефоне — дата и участники сверху, крупное название, место с иконкой */
+.hl-pin{display:none}
+@media(max-width:760px){
+.hlist .hrow{display:flex!important;flex-wrap:wrap;align-items:center;gap:0!important;padding:16px!important}
+.hrow .hl-dt{order:0;flex:1 1 auto!important;flex-direction:row!important;align-items:baseline;gap:6px;margin:0!important}
+.hrow .hl-dt b{font-size:12.5px!important;font-weight:600!important;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.04em}
+.hrow .hl-dt span{font-size:12.5px;color:var(--muted);min-height:0}
+.hrow .hl-n{order:1;flex:0 0 auto!important;margin:0 0 0 auto!important;padding:0!important;min-width:0}
+.hrow .hl-n span{font-size:13px;color:var(--muted)}
+.hrow .hl-m{order:2;flex:1 1 100%!important;margin-top:8px}
+.hrow .hl-m b{font-size:17px;line-height:1.3}
+.hrow .hl-m>span{font-size:13px}
+.hrow .hl-pl{order:3;flex:1 1 100%!important;display:flex!important;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--muted);min-width:0}
+.hl-pin{display:inline-flex;flex:none;color:var(--muted)}.hl-pin svg{width:14px;height:14px}
+.hrow .hl-pl b{font-size:13px!important;font-weight:500!important;color:var(--sub)!important;flex:none}
+.hrow .hl-pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .hl-pl span:not(:empty)::before{content:'· '}
+.hrow .hl-r{order:4}
+.hrow .hl-r:has(.hl-wl){margin-top:12px!important}
+.hrow .hl-r:has(.hpr),.hrow .hl-r:has(.stA){flex:1 1 100%!important;margin-top:12px!important}
+}
 </style>
 </head>
 <body>
@@ -2475,7 +2497,7 @@ function mScoreH(T){const m=build(T).all[0];const r=m&&m.res;return r&&!r.tp?`<s
 function liveSince(T){const t=almatyToday();if(!T.date||T.date>=t||(T.dateEnd&&T.dateEnd!==T.date)||tStatus(T)!=='live')return null;
   const y=T.date.slice(0,4)===t.slice(0,4);const d=fdate(T.date);return{since:'с '+(y?d.replace(/ \d{4}$/,''):d),day:(dDiff(T.date,t)+1)+'-й день'}}
 function hRow(T,meta,right){const n=T.players.length;const wd=T.date?WD[new Date(T.date+'T00:00').getDay()]:'';const c=club(T.clubId);const ck=clubCtry({city:T.city||c.city})==='KG'?['kg','Кыргызстан']:['kz','Казахстан'];const fl=`<img class="h-fl" src="/flags/${ck[0]}.svg" alt="${ck[1]}" title="${ck[1]}" width="20" height="15">`;
-  return`<a class="hrow" href="#t-${T.id}">${(()=>{const ls=liveSince(T);return ls?`<div class="hl-dt"><b>${esc(ls.since)}</b></div>`:`<div class="hl-dt"><b>${T.date?esc(fdates(T)):'—'}</b><span>${esc([T.time,T.dateEnd&&T.dateEnd!==T.date?(Math.round((new Date(T.dateEnd)-new Date(T.date))/864e5)+1)+' дн.':wd].filter(Boolean).join(' · '))}</span></div>`})()}<div class="hl-m">${rTag(T)?`<div class="hl-tt"><b>${fl}${esc(T.title||'Без названия')}</b>${rTag(T)}</div>`:`<b>${fl}${esc(T.title||'Без названия')}</b>`}<span>${esc([T.match?'Встреча':'',T.discipline].filter(Boolean).join(' · '))}</span></div>${(()=>{const v=tVen(T),cy=T.city||c.city;return`<div class="hl-pl"><b>${esc((v&&v.name)||c.name||'—')}</b><span>${esc([cy,v&&v.id?(club(v.id).address||''):v?'':(c.address||'')].filter(Boolean).join(', '))}</span></div>`})()}<div class="hl-n">${T.match&&T.status!=='reg'?mScoreH(T):`<span title="Участники">${n}${IC.ppl}</span>`}</div><div class="hl-r">${right}</div></a>`}
+  return`<a class="hrow" href="#t-${T.id}">${(()=>{const ls=liveSince(T);return ls?`<div class="hl-dt"><b>${esc(ls.since)}</b></div>`:`<div class="hl-dt"><b>${T.date?esc(fdates(T)):'—'}</b><span>${esc([T.time,T.dateEnd&&T.dateEnd!==T.date?(Math.round((new Date(T.dateEnd)-new Date(T.date))/864e5)+1)+' дн.':wd].filter(Boolean).join(' · '))}</span></div>`})()}<div class="hl-m">${rTag(T)?`<div class="hl-tt"><b>${fl}${esc(T.title||'Без названия')}</b>${rTag(T)}</div>`:`<b>${fl}${esc(T.title||'Без названия')}</b>`}<span>${esc([T.match?'Встреча':'',T.discipline].filter(Boolean).join(' · '))}</span></div>${(()=>{const v=tVen(T),cy=T.city||c.city;return`<div class="hl-pl"><i class="hl-pin">${IC.pin}</i><b>${esc((v&&v.name)||c.name||'—')}</b><span>${esc([cy,v&&v.id?(club(v.id).address||''):v?'':(c.address||'')].filter(Boolean).join(', '))}</span></div>`})()}<div class="hl-n">${T.match&&T.status!=='reg'?mScoreH(T):`<span title="Участники">${n}${IC.ppl}</span>`}</div><div class="hl-r">${right}</div></a>`}
 function hLive(T,b){const c=club(T.clubId);const lv=b.liveN!=null?b.liveN:b.all.filter(m=>m.state==='live').length;
   return hRow(T,`${hCat(T)}${esc(c.name)} · ${esc(T.city)} · ${esc(tFmt(T,b))} · до ${raceW(T,T.raceTo)}`,`<em class="lv"><i></i>идёт</em>${lv?`<span>${lv} за столами</span>`:''}`)}
 const gisLink=c=>'https://2gis.kz/search/'+encodeURIComponent([c.city,c.address].filter(Boolean).join(' '));
