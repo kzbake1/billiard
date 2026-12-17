@@ -1816,6 +1816,22 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-act]{-webkit-tap-hig
 .hv2 .hh-nx{background:#fff;border:0;box-shadow:none}
 .hv2 .hh-nx:hover{background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.15)}
 .hv2 .hh-w{display:flex;align-items:center;gap:6px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}.hv2 .hh-w svg{width:14px;height:14px;color:var(--gold)}.hv2 .hh-w b{font-size:13px!important;font-weight:600;display:inline!important}
+
+/* 17.12.2026: чистка главной — подписи обычным регистром, меньше размеров и жирностей, отступы по шагу 4, спокойный блок «Проводите турниры?» */
+.hhead span{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:400!important;color:var(--muted)}
+.hsp-h{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:400!important}
+.hs .fc-nx{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600!important}
+.hv2 .hh-nx em{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600!important}
+.hlist{border-radius:12px!important}
+.hlist .hl-m b{font-size:15px!important;font-weight:600!important}.hlist .hl-m span{font-size:13px!important}
+.hlist .hl-dt b{font-size:15px!important}.hlist .hl-dt span{font-size:12px!important}
+.hlist .hl-pl b{font-size:15px!important}.hlist .hl-pl span{font-size:13px!important}
+.hlist .hl-r em{font-size:15px!important}.hlist .hl-wl{font-size:13px!important}.hlist .hl-n span{font-size:13px!important}
+.hl-q{font-style:normal;color:var(--muted)}
+.hs-more{margin-top:12px!important;padding:12px 20px!important;font-size:13px!important}
+.hjoin{background:#fff!important;border:1px solid var(--line);border-radius:12px!important;padding:24px!important}
+@media(min-width:761px){.hlist .hrow{padding-top:12px!important;padding-bottom:12px!important}.hlist.hd .hl-wl{display:none!important}}
+@media(max-width:760px){.hlist .hrow .hl-dt b{font-size:13px!important;text-transform:none!important;letter-spacing:0!important}.hlist .hl-pl b,.hlist .hl-pl span{font-size:13px!important}.hl-q{display:none}.hlist .hl-m b{font-size:17px!important}.hjoin{padding:20px!important}}
 </style>
 </head>
 <body>
@@ -2527,7 +2543,7 @@ function mScoreH(T){const m=build(T).all[0];const r=m&&m.res;return r&&!r.tp?`<s
 // долгий турнир (идёт не первый день, без даты окончания): «с 19 октября» вместо даты и дня недели
 function liveSince(T){const t=almatyToday();if(!T.date||T.date>=t||(T.dateEnd&&T.dateEnd!==T.date)||tStatus(T)!=='live')return null;
   const y=T.date.slice(0,4)===t.slice(0,4);const d=fdate(T.date);return{since:'с '+(y?d.replace(/ \d{4}$/,''):d),day:(dDiff(T.date,t)+1)+'-й день'}}
-function hRow(T,meta,right){const n=T.players.length;const wd=T.date?WD[new Date(T.date+'T00:00').getDay()]:'';const c=club(T.clubId);const ck=clubCtry({city:T.city||c.city})==='KG'?['kg','Кыргызстан']:['kz','Казахстан'];const fl=`<img class="h-fl" src="/flags/${ck[0]}.svg" alt="${ck[1]}" title="${ck[1]}" width="20" height="15">`;
+function hRow(T,meta,right){const n=T.players.length;const wd=T.date?WD[new Date(T.date+'T00:00').getDay()]:'';const c=club(T.clubId);const ck=clubCtry({city:T.city||c.city})==='KG'?['kg','Кыргызстан']:['kz','Казахстан'];const fl=ck[0]==='kz'?'':`<img class="h-fl" src="/flags/${ck[0]}.svg" alt="${ck[1]}" title="${ck[1]}" width="20" height="15">`;
   return`<a class="hrow" href="#t-${T.id}">${(()=>{const ls=liveSince(T);return ls?`<div class="hl-dt"><b>${esc(ls.since)}</b></div>`:`<div class="hl-dt"><b>${T.date?esc(fdates(T)):'—'}</b><span>${esc([T.time,T.dateEnd&&T.dateEnd!==T.date?(Math.round((new Date(T.dateEnd)-new Date(T.date))/864e5)+1)+' дн.':wd].filter(Boolean).join(' · '))}</span></div>`})()}<div class="hl-m">${rTag(T)?`<div class="hl-tt"><b>${fl}${esc(T.title||'Без названия')}</b>${rTag(T)}</div>`:`<b>${fl}${esc(T.title||'Без названия')}</b>`}<span>${esc([T.match?'Встреча':'',T.discipline].filter(Boolean).join(' · '))}</span></div>${(()=>{const v=tVen(T),cy=T.city||c.city;return`<div class="hl-pl"><i class="hl-pin">${IC.pin}</i><b>${esc((v&&v.name)||c.name||'—')}</b><span>${esc([cy,v&&v.id?(club(v.id).address||''):v?'':(c.address||'')].filter(Boolean).join(', '))}</span></div>`})()}<div class="hl-n">${T.match&&T.status!=='reg'?mScoreH(T):`<span title="Участники">${n}${IC.ppl}</span>`}</div><div class="hl-r">${right}</div></a>`}
 function hLive(T,b){const c=club(T.clubId);const lv=b.liveN!=null?b.liveN:b.all.filter(m=>m.state==='live').length;
   return hRow(T,`${hCat(T)}${esc(c.name)} · ${esc(T.city)} · ${esc(tFmt(T,b))} · до ${raceW(T,T.raceTo)}`,`<em class="lv"><i></i>идёт</em>${lv?`<span>${lv} за столами</span>`:''}`)}
@@ -2707,7 +2723,7 @@ function homeClubs(list){const cs=clubOrd(list||S.clubs.filter(c=>c.name&&!isOrg
 function hSoon(T){const c=club(T.clubId);
   const ph=T.orgPhone||c.phone;return`<div class="hrow-o">`+hRow(T,'',``)+`<div class="hl-bt"><a class="btn sm ghost" href="#t-${T.id}">Подробнее</a></div></div>`}
 function hDone(T,b){const c=club(T.clubId);const w=b.places&&b.places[0]&&b.places[0].ids[0];
-  return hRow(T,`${hCat(T)}${esc(c.name)} · ${esc(T.city)} · ${esc(T.discipline)}`,(b.stop||T.stopAt)?`<span class="hl-wl">отбор</span><em>вышли ${(T.stopAt||'')||(typeof stQuals==='function'?stQuals(T).length:'')}</em>`:w?`<span class="hl-wl">${IC.trophy||''}победитель</span><em>${esc(pname(T,P(w)))}${vfS(T,P(w))}</em>`:'')}
+  return hRow(T,`${hCat(T)}${esc(c.name)} · ${esc(T.city)} · ${esc(T.discipline)}`,(b.stop||T.stopAt)?`<span class="hl-wl">отбор</span><em><i class="hl-q">отбор · </i>вышли ${(T.stopAt||'')||(typeof stQuals==='function'?stQuals(T).length:'')}</em>`:w?`<span class="hl-wl">${IC.trophy||''}победитель</span><em>${esc(pname(T,P(w)))}${vfS(T,P(w))}</em>`:'')}
 function renderFind(){const el=document.getElementById('find-res');if(!el)return;const q=(UI.pq||'').trim().toLowerCase();
   if(q.length<2){el.innerHTML='';return}
   const out=[];
