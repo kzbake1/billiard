@@ -1673,10 +1673,12 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 .hhero h1{font-size:38px;margin:10px 0 0;letter-spacing:-.025em}.hhero h1 br{display:none}.hhero>p{font-size:14.5px;margin:8px 0 0;color:#D5E3FF}
 .hhero .hf-in{margin-top:22px;max-width:680px;gap:8px}.hhero .search{height:48px;font-size:15px;border-radius:12px}.hhero .btn.white{height:48px;font-size:14px;padding:0 18px;border-radius:12px}
 .hhero #find-res,.hhero .fr,.hhero .fr-no{max-width:680px}
-.res-grid.two{display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:900px){.res-grid.two{grid-template-columns:1fr}}
+.res-grid.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:900px){.res-grid.two{grid-template-columns:1fr}}
 .res-q .rq-b{padding:14px 0;border-top:1px solid var(--line,#E6E9EF);display:flex;flex-direction:column;gap:6px}.res-q .rq-b:first-of-type{border-top:0;padding-top:4px}
 .rq-h{display:flex;flex-direction:column;gap:2px}.rq-t{font-weight:600;font-size:16px;color:var(--ink);text-decoration:none}.rq-t:hover{color:var(--accent)}.rq-h .muted{font-size:13px}
-.rq-w{font-size:14px;line-height:1.5}.rq-w .pl-lk{color:var(--ink)}.rq-go{font-size:13.5px;align-self:flex-start}
+.res-grid.two .res-panel{max-width:none!important}
+.rq-w{font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 14px}.rq-p{display:inline-flex;align-items:center;gap:6px}.rq-pl{font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;background:#F1F3F7;color:var(--muted)}.rq-pl.top{background:#FFF4D6;color:#8A5A00}
+.pl-q{margin-left:8px;font-size:12px;font-weight:500;color:var(--muted)}.rq-w .pl-lk{color:var(--ink)}.rq-go{font-size:13.5px;align-self:flex-start}
 .hh-st{margin-top:18px;font-size:13px;gap:6px 22px;color:#D5E3FF}
 .hh-side{display:none}
 @media(min-width:1180px){.hh-side{display:flex;flex-direction:column;gap:10px;position:absolute;right:28px;top:28px;bottom:28px;width:min(380px,31%)}.hhero .hh-st{display:none}
@@ -2801,6 +2803,10 @@ function tQualsOf(T){if(!T||T.stopAt||T.status==='reg'||!(T.players||[]).length)
   return S.tournaments.filter(q=>q!==T&&!q.deleted&&q.clubId===T.clubId&&q.stopAt&&isPub(q)&&(q.date||'')<=d&&(q.date||'')>=dShift(d,-3)).map(q=>{const qs=stQuals(q);const n=qs.filter(p=>ids.has(p.id)).length;return{q,n,all:qs.length}}).filter(x=>x.all&&x.n*2>=x.all).sort((a,b)=>(a.q.date||'').localeCompare(b.q.date||'')||a.q.title.localeCompare(b.q.title))}
 function tFinalOf(Q){if(!Q||!Q.stopAt)return null;const qs=stQuals(Q);if(!qs.length)return null;const d=Q.date||'';
   return S.tournaments.find(f=>f!==Q&&!f.deleted&&f.clubId===Q.clubId&&!f.stopAt&&isPub(f)&&(f.date||'')>=d&&(f.date||'')<=dShift(d,3)&&qs.filter(p=>(f.players||[]).some(x=>x.id===p.id)).length*2>=qs.length)||null}
+function qShort(qs){const cl=(club((qs[0]||{q:{}}).q.clubId)||{}).name||'';const stop=new Set(['турнир','отбор',...cl.toLowerCase().split(/\s+/)]);
+  const ws=qs.map(x=>x.q.title.replace(/[()«»"]/g,' ').split(/[\s,·—]+/).filter(Boolean));
+  const com=ws.length>1?new Set(ws[0].map(w=>w.toLowerCase()).filter(w=>ws.every(a=>a.some(v=>v.toLowerCase()===w)))):new Set();
+  return ws.map((a,i)=>{const r=a.filter(w=>!com.has(w.toLowerCase())&&!stop.has(w.toLowerCase())).join(' ')||qs[i].q.title;return r.length>18?r.slice(0,17)+'…':r})}
 function qLinksLi(T){const f=tFinalOf(T);return f?`<li>${IC.trophy}<span>Финал: <a class="th-cl" href="#t-${f.id}">${esc(f.title)}</a></span></li>`:''}
 function stQuals(t){const b=build(t);if(!b.stop||!b.finished)return[];return(b.q||[...b.up,...b.low]).filter(s=>s.t==='p').map(s=>t.players.find(p=>p.id===s.id)).filter(Boolean)}
 function qLeft(t){const b=build(t);if(!b.stop||b.finished)return[];return b.all.filter(m=>m.state!=='done'&&m.state!=='bye').map(m=>m.no)}
@@ -3201,10 +3207,12 @@ function renderResult(T,b){
     return`<div class="empty">Итоговые места появятся после финала.<br>Сыграно матчей: ${done} из ${tot}</div>`;
   }
   const cbar=isOwner(T)?(T.closed?`<div class="cbar done">${IC.lock||''}<span><b>Турнир закрыт</b> — итоги окончательные, правки отключены.</span><button class="lnk" data-act="reopenT">Открыть для правок</button></div>`:`<div class="cbar"><span><b>Все матчи сыграны.</b> Проверьте итоги и закройте турнир — после этого результаты нельзя будет случайно изменить.</span><button class="btn blue sm" data-act="closeAsk">Закрыть турнир</button></div>`):'';
-  const qs=tQualsOf(T);const qPan=qs.length?`<div class="panel res-q"><div class="ph"><h3>Отборы</h3><span class="muted" style="font-size:13px">откуда пришли игроки</span></div>${qs.map(x=>{const q=x.q,ids=new Set(T.players.map(p=>p.id));const ws=stQuals(q).filter(p=>ids.has(p.id));
+  const qs=tQualsOf(T);const qsh=qShort(qs);const plOf={},plN={},qOf={};b.places.forEach(pl=>pl.ids.forEach(id=>{plOf[id]=pl.from===pl.to?String(pl.from):pl.from+'–'+pl.to;plN[id]=pl.from}));
+  qs.forEach((x,i)=>stQuals(x.q).forEach(p=>{if(!qOf[p.id])qOf[p.id]=qsh[i]}));
+  const qPan=qs.length?`<div class="panel res-q"><div class="ph"><h3>Отборы</h3><span class="muted" style="font-size:13px">откуда пришли игроки</span></div>${qs.map(x=>{const q=x.q,ids=new Set(T.players.map(p=>p.id));const ws=stQuals(q).filter(p=>ids.has(p.id)).sort((a,c)=>(plN[a.id]||99)-(plN[c.id]||99));
     return`<div class="rq-b"><div class="rq-h"><a class="rq-t" href="#t-${q.id}">${esc(q.title)}</a><span class="muted">${esc([q.date?fdate(q.date):'',(q.players||[]).length+' '+plW((q.players||[]).length,['игрок','игрока','игроков'])].filter(Boolean).join(' · '))}</span></div>
-      <div class="rq-w"><span class="muted">вышли:</span> ${ws.map(p=>`<a class="pl-lk" href="#p-${p.id}">${esc(surname(fio(p)))}</a>`).join(', ')}</div><a class="lnk rq-go" href="#t-${q.id}">Сетка отбора →</a></div>`}).join('')}</div>`:'';
-  return`${cbar}<div class="res-grid${qPan?' two':''}"><div class="panel res-panel" style="max-width:720px"><div class="ph"><h3>Итоговые места</h3></div>${isOwner(T)?`<div class="res-act"><button class="btn blue res-share" data-act="shareRes">${IC.share||''}Поделиться</button><div class="ptools"><button data-act="printPlaces">${IC.print}Печать</button><button data-act="xlsT">${IC.xls}Excel</button></div></div>`:''}<ul class="places">${b.places.filter(p=>p.from<=8).map(p=>`<li><span class="pl${p.from<=3?' top':''}">${p.from===p.to?p.from:p.from+'–'+p.to}</span><span class="pn">${p.ids.map(id=>`<a class="pl-lk" href="#p-${id}">${esc(pname(T,P(id)))}</a>`).join('')}${p.label?`<span class="muted">${p.label}</span>`:''}</span></li>`).join('')}</ul></div>${qPan}</div>`;
+      <div class="rq-w">${ws.map(p=>`<span class="rq-p"><a class="pl-lk" href="#p-${p.id}">${esc(surname(fio(p)))}</a>${plOf[p.id]?`<b class="rq-pl${plN[p.id]<=3?' top':''}">${plOf[p.id]}</b>`:''}</span>`).join('')}</div><a class="lnk rq-go" href="#t-${q.id}">Сетка отбора →</a></div>`}).join('')}</div>`:'';
+  return`${cbar}<div class="res-grid${qPan?' two':''}"><div class="panel res-panel" style="max-width:720px"><div class="ph"><h3>Итоговые места</h3></div>${isOwner(T)?`<div class="res-act"><button class="btn blue res-share" data-act="shareRes">${IC.share||''}Поделиться</button><div class="ptools"><button data-act="printPlaces">${IC.print}Печать</button><button data-act="xlsT">${IC.xls}Excel</button></div></div>`:''}<ul class="places">${b.places.filter(p=>p.from<=8).map(p=>`<li><span class="pl${p.from<=3?' top':''}">${p.from===p.to?p.from:p.from+'–'+p.to}</span><span class="pn">${p.ids.map(id=>`<a class="pl-lk" href="#p-${id}">${esc(pname(T,P(id)))}${qPan&&qOf[id]?`<small class="pl-q">${esc(qOf[id])}</small>`:''}</a>`).join('')}${p.label?`<span class="muted">${p.label}</span>`:''}</span></li>`).join('')}</ul></div>${qPan}</div>`;
 }
 
 /* ============ cabinet ============ */
