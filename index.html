@@ -2782,9 +2782,9 @@ function renderFind(){const el=document.getElementById('find-res');if(!el)return
   const cHtml=cs.length?`<div class="fr-h">Клубы</div>${cs.map(c=>{const n=S.tournaments.filter(t=>inList(t)&&t.clubId===c.id).length;return`<a class="fr-i sh" href="#c-${c.id}"><div><b>${esc(c.name)}</b><span>${esc([c.city,c.address].filter(Boolean).join(', '))}</span></div><em>${n?n+' турнир'+plural(n):'клуб'}</em></a>`}).join('')}`:'';
   const tl={live:['live','Идёт'],reg:['ok','Скоро'],done:['','Завершён']};
   const tHtml=ts.length?`<div class="fr-h">Турниры</div>${ts.map(T=>{const st=tStatus(T);return`<a class="fr-i sh" href="#t-${T.id}"><div><b>${esc(T.title)}</b><span>${esc(club(T.clubId).name)} · ${esc(T.city||'')} · ${esc(fdates(T))}</span></div><em class="${tl[st][0]}">${tl[st][1]}</em></a>`}).join('')}`:'';
-  // 18.12.2026: один игрок — одна строка (раньше была строка на каждый его турнир). Идёт/ждёт игру — ведём в турнир, иначе — на страницу игрока со всеми турнирами
-  const byP=new Map();out.forEach(r=>{const g=byP.get(r.p.id);if(g)g.n++;else byP.set(r.p.id,{r,n:1})});const grp=[...byP.values()];
-  const pHtml=grp.length?`${ts.length||cs.length?'<div class="fr-h">Игроки</div>':''}${grp.slice(0,8).map(({r,n})=>{const act=r.rank<=3,pg=/^[a-z0-9]+$/.test(r.p.id);return`<a class="fr-i" href="#${act||!pg?'t-'+r.T.id:'p-'+r.p.id}"><div><b>${esc(fio(r.p))}</b><span>${act||n===1?esc(r.T.title)+' · '+esc(club(r.T.clubId).name)+(n>1?' · ещё '+(n-1)+' турнир'+plural(n-1):''):n+' турнир'+plural(n)+' · последний: '+esc(r.T.title)}</span></div><em class="${r.tag}">${esc(r.txt)}</em></a>`}).join('')}`:'';
+  // 18.12.2026: в поиске игрок — одна строка с именем, нажатие открывает карточку игрока
+  const byP=new Map();out.forEach(r=>{if(!byP.has(r.p.id))byP.set(r.p.id,r)});const grp=[...byP.values()];
+  const pHtml=grp.length?`${ts.length||cs.length?'<div class="fr-h">Игроки</div>':''}${grp.slice(0,8).map(r=>`<a class="fr-i" href="#${/^[a-z0-9]+$/.test(r.p.id)?'p-'+r.p.id:'t-'+r.T.id}"><div><b>${esc(fio(r.p))}</b></div></a>`).join('')}`:'';
   el.innerHTML=cs.length||ts.length||out.length?`<div class="fr">${cHtml}${tHtml}${pHtml}</div>`:'<div class="fr-no">Ничего не найдено</div>'}
 function tCard(T){
   const st=tStatus(T);const c=club(T.clubId);const [y,mo,d]=(T.date||'--').split('-');
