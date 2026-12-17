@@ -69,6 +69,8 @@ SCREENS = [
  ('aplayers', 'admin', ["location.hash='#admin/players'"]),
 ]
 VIEWS = [('d', {'width': 1280, 'height': 900}, 1, False), ('m', {'width': 393, 'height': 852}, 2, True)]
+VW = [a[7:] for a in sys.argv[1:] if a.startswith('--view=')]  # all.sh: --view=d / --view=m параллельно
+if VW: VIEWS = [v for v in VIEWS if v[0] in VW]
 
 def diff(a, b):
     A, B = Image.open(a).convert('RGB'), Image.open(b).convert('RGB')
@@ -78,7 +80,9 @@ def diff(a, b):
     if not bb: return 0.0, None
     return sum(1 for v in d.getdata() if v) / (A.size[0] * A.size[1]), bb
 
-os.makedirs(BASE, exist_ok=True); shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT, exist_ok=True)
+os.makedirs(BASE, exist_ok=True)
+if not ONLY and not VW: shutil.rmtree(OUT, ignore_errors=True)  # частичный прогон (all.sh гонит половины параллельно) — папку не чистим
+os.makedirs(OUT, exist_ok=True)
 bad, made, errs = [], [], []
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--font-render-hinting=none', '--disable-lcd-text'],
