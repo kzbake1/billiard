@@ -19,20 +19,20 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F7F7F7;--card:#fff;--ink:#111111;--muted:#6E6E6E;--sub:#4D4D4D;--line:#E4E4E4;--line2:#D0D0D0;--soft:#F0F0F0;--accent:#1667FF;--accent-ink:#0F4FD9;--accent-soft:#E6EEFF;--live:#D93A26;--live-ink:#C4321F;--live-soft:#FDECEA;--ok:#0B7A47;--ok-soft:#E3F3EA;--gold:#8A6100;--gold-bg:#FFF4D6;--board:#0B1220;--board-line:#1E2A3D;--blue-tint:#C9DAFF}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',Inter,system-ui,sans-serif;font-size:15px;line-height:1.45}
 body{min-height:100vh;display:flex;flex-direction:column}body>main{flex:1 0 auto;width:100%;box-sizing:border-box}body>footer{width:100%;box-sizing:border-box;padding-top:20px!important}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
-.osw{font-family:Inter,sans-serif;text-transform:uppercase}
+.osw{font-family:'IBM Plex Sans',Inter,sans-serif;text-transform:uppercase}
 header.top{background:#ECECEC;border-bottom:1px solid var(--line)}
 .top-in{max-width:none;margin:0 auto;display:flex;align-items:center;gap:32px;padding:16px 20px}
-.logo{font-family:Inter,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{font-family:'IBM Plex Sans',Inter,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo svg{width:34px;height:34px;flex:none;display:block}.logo span{display:flex;flex-direction:column}.logo b{font-weight:700;font-size:21px;letter-spacing:-.03em;line-height:1}
-.logo small{font-family:Inter,sans-serif;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:0;line-height:1;margin-top:2px;padding-left:1px;white-space:nowrap}
+.logo small{font-family:'IBM Plex Sans',Inter,sans-serif;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:0;line-height:1;margin-top:2px;padding-left:1px;white-space:nowrap}
 @media(max-width:640px){.logo{gap:8px}.logo svg{width:26px;height:26px}.logo b{font-size:19px}}
 nav.main{display:flex;gap:26px;align-items:center;margin-left:auto}
 nav.main a{text-decoration:none;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
@@ -43,11 +43,11 @@ nav.main a.cta{background:var(--accent);color:#fff;padding:10px 18px;border-radi
 .tick-in{max-width:none;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .tick-live{background:var(--live);color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;padding:5px 12px;border-radius:10px}
 .tick{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px;background:var(--bg);text-decoration:none}
-.tick b{color:var(--muted);font-weight:600}.tick .s{font-family:Inter,sans-serif;font-weight:700;font-size:16px;color:var(--accent)}
+.tick b{color:var(--muted);font-weight:600}.tick .s{font-family:'IBM Plex Sans',Inter,sans-serif;font-weight:700;font-size:16px;color:var(--accent)}
 main{max-width:none;margin:0 auto;padding:24px 20px 80px}
-h1{font-family:Inter,sans-serif;font-size:52px;line-height:1.05;margin:0 0 10px;font-weight:500;letter-spacing:-.03em}
-h2{font-family:Inter,sans-serif;font-size:26px;margin:0 0 14px;font-weight:500;letter-spacing:-.02em}
-h3{font-family:Inter,sans-serif;font-size:17px;margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
+h1{font-family:'IBM Plex Sans',Inter,sans-serif;font-size:52px;line-height:1.05;margin:0 0 10px;font-weight:500;letter-spacing:-.03em}
+h2{font-family:'IBM Plex Sans',Inter,sans-serif;font-size:26px;margin:0 0 14px;font-weight:500;letter-spacing:-.02em}
+h3{font-family:'IBM Plex Sans',Inter,sans-serif;font-size:17px;margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
 .muted{color:var(--muted)}
 .btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .btn:hover{opacity:.88}
@@ -99,7 +99,7 @@ h3{font-family:Inter,sans-serif;font-size:17px;margin:0 0 10px;font-weight:600;l
 .lm .lt{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
 .lm .lt em{font-style:normal;color:var(--live-ink)}
 .lm .lg{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;font-weight:600}
-.lm .lg b{font-family:Inter,sans-serif;font-size:21px}
+.lm .lg b{font-family:'IBM Plex Sans',Inter,sans-serif;font-size:21px}
 .search{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;min-width:280px;outline:none}
 .search:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
@@ -180,7 +180,7 @@ body.gonly>header,body.gonly>#ticker,body.gonly>footer{display:none}body.gonly>m
 .bracket{display:flex;gap:28px;overflow-x:auto;padding:4px 4px 18px}
 .round{display:flex;flex-direction:column;flex:0 0 212px}
 .round-title small{display:block;margin-top:3px;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:#6E6E6E;white-space:nowrap}
-.round-title{font-family:Inter,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.round-title{font-family:'IBM Plex Sans',Inter,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
 .round-body{flex:1;display:flex;flex-direction:column}
 .pair{flex:1;display:flex;flex-direction:column;position:relative}
 .slot{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;padding:18px 0}
@@ -230,7 +230,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .final-box .mw{margin-top:22px}
 .m .seed{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
 .m .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:400}
-.m .sc{font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;text-align:right;font-variant-numeric:tabular-nums}
+.m .sc{font-family:'IBM Plex Sans',Inter,sans-serif;font-weight:600;font-size:14.5px;text-align:right;font-variant-numeric:tabular-nums}
 .m .win .sc{color:var(--ok)}.m .lose .sc{color:var(--live-ink)}
 .m .tbd .n{color:#6E6E6E;font-style:italic}
 .m.s-live{border-color:var(--live);background:#FDECEA}
@@ -266,7 +266,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
 .mr .no{font-size:11px;color:var(--muted);font-weight:700}
 .mr .a{text-align:right}.mr .b{text-align:left}
 .mr .a,.mr .b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mr .s{text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.mr .s{text-align:center;font-family:'IBM Plex Sans',Inter,sans-serif;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .mr .w{font-weight:700}
 .mr.s-live{border-color:var(--live)}
 .mr.s-live .s{color:var(--live-ink)}
@@ -298,7 +298,7 @@ input:focus::placeholder,textarea:focus::placeholder{color:transparent}
 .places{list-style:none;padding:0;margin:0}
 .places li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
 .places li:last-child{border-bottom:0}
-.places .pl{flex:none;min-width:44px;height:32px;padding:0 8px;border-radius:8px;background:var(--bg);color:var(--muted);font-family:Inter,sans-serif;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.places .pl{flex:none;min-width:44px;height:32px;padding:0 8px;border-radius:8px;background:var(--bg);color:var(--muted);font-family:'IBM Plex Sans',Inter,sans-serif;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
 .places .pl.top{background:var(--gold-bg);color:var(--gold)}
 .places .pn{display:flex;flex-direction:column;gap:2px;font-weight:600;min-width:0}
 .places .pn .muted{font-weight:400;font-size:13px}
@@ -312,7 +312,7 @@ input:focus::placeholder,textarea:focus::placeholder{color:transparent}
 .dlg-h h3{margin:0}
 .score{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center;margin-bottom:10px}
 .score .nm{font-weight:700}
-.score input{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;font-family:Inter,sans-serif;font-size:24px;font-weight:700;width:100%}
+.score input{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;font-family:'IBM Plex Sans',Inter,sans-serif;font-size:24px;font-weight:700;width:100%}
 .dlg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .err{color:var(--live-ink);font-size:13px;font-weight:600;min-height:18px}
 .err:not(:empty){margin-top:12px}
@@ -333,10 +333,10 @@ input:focus::placeholder,textarea:focus::placeholder{color:transparent}
 .ptab.free .felt{background:#fff;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .ptab.busy{cursor:pointer;border-color:var(--live);box-shadow:0 0 0 1px var(--live)}
 .tblx{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-size:13px;min-height:100px}
-.tblx b{font-family:Inter,sans-serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.tblx b{font-family:'IBM Plex Sans',Inter,sans-serif;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
 .tblx.busy{border-color:var(--live);background:var(--live-soft)}.tblx.busy b{color:var(--live-ink)}.tblx[data-act]{cursor:pointer}
-.tblx em{font-style:normal;margin-top:auto;padding-top:4px;font-family:Inter,sans-serif;font-weight:700;font-size:17px}
-.tblx em small{font-family:Inter,sans-serif;font-weight:500;font-size:11px;color:var(--muted)}
+.tblx em{font-style:normal;margin-top:auto;padding-top:4px;font-family:'IBM Plex Sans',Inter,sans-serif;font-weight:700;font-size:17px}
+.tblx em small{font-family:'IBM Plex Sans',Inter,sans-serif;font-weight:500;font-size:11px;color:var(--muted)}
 .clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:26px}
 .club{display:flex;justify-content:space-between;align-items:center;gap:10px}
 footer{max-width:none;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -403,7 +403,7 @@ footer button{border:0;background:none;color:var(--muted);text-decoration:underl
 #printbox{display:none}@media print{body.pp>*:not(#printbox){display:none!important}body.pp #printbox{display:block}}
 body.sbd{background:#0B1220}body.sbd>main{padding:0!important}
 html.obs,body.obs{background:transparent!important;min-height:0}body.obs>main{padding:0!important}body.obs #toast{display:none}
-.ob{position:fixed;inset:0;font-size:calc(100vw / 120);font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden;pointer-events:none}
+.ob{position:fixed;inset:0;font-size:calc(100vw / 120);font-family:'IBM Plex Sans',Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden;pointer-events:none}
 .ob-lg{position:absolute;top:3.5em;right:4em;height:3em;width:auto}
 .ob-w{position:absolute;left:50%;bottom:6em;transform:translateX(-50%);width:82.5em}
 .ob-c{border-radius:.75em;overflow:hidden;box-shadow:0 .75em 2.5em rgba(17,17,17,.14)}
@@ -1832,11 +1832,38 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-act]{-webkit-tap-hig
 .hjoin{background:#fff!important;border:1px solid var(--line);border-radius:12px!important;padding:24px!important}
 @media(min-width:761px){.hlist .hrow{padding-top:12px!important;padding-bottom:12px!important}.hlist.hd .hl-wl{display:none!important}}
 @media(max-width:760px){.hlist .hrow .hl-dt b{font-size:13px!important;text-transform:none!important;letter-spacing:0!important}.hlist .hl-pl b,.hlist .hl-pl span{font-size:13px!important}.hl-q{display:none}.hlist .hl-m b{font-size:17px!important}.hjoin{padding:20px!important}}
+
+/* 17.12.2026: «вариант 3» — белая закреплённая шапка с разделами, главная на голубом фоне, шрифт IBM Plex Sans */
+.top{background:#fff!important;border-bottom:1px solid var(--line)!important;position:sticky;top:0;z-index:60}
+.hnav{display:none}
+@media(min-width:761px){#ptabs{display:none!important}.hnav{display:flex;gap:4px;margin:0 auto}.hnav a{padding:8px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--sub);text-decoration:none;white-space:nowrap}.hnav a:hover{color:var(--ink)}.hnav a.on{color:var(--accent-ink);background:var(--accent-soft)}
+ .top-in{max-width:1120px!important;padding:0 20px!important;min-height:64px;gap:16px!important}.top #nav{margin-left:0}.top:has(.hnav:empty) #nav{margin-left:auto}
+ .top .lg-f{display:none!important}.top .lg-s{display:block!important;height:32px;width:auto}}
+@media(max-width:760px){.top{border-bottom:0!important}#ptabs{background:#fff!important;border-bottom:1px solid var(--line)!important}}
+body.hm3{background:linear-gradient(180deg,#CFE0FF 0,#E3EDFF 280px,#F1F5FF 520px,#F7F7F7 720px) no-repeat #F7F7F7}
+body.hm3 #app{padding-top:0!important}
+.hhero.k3{background:none!important;border:0!important;border-radius:0!important;color:var(--ink);display:block!important;text-align:center;padding:72px 20px 152px!important;margin:0!important}
+.hhero.k3 .k3-st{margin:0 0 20px!important;font-size:13px!important;color:var(--sub)!important}.k3-st b{color:var(--accent-ink);font-weight:600}.k3-st i{font-style:normal;margin:0 10px;color:#9DB4E8}.k3-st a{color:inherit;text-decoration:none}.k3-st a:hover{color:var(--accent-ink)}
+.hhero.k3 .k3-h{margin:0 auto!important;max-width:820px;font-size:60px!important;line-height:1.05;font-weight:500!important;letter-spacing:-.03em;color:var(--ink)!important}
+.hhero.k3 .k3-p{margin:16px auto 0!important;max-width:520px;font-size:16px!important;line-height:24px;color:var(--sub)!important}
+.k3-fw{margin:28px auto 0;max-width:600px;text-align:left}.hhero.k3 .k3-f{margin:0!important;max-width:none!important;display:flex;gap:8px}
+.hhero.k3 .k3-in{flex:1;height:48px!important;border-radius:12px!important;border:1px solid var(--blue-tint)!important;background-color:#fff!important;font-size:15px!important}
+.hhero.k3 .k3-b{height:48px!important;padding:0 20px!important;border-radius:12px!important;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.hhero.k3 #find-res{max-width:none!important}
+body.hm3 .hlist{border:0!important;box-shadow:0 1px 2px rgba(16,40,90,.05),0 10px 28px rgba(16,40,90,.07)}
+body.hm3 .hhead{background:#fff!important}body.hm3 .hlist>.hhead+*{border-top:1px solid #E1E9FA!important}
+.hlist .hl-pl span{font-weight:300!important}
+@media(min-width:761px){.k3~*{max-width:1120px;margin-left:auto!important;margin-right:auto!important}.k3+.hs,.k3+.hcols{margin-top:-104px;position:relative}
+ body.hm3 .hlist.hd .hrow,body.hm3 .hlist.hd .hhead{grid-template-columns:172px minmax(0,1.6fr) minmax(0,1fr) 90px 190px!important;padding-right:20px!important}
+ body.hm3 .hlist:not(.hd) .hrow-o .hrow{grid-template-columns:172px minmax(0,1.6fr) minmax(0,1fr) 90px 200px!important}body.hm3 .hlist:not(.hd) .hhead.bt{grid-template-columns:172px minmax(0,1.6fr) minmax(0,1fr) 90px 200px 150px!important}}
+.hlist .hl-r em.lv{font-size:12px!important}
+@media(max-width:760px){.hhero.k3{padding:32px 4px 28px!important}.hhero.k3 .k3-h{font-size:32px!important}.hhero.k3 .k3-p{font-size:14px!important;line-height:20px}.hhero.k3 .k3-f{flex-direction:column}.hhero.k3 .k3-b{justify-content:center}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <a class="logo" href="#home"><img class="lg-f" src="/logo.svg" alt="kazbilliard — турнирная платформа" width="167" height="40"><img class="lg-s" src="/logo-short.svg" alt="kazbilliard" width="117" height="28"></a>
+  <div class="hnav" id="hnav"></div>
   <nav class="main" id="nav"></nav>
 </div></header>
 <nav id="ptabs" class="ptabs" aria-label="Разделы"></nav>
@@ -2374,11 +2401,12 @@ function render(){if(BOOTING)return;RENDER_N++;syncPath();setTimeout(()=>{tabsIn
   const h=location.hash.slice(1)||'home';setMeta(h);
   const nav=document.getElementById('nav');
   const me=S.session?club(S.session):null;
-  nav.innerHTML=`${me?`<div class="acc-w"><button class="acc" data-act="accMenu" aria-expanded="${UI.acc?'true':'false'}"><i class="${me.logo?'im':''}">${avHTML(me)}</i><span class="acc-t">${esc(me.name)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${UI.acc?`<div class="acc-dd"><a href="#cabinet" data-act="accGo" data-to="">Профиль клуба</a><button class="r" data-act="logout">Выйти</button></div>`:''}</div>`:`<a href="${S.admin?'#admin':'#cabinet'}" class="cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg><span>${S.admin?'Админ<span class="lg">истратор</span>':'Вход<span class="lg"> для клубов</span>'}</span></a>`}`;
+  nav.innerHTML=`${me?`<div class="acc-w"><button class="acc" data-act="accMenu" aria-expanded="${UI.acc?'true':'false'}"><i class="${me.logo?'im':''}">${avHTML(me)}</i><span class="acc-t">${esc(me.name)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${UI.acc?`<div class="acc-dd"><a href="#cabinet" data-act="accGo" data-to="">Профиль клуба</a><button class="r" data-act="logout">Выйти</button></div>`:''}</div>`:`<a href="${S.admin?'#admin':'#cabinet'}" class="cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg><span>${S.admin?'Админ<span class="lg">истратор</span>':'Вход'}</span></a>`}`;
   if(ADM){nav.innerHTML='';const lg=document.querySelector('a.logo');if(lg)lg.setAttribute('href','#admin')}
   renderTicker(false);
   {const pt=document.getElementById('ptabs');const cur=(h===''||h==='home')?'home':h;const on=!ADM&&['home','rating','clubs','coaches','calendar'].includes(cur);
-   pt.innerHTML=on?`<div class="ptabs-in">${[['home','Турниры'],['clubs','Клубы'],['coaches','Тренеры'],['rating','Рейтинг'],['calendar','Календарь ФБС']].map(([k,t])=>`<a href="#${k}" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''}>${t}</a>`).join('')}</div>`:'';pt.style.display=on?'':'none';if(on){const w=pt.querySelector('.ptabs-in'),a=pt.querySelector('a.on');if(w&&a){w.scrollTop=0;w.scrollLeft=Math.max(0,a.offsetLeft+a.offsetWidth-w.clientWidth+16)}}}
+   const TB=[['home','Турниры'],['clubs','Клубы'],['coaches','Тренеры'],['rating','Рейтинг'],['calendar','Календарь ФБС']].map(([k,t])=>`<a href="#${k}" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''}>${t}</a>`).join('');
+   pt.innerHTML=on?`<div class="ptabs-in">${TB}</div>`:'';{const hn=document.getElementById('hnav');if(hn)hn.innerHTML=ADM?'':TB}document.body.classList.toggle('hm3',cur==='home'&&!ADM);pt.style.display=on?'':'none';if(on){const w=pt.querySelector('.ptabs-in'),a=pt.querySelector('a.on');if(w&&a){w.scrollTop=0;w.scrollLeft=Math.max(0,a.offsetLeft+a.offsetWidth-w.clientWidth+16)}}}
   const app=document.getElementById('app');
   document.body.classList.remove('gonly','sbd','ctb','obs','admv');document.documentElement.classList.remove('obs');
   if(h.startsWith('tablo-')){app.innerHTML=renderObs(h.slice(6));setTimeout(fitObs,0);return}
@@ -2476,16 +2504,16 @@ function renderHome(){
   const nx=live[0]?{T:live[0].T,l:'Идёт сейчас',lv:1}:soon[0]?{T:soon[0].T,l:'Ближайший турнир'}:lastF?{T:lastF.T,l:'Последний турнир',w:lastF.b.places[0].ids[0]}:null;
   const side=`<aside class="hh-side"><div class="hh-nums"><div><b>${nT}</b><span>${plW(nT,['турнир','турнира','турниров'])}</span></div><div><b>${nPl}</b><span>${plW(nPl,['игрок','игрока','игроков'])}</span></div><a href="#clubs"><b>${nClubs}</b><span>клуб${plural(nClubs)}</span></a></div>
     ${nx?`<a class="hh-nx${nx.lv?' lv':''}" href="#t-${nx.T.id}"><em>${nx.lv?'<i></i>':''}${nx.l}</em><b>${esc(nx.T.title)}</b><span>${esc([nx.lv?'':(nx.T.date?fdate(nx.T.date):''),club(nx.T.clubId).name,nx.T.city||club(nx.T.clubId).city].filter(Boolean).join(nx.lv?', ':' · '))}</span>${nx.w?`<span class="hh-w">${IC.trophy||''}Победитель — <b>${esc(pname(nx.T,P(nx.w)))}</b></span>`:''}</a>`:''}</aside>`;
-  const hero=`<section class="hhero hv2"><div class="hh-main"><h1>Бильярдные турниры Казахстана</h1><p>Сетка, счёт и столы — онлайн. Найдите себя и узнайте свой следующий матч.</p>
-  <div class="hf-in"><input id="pq" class="search" type="search" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Игрок, турнир или клуб" value="${esc(UI.pq||'')}">${S.session?`<button class="btn white" data-act="newT">${IC.plus}Новый турнир</button>`:''}</div><div id="find-res"></div></div>${side}</section>`;
+  const hero=`<section class="hhero k3"><p class="k3-st"><span><b>${nT}</b> ${plW(nT,['турнир','турнира','турниров'])}</span><i>·</i><span><b>${nPl}</b> ${plW(nPl,['игрок','игрока','игроков'])}</span><i>·</i><a href="#clubs"><b>${nClubs}</b> клуб${plural(nClubs)}</a></p><h1 class="k3-h">Бильярдные турниры Казахстана</h1><p class="k3-p">Сетка, счёт и столы — онлайн. Найдите себя и узнайте свой следующий матч</p>
+  <div class="k3-fw"><div class="hf-in k3-f"><input id="pq" class="search k3-in" type="search" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Игрок, турнир или клуб" value="${esc(UI.pq||'')}">${S.session?`<button class="btn blue k3-b" data-act="newT">${IC.plus}Новый турнир</button>`:`<a class="btn blue k3-b" href="#clubs">Все клубы</a>`}</div><div id="find-res"></div></div></section>`;
   const join=`<section class="hjoin"><div><b>Проводите бильярдные турниры?</b><p>Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.</p></div><a class="btn blue" href="https://wa.me/77764308322" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a></section>`;
   const spons=`<section class="hsp"><p class="hsp-h">Спонсоры</p><div class="hsp-row"><img src="/sponsors/chimba.svg" alt="Chimba" loading="lazy"><img src="/sponsors/pro-billiards-kazakhstan.png" alt="Pro Billiards Kazakhstan" loading="lazy"></div></section>`;
-  if(!all.length)return hero+rkBanner()+`<div class="empty">${S.session?'Турниров пока нет.<br><br><button class="btn blue big" data-act="newT">+ Создать первый турнир</button>':'Турниров пока нет. Они появятся здесь, когда клубы их создадут.'}</div>`+calHome()+(S.session?'':join)+spons;
+  if(!all.length)return hero+rkBanner()+`<div class="empty">${S.session?'Турниров пока нет.<br><br><button class="btn blue big" data-act="newT">+ Создать первый турнир</button>':'Турниров пока нет. Они появятся здесь, когда клубы их создадут.'}</div>`+(S.session?'':join)+spons;
   const cols=[soon.length?sec('Скоро',soon.length,`<div class="hlist">${hHead('',1)}${soon.map(x=>hSoon(x.T)).join('')}</div>`):'',
     done.length?sec('Завершённые','',`<div class="hlist hd">${hHead('Победитель',0)}${dn.map(x=>hDone(x.T,x.b)).join('')}</div>${done.length>10?`<button class="btn ghost hs-more" data-act="homeMore">${more?'Свернуть':'Показать все · '+done.length}</button>`:''}`):''].filter(Boolean);
   const none=false&&!live.length&&!soon.length?`<div class="h-none"><b>Сейчас турниров нет</b><span>Идущих и объявленных турниров пока нет — когда клубы их создадут, они появятся здесь.</span></div>`:'';
   return hero+(live.length?sec('Сейчас идут',live.length,`<div class="hlist">${hHead('Статус',1)}${live.map(x=>hLiveRow(x.T,x.b)).join('')}</div>`):'')+none+
-    (cols.length?`<div class="hcols${cols.length===1?' one':''}">${cols.join('')}</div>`:'')+rkBanner()+calHome()+(S.session?'':join)+spons;
+    (cols.length?`<div class="hcols${cols.length===1?' one':''}">${cols.join('')}</div>`:'')+rkBanner()+(S.session?'':join)+spons;
 }
 const RK_IMG=/^(https:\/\/dhsrklircobualygdacz\.supabase\.co\/storage\/v1\/object\/public\/ad-image\/|\/ads\/)[A-Za-z0-9\/_.?=-]+$/;
 function rkLinkOk(l){return /^https:\/\/[^\s"'<>]+$/.test(l||'')}
@@ -3261,7 +3289,7 @@ function renderJudges(T){const own=isOwner(T);const J=T.judges||[];
   return`<div class="${own?'two':''}"><div class="panel" style="max-width:820px"><h3>Судейская бригада</h3>${list}</div>
   ${own?`<div class="panel"><h3>Добавить судью</h3><div class="field"><label>Имя и фамилия</label><input id="j-name"></div><div class="field"><label>Роль</label><select id="j-role">${Object.keys(JR).map(k=>`<option value="${k}">${JR[k][0]}</option>`).join('')}</select></div><button class="btn blue" data-act="addJ">+ Добавить</button><div class="err" id="j-err"></div></div>`:''}</div>`}
 function listHTML(T){const c=club(T.clubId);const L=[...T.players].sort((a,b)=>(a.no||1e9)-(b.no||1e9));
-  return`<div style="font-family:Inter,Arial,sans-serif;color:#111;padding:20px"><img src="logo.svg" alt="kazbilliard" style="height:34px;display:block;margin-bottom:22px"><div style="font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.08em">Список участников</div><div style="font-size:20px;font-weight:700;margin:4px 0 2px">${esc(T.title)}</div><div style="font-size:13px;color:#444;margin-bottom:14px">${esc(c.name||'')} · ${esc(T.discipline)} · ${fdates(T)}</div>
+  return`<div style="font-family:'IBM Plex Sans',Inter,Arial,sans-serif;color:#111;padding:20px"><img src="logo.svg" alt="kazbilliard" style="height:34px;display:block;margin-bottom:22px"><div style="font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.08em">Список участников</div><div style="font-size:20px;font-weight:700;margin:4px 0 2px">${esc(T.title)}</div><div style="font-size:13px;color:#444;margin-bottom:14px">${esc(c.name||'')} · ${esc(T.discipline)} · ${fdates(T)}</div>
   ${T.pair?`<table style="width:100%;border-collapse:collapse;font-size:13px"><tr>${['№','Пара','Город','Клуб'].map(h=>`<th style="text-align:left;border-bottom:2px solid #111;padding:6px 4px">${h}</th>`).join('')}</tr>${L.map((p,i)=>`<tr>${[T.drawn?(p.no||''):i+1,pairFull(p),p.city,p.club].map(v=>`<td style="border-bottom:1px solid #ccc;padding:6px 4px">${esc(String(v||''))}</td>`).join('')}</tr>`).join('')}</table></div>`:''}${T.pair?'':`<table style="width:100%;border-collapse:collapse;font-size:13px"><tr>${['№','Имя, фамилия','Пол','Г.р.','Страна','Город','Клуб','Звание'].map(h=>`<th style="text-align:left;border-bottom:2px solid #111;padding:6px 4px">${h}</th>`).join('')}</tr>
   ${L.map((p,i)=>`<tr>${[T.drawn?(p.no||''):i+1,fio(p),p.sex,byear(p),p.country,p.city,p.club,p.rank].map(v=>`<td style="border-bottom:1px solid #ccc;padding:6px 4px">${esc(String(v||''))}</td>`).join('')}</tr>`).join('')}</table></div>`}`}
 function withExcel(cb){if(window.ExcelJS)return cb();toast('Готовлю файл…');const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';sc.integrity='sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz';sc.crossOrigin='anonymous';sc.onload=cb;sc.onerror=()=>toast('Не удалось загрузить модуль Excel');document.head.appendChild(sc)}
@@ -4193,7 +4221,7 @@ function protoHTML(T,m){const r=m.res||{};const c=tc(T);const fo0=foT(T,m);let s
   const sign=(t,n)=>`<td style="width:33%;padding-right:32px;vertical-align:top"><div style="border-top:1px solid #111;padding-top:7px;font-size:10px;color:#6E6E6E">${t}</div><div style="margin-top:3px;font-size:13px;min-height:16px">${n||''}</div></td>`;
   const now=new Date();const stamp2=now.toLocaleDateString('ru-RU')+' '+hhmm(+now);
   const title=[stg,mNo(T,m)].filter(Boolean).join(' · ');
-  return`<div style="font-family:Inter,Arial,sans-serif;color:#111;max-width:666px;margin:0 auto;padding:8px 0">
+  return`<div style="font-family:'IBM Plex Sans',Inter,Arial,sans-serif;color:#111;max-width:666px;margin:0 auto;padding:8px 0">
   <table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle"><img src="logo.svg" alt="kazbilliard" style="height:30px;display:block"></td><td style="text-align:right;vertical-align:middle"><div style="${lab}">Протокол встречи</div><div style="font-size:12px;color:#4D4D4D;margin-top:3px">${fdate(T.date)}</div></td></tr></table>
   <div style="margin-top:44px;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1">${esc(title)}</div>
   <div style="margin-top:10px;font-size:16px;font-weight:500">${esc([T.title,T.discipline].filter(Boolean).join(' · '))}</div>
@@ -4755,7 +4783,7 @@ const A={
     const rows=b.places.map(p=>p.ids.map(id=>{const x=ST[id]||{pl:0,w:0,l:0,ff:0,fa:0},pp=P(id),pl=T.players.find(q=>q.id===id)||{},d=x.ff-x.fa;
       return`<tr><td style="${td};font-weight:700;width:52px">${p.from===p.to?p.from:p.from+'–'+p.to}</td><td style="${td};font-weight:600">${esc(pname(T,pp))}${vfS(T,pp)}</td><td style="${td};color:#555">${esc(pl.city||'')}</td><td style="${tc}">${x.pl}</td><td style="${tc};font-weight:700">${x.w}</td><td style="${tc}">${x.l}</td><td style="${tc}">${x.ff}:${x.fa}</td><td style="${tc}">${d>0?'+':''}${d}</td></tr>`}).join('')).join('');
     const grp=false&&(T.format==='rr'||T.format==='gp')&&b.groups?b.groups.map(g=>`<div style="margin-top:22px;break-inside:avoid"><div style="font-size:13px;font-weight:700;margin-bottom:8px">Шахматка${b.groups.length>1?' · '+esc(g.name):''}</div>${crossHTML(T,g)}</div>`).join(''):'';
-    box.innerHTML=`<div style="font-family:Inter,Arial,sans-serif;color:#111;padding:20px"><img src="/logo.svg" alt="kazbilliard" style="height:30px;display:block;margin-bottom:20px">
+    box.innerHTML=`<div style="font-family:'IBM Plex Sans',Inter,Arial,sans-serif;color:#111;padding:20px"><img src="/logo.svg" alt="kazbilliard" style="height:30px;display:block;margin-bottom:20px">
     <div style="font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.08em">Итоговый протокол</div><div style="font-size:22px;font-weight:700;margin:4px 0 12px">${esc(T.title)}</div>
     <table style="border-collapse:collapse;font-size:12.5px;margin-bottom:18px">${info.map(([k,v])=>`<tr><td style="color:#666;padding:2px 18px 2px 0">${k}</td><td style="padding:2px 0;font-weight:500">${esc(v)}</td></tr>`).join('')}</table>
     <table style="width:100%;border-collapse:collapse"><thead><tr><th style="${th}">Место</th><th style="${th}">Игрок</th><th style="${th}">Город</th><th style="${thc}">И</th><th style="${thc}">В</th><th style="${thc}">П</th><th style="${thc}">Партии</th><th style="${thc}">±</th></tr></thead><tbody>${rows}</tbody></table>

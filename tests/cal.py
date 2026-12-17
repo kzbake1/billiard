@@ -27,7 +27,7 @@ with sync_playwright() as p:
         pg.click('[data-act=calF][data-v=""]');pg.click('[data-act=calD][data-v=Heyball]');pg.wait_for_timeout(200);ck(pg.locator('#app .fc-r').count()==1,nm+' filter heyball')
         pg.click('[data-act=calD][data-v=Heyball]');pg.wait_for_timeout(200)
         pg.evaluate("location.hash='#home'");pg.wait_for_timeout(500)
-        ck('Календарь ФБС РК' in pg.inner_text('#app') and pg.locator('#app .fc-r').count()==1,nm+' home block')
+        ck('Календарь ФБС РК' not in pg.inner_text('#app') and pg.locator('#app .fc-r').count()==0,nm+' no home block')  # 17.12.2026: календарь с главной убран
         if nm=='pc':
             pg.evaluate("(async()=>{await sb.auth.signInWithPassword({email:'admin@x.kz',password:'12345678'});await loadSession();location.hash='#admin/calendar'})()");pg.wait_for_timeout(900)
             ck(pg.locator('.ev-l .fc-r').count()==5,'adm list')
