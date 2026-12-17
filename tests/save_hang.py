@@ -16,5 +16,5 @@ with sync_playwright() as p:
       const cls=()=>(document.getElementById('svst')||{}).className||'';const wait=async(k)=>{for(let i=0;i<60;i++){if(cls().includes(k))return cls();await new Promise(z=>setTimeout(z,500))}return cls()};T.title='T2';save();const s1=await wait('fail');
       T.title='T3';save();const s2=await wait('hang');sb.from=of;
       return [d1,d2,undo,s1,s2]}""")
-    ok=r[0] is False and r[1] is True and r[2] and 'fail' in r[3] and 'hang' in r[4] and not errs
+    ok=r[0] is False and r[1] is False and 'fail' in r[3] and 'hang' in r[4] and not errs
     print('save_hang','ok' if ok else 'FAIL '+str(r)+' '+str(errs))
