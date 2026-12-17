@@ -2388,7 +2388,7 @@ function renderHome(){
   const kzToday=new Date(Date.now()+5*36e5).toISOString().slice(0,10);
   const soon=all.filter(x=>x.T.status==='reg'&&!(x.T.date&&(x.T.dateEnd||x.T.date)<kzToday)).sort((x,y)=>(x.T.date||'').localeCompare(y.T.date||''));
   const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
-  const more=UI.homeMore;const dn=more?done:done.slice(0,4);
+  const more=UI.homeMore;const dn=more?done:done.slice(0,10);/* 17.12.2026: на главной 10 завершённых */
   const nClubs=S.clubs.filter(c=>c.name&&!isOrg(c)&&!testHidden(c.id)).length;
   const sec=(t,n,body,extra='')=>`<section class="hs"><div class="hs-h"><h2>${t}</h2>${n?`<span>${n}</span>`:''}${extra}</div>${body}</section>`;
   const stats=[live.length?`<span><b>${live.length}</b> ${live.length===1?'идёт сейчас':'идут сейчас'}</span>`:'',soon.length?`<span><b>${soon.length}</b> скоро</span>`:'',nClubs?`<a class="hh-cl" href="#clubs"><b>${nClubs}</b> клуб${plural(nClubs)}</a>`:''].join('');
@@ -2403,7 +2403,7 @@ function renderHome(){
   const spons=`<section class="hsp"><p class="hsp-h">Спонсоры</p><div class="hsp-row"><img src="/sponsors/chimba.svg" alt="Chimba" loading="lazy"><img src="/sponsors/pro-billiards-kazakhstan.png" alt="Pro Billiards Kazakhstan" loading="lazy"></div></section>`;
   if(!all.length)return hero+rkBanner()+`<div class="empty">${S.session?'Турниров пока нет.<br><br><button class="btn blue big" data-act="newT">+ Создать первый турнир</button>':'Турниров пока нет. Они появятся здесь, когда клубы их создадут.'}</div>`+calHome()+(S.session?'':join)+spons;
   const cols=[soon.length?sec('Скоро',soon.length,`<div class="hlist">${hHead('',1)}${soon.map(x=>hSoon(x.T)).join('')}</div>`):'',
-    done.length?sec('Завершённые','',`<div class="hlist hd">${hHead('Победитель',0)}${dn.map(x=>hDone(x.T,x.b)).join('')}</div>${done.length>4?`<button class="btn ghost hs-more" data-act="homeMore">${more?'Свернуть':'Показать все · '+done.length}</button>`:''}`):''].filter(Boolean);
+    done.length?sec('Завершённые','',`<div class="hlist hd">${hHead('Победитель',0)}${dn.map(x=>hDone(x.T,x.b)).join('')}</div>${done.length>10?`<button class="btn ghost hs-more" data-act="homeMore">${more?'Свернуть':'Показать все · '+done.length}</button>`:''}`):''].filter(Boolean);
   const none=!live.length&&!soon.length?`<div class="h-none"><b>Сейчас турниров нет</b><span>Идущих и объявленных турниров пока нет — когда клубы их создадут, они появятся здесь.</span></div>`:'';
   return hero+(live.length?sec('Сейчас идут',live.length,`<div class="hlist">${hHead('Статус',1)}${live.map(x=>hLiveRow(x.T,x.b)).join('')}</div>`):'')+none+
     (cols.length?`<div class="hcols${cols.length===1?' one':''}">${cols.join('')}</div>`:'')+rkBanner()+calHome()+(S.session?'':join)+spons;
