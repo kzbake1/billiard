@@ -1810,6 +1810,12 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-act]{-webkit-tap-hig
 .hv2 .hh-nx:hover{background:#DCE7FF}
 @media(max-width:1000px){.hhero.hv2{flex-direction:column;align-items:stretch;gap:20px}.hv2 .hh-side{width:auto!important}.hv2 .hh-nums{justify-content:space-between}}
 @media(max-width:640px){.hhero.hv2{padding:22px 18px!important;border-radius:14px}.hv2 h1{font-size:24px!important}.hv2 .hh-main>p{font-size:13.5px!important}.hv2 .hf-in{margin-top:16px!important}.hv2 .search,.hv2 .btn.white{height:46px!important}.hv2 .hh-nums b{font-size:22px}.hv2 .hh-nums span{font-size:12px}}
+
+.hhero.hv2{background:linear-gradient(135deg,#FFFFFF 0%,#FFFFFF 45%,#EEF3FF 100%)}
+@media(min-width:1001px){.hv2 .hh-side{width:380px!important}}
+.hv2 .hh-nx{background:#fff;border:1px solid #D6E2FF;box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.hv2 .hh-nx:hover{background:#fff;border-color:var(--accent)}
+.hv2 .hh-w{display:flex;align-items:center;gap:6px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}.hv2 .hh-w svg{width:14px;height:14px;color:var(--gold)}.hv2 .hh-w b{font-size:13px!important;font-weight:600;display:inline!important}
 </style>
 </head>
 <body>
@@ -2450,9 +2456,10 @@ function renderHome(){
   const stats=[live.length?`<span><b>${live.length}</b> ${live.length===1?'идёт сейчас':'идут сейчас'}</span>`:'',soon.length?`<span><b>${soon.length}</b> скоро</span>`:'',nClubs?`<a class="hh-cl" href="#clubs"><b>${nClubs}</b> клуб${plural(nClubs)}</a>`:''].join('');
   // 16.12.2026: справа в синем блоке — цифры платформы и ближайший/идущий турнир (было пустое место)
   const nPl=new Set(all.filter(x=>x.b).flatMap(x=>(x.T.players||[]).map(p=>p.id))).size,nT=all.filter(x=>x.b&&!x.T.parent).length;
-  const nx=live[0]?{T:live[0].T,l:'Идёт сейчас',lv:1}:soon[0]?{T:soon[0].T,l:'Ближайший турнир'}:null;
+  const lastF=done.find(x=>!x.T.parent&&!(x.b.stop||x.T.stopAt)&&x.b.places&&x.b.places[0])||null;
+  const nx=live[0]?{T:live[0].T,l:'Идёт сейчас',lv:1}:soon[0]?{T:soon[0].T,l:'Ближайший турнир'}:lastF?{T:lastF.T,l:'Последний турнир',w:lastF.b.places[0].ids[0]}:null;
   const side=`<aside class="hh-side"><div class="hh-nums"><div><b>${nT}</b><span>${plW(nT,['турнир','турнира','турниров'])}</span></div><div><b>${nPl}</b><span>${plW(nPl,['игрок','игрока','игроков'])}</span></div><a href="#clubs"><b>${nClubs}</b><span>клуб${plural(nClubs)}</span></a></div>
-    ${nx?`<a class="hh-nx${nx.lv?' lv':''}" href="#t-${nx.T.id}"><em>${nx.lv?'<i></i>':''}${nx.l}</em><b>${esc(nx.T.title)}</b><span>${esc([nx.lv?'':(nx.T.date?fdate(nx.T.date):''),club(nx.T.clubId).name,nx.T.city||club(nx.T.clubId).city].filter(Boolean).join(nx.lv?', ':' · '))}</span></a>`:''}</aside>`;
+    ${nx?`<a class="hh-nx${nx.lv?' lv':''}" href="#t-${nx.T.id}"><em>${nx.lv?'<i></i>':''}${nx.l}</em><b>${esc(nx.T.title)}</b><span>${esc([nx.lv?'':(nx.T.date?fdate(nx.T.date):''),club(nx.T.clubId).name,nx.T.city||club(nx.T.clubId).city].filter(Boolean).join(nx.lv?', ':' · '))}</span>${nx.w?`<span class="hh-w">${IC.trophy||''}Победитель — <b>${esc(pname(nx.T,P(nx.w)))}</b></span>`:''}</a>`:''}</aside>`;
   const hero=`<section class="hhero hv2"><div class="hh-main"><h1>Бильярдные турниры Казахстана</h1><p>Сетка, счёт и столы — онлайн. Найдите себя и узнайте свой следующий матч.</p>
   <div class="hf-in"><input id="pq" class="search" type="search" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Игрок, турнир или клуб" value="${esc(UI.pq||'')}">${S.session?`<button class="btn white" data-act="newT">${IC.plus}Новый турнир</button>`:''}</div><div id="find-res"></div></div>${side}</section>`;
   const join=`<section class="hjoin"><div><b>Проводите бильярдные турниры?</b><p>Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.</p></div><a class="btn blue" href="https://wa.me/77764308322" target="_blank" rel="noopener">${IC.wa}Написать в WhatsApp</a></section>`;
@@ -2460,7 +2467,7 @@ function renderHome(){
   if(!all.length)return hero+rkBanner()+`<div class="empty">${S.session?'Турниров пока нет.<br><br><button class="btn blue big" data-act="newT">+ Создать первый турнир</button>':'Турниров пока нет. Они появятся здесь, когда клубы их создадут.'}</div>`+calHome()+(S.session?'':join)+spons;
   const cols=[soon.length?sec('Скоро',soon.length,`<div class="hlist">${hHead('',1)}${soon.map(x=>hSoon(x.T)).join('')}</div>`):'',
     done.length?sec('Завершённые','',`<div class="hlist hd">${hHead('Победитель',0)}${dn.map(x=>hDone(x.T,x.b)).join('')}</div>${done.length>10?`<button class="btn ghost hs-more" data-act="homeMore">${more?'Свернуть':'Показать все · '+done.length}</button>`:''}`):''].filter(Boolean);
-  const none=!live.length&&!soon.length?`<div class="h-none"><b>Сейчас турниров нет</b><span>Идущих и объявленных турниров пока нет — когда клубы их создадут, они появятся здесь.</span></div>`:'';
+  const none=false&&!live.length&&!soon.length?`<div class="h-none"><b>Сейчас турниров нет</b><span>Идущих и объявленных турниров пока нет — когда клубы их создадут, они появятся здесь.</span></div>`:'';
   return hero+(live.length?sec('Сейчас идут',live.length,`<div class="hlist">${hHead('Статус',1)}${live.map(x=>hLiveRow(x.T,x.b)).join('')}</div>`):'')+none+
     (cols.length?`<div class="hcols${cols.length===1?' one':''}">${cols.join('')}</div>`:'')+rkBanner()+calHome()+(S.session?'':join)+spons;
 }
