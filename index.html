@@ -1677,7 +1677,7 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 .res-q .rq-b{padding:14px 0;border-top:1px solid var(--line,#E6E9EF);display:flex;flex-direction:column;gap:6px}.res-q .rq-b:first-of-type{border-top:0;padding-top:4px}
 .rq-h{display:flex;flex-direction:column;gap:2px}.rq-t{font-weight:600;font-size:16px;color:var(--ink);text-decoration:none}.rq-t:hover{color:var(--accent)}.rq-h .muted{font-size:13px}
 .res-grid.two .res-panel{max-width:none!important}
-.rq-w{font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 14px}.rq-p{display:inline-flex;align-items:center;gap:6px}.rq-pl{font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;background:#F1F3F7;color:var(--muted)}.rq-pl.top{background:#FFF4D6;color:#8A5A00}
+.rq-w{font-size:14px;line-height:1.5}.rq-p{display:inline-flex;align-items:center;gap:6px}.rq-pl{font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;background:#F1F3F7;color:var(--muted)}.rq-pl.top{background:#FFF4D6;color:#8A5A00}
 .pl-q{margin-left:8px;font-size:12px;font-weight:500;color:var(--muted)}.rq-w .pl-lk{color:var(--ink)}.rq-go{font-size:13.5px;align-self:flex-start}
 .hh-st{margin-top:18px;font-size:13px;gap:6px 22px;color:#D5E3FF}
 .hh-side{display:none}
@@ -3211,7 +3211,7 @@ function renderResult(T,b){
   qs.forEach((x,i)=>stQuals(x.q).forEach(p=>{if(!qOf[p.id])qOf[p.id]=qsh[i]}));
   const qPan=qs.length?`<div class="panel res-q"><div class="ph"><h3>Отборы</h3><span class="muted" style="font-size:13px">откуда пришли игроки</span></div>${qs.map(x=>{const q=x.q,ids=new Set(T.players.map(p=>p.id));const ws=stQuals(q).filter(p=>ids.has(p.id)).sort((a,c)=>(plN[a.id]||99)-(plN[c.id]||99));
     return`<div class="rq-b"><div class="rq-h"><a class="rq-t" href="#t-${q.id}">${esc(q.title)}</a><span class="muted">${esc([q.date?fdate(q.date):'',(q.players||[]).length+' '+plW((q.players||[]).length,['игрок','игрока','игроков'])].filter(Boolean).join(' · '))}</span></div>
-      <div class="rq-w">${ws.map(p=>`<span class="rq-p"><a class="pl-lk" href="#p-${p.id}">${esc(surname(fio(p)))}</a>${plOf[p.id]?`<b class="rq-pl${plN[p.id]<=3?' top':''}">${plOf[p.id]}</b>`:''}</span>`).join('')}</div><a class="lnk rq-go" href="#t-${q.id}">Сетка отбора →</a></div>`}).join('')}</div>`:'';
+      <div class="rq-w"><span class="muted">вышли:</span> ${ws.map(p=>`<a class="pl-lk" href="#p-${p.id}">${esc(surname(fio(p)))}</a>`).join(', ')}</div><a class="lnk rq-go" href="#t-${q.id}">Сетка отбора →</a></div>`}).join('')}</div>`:'';
   return`${cbar}<div class="res-grid${qPan?' two':''}"><div class="panel res-panel" style="max-width:720px"><div class="ph"><h3>Итоговые места</h3></div>${isOwner(T)?`<div class="res-act"><button class="btn blue res-share" data-act="shareRes">${IC.share||''}Поделиться</button><div class="ptools"><button data-act="printPlaces">${IC.print}Печать</button><button data-act="xlsT">${IC.xls}Excel</button></div></div>`:''}<ul class="places">${b.places.filter(p=>p.from<=8).map(p=>`<li><span class="pl${p.from<=3?' top':''}">${p.from===p.to?p.from:p.from+'–'+p.to}</span><span class="pn">${p.ids.map(id=>`<a class="pl-lk" href="#p-${id}">${esc(pname(T,P(id)))}${qPan&&qOf[id]?`<small class="pl-q">${esc(qOf[id])}</small>`:''}</a>`).join('')}${p.label?`<span class="muted">${p.label}</span>`:''}</span></li>`).join('')}</ul></div>${qPan}</div>`;
 }
 
