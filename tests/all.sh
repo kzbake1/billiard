@@ -18,6 +18,7 @@ EXPECT="org ok" chk org python3 tests/org.py
 EXPECT="sync_fin ok" chk sync_fin python3 tests/sync_fin.py
 EXPECT="name_lock ok" chk name_lock python3 tests/name_lock.py
 EXPECT="audit2 ok" chk audit2 python3 tests/audit2.py
+EXPECT="home_ux ok" chk home_ux python3 tests/home_ux.py
 EXPECT="deep fails 0" chk late node tests/late.js
 EXPECT="deep fails 0" chk late_old env BV=2 node tests/late.js
 EXPECT="deep fails 0" chk late_v3 env BV=3 node tests/late.js
