@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(200)
     R['orgpage']=pg.evaluate("()=>{location.hash='#c-c-1';render();const t=document.getElementById('app').innerText.toLowerCase();return [t.includes('организатор турниров'),t.includes('кубок астаны')]}")
     pg.wait_for_timeout(200)
-    R['hero']=pg.evaluate("()=>{const T=S.tournaments.find(t=>t.title==='Кубок Pro Billiards');location.hash='#t-'+T.id;render();const t=document.querySelector('.th-info').innerText;return [t.includes('Клуб Шымкент'),t.includes('Организатор'),t.includes('Шымкент')]}")
+    R['hero']=pg.evaluate("()=>{const T=S.tournaments.find(t=>t.title==='Кубок Pro Billiards');location.hash='#t-'+T.id;render();const t=document.querySelector('.tb-g .z-meta').innerText;return [t.includes('Клуб Шымкент'),t.includes('Организатор'),t.includes('Шымкент')]}")
     pg.wait_for_timeout(300)
     pg.screenshot(path='/tmp/org_hero.png')
     R['tablesTab']=pg.evaluate("()=>{UI.tab[CUR.T.id]='tables';render();return document.querySelectorAll('.tcard').length}")

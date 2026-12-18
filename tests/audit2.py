@@ -16,9 +16,9 @@ with sync_playwright() as p:
     cid=pg.evaluate("()=>S.clubs[0].id")
     go('#c-'+cid);t=pg.evaluate("()=>document.getElementById('app').innerText")
     R['clubGone']='Не состоялись' in t and 'Прошлый несостоявшийся' in t
-    go('#t-rf');R['tBack']=pg.evaluate("()=>[document.querySelector('.th-top .back').getAttribute('href'),document.querySelector('.th-top .back').innerText.trim()]")
+    go('#t-rf');R['tBack']=pg.evaluate("()=>[document.querySelector('.tb-top .z-bk').getAttribute('href'),document.querySelector('.tb-top .z-bk').innerText.trim()]")
     go('#p-u1');t=pg.evaluate("()=>document.getElementById('app').innerText");R['pPage']=['Ближайшие турниры' in t,'Будущий кубок' in t,'не найден' in t]
-    R['pBack']=pg.evaluate("()=>document.querySelector('.back').getAttribute('href')")
-    go('#home');go('#t-rf');R['tBackHome']=pg.evaluate("()=>document.querySelector('.th-top .back').getAttribute('href')")
+    R['pBack']=pg.evaluate("()=>document.querySelector('.z-bk').getAttribute('href')")
+    go('#home');go('#t-rf');R['tBackHome']=pg.evaluate("()=>document.querySelector('.tb-top .z-bk').getAttribute('href')")
     ok=(not R['cardsPast'] and R['clubGone'] and R['tBack'][0]=='#c-'+cid and R['pPage']==[True,True,False] and R['pBack']=='#t-rf' and R['tBackHome']=='#home' and not errs)
     print('audit2','ok' if ok else 'FAIL',R,errs)

@@ -76,14 +76,14 @@ def run(mobile):
         ok(pg.evaluate("build(CUR.T).finished"), 'турнир не доигран за %d матчей' % n)
         step[0] = 'итоги'
         pg.evaluate("UI.tab[CUR.T.id]='result';render();scrollTo(0,0)"); W(500)
-        ok(pg.locator('.res-share').count() == 1, 'нет кнопки «Поделиться»')
+        ok(pg.locator('[data-act=shareRes]').count() == 1, 'нет кнопки «Поделиться»')
         ok(pg.evaluate("build(CUR.T).places[0].ids.length===1"), 'нет победителя')
         pg.evaluate("HTMLCanvasElement.prototype.toBlob=function(cb){window.__img=this.toDataURL();cb(new Blob(['x']))};navigator.canShare=()=>true;navigator.share=()=>Promise.resolve()")
-        pg.click('.res-share'); W(1500); ok(pg.evaluate("!!window.__img&&window.__img.length>5000"), 'картинка итогов не собралась')
+        pg.click('[data-act=shareRes]'); W(1500); ok(pg.evaluate("!!window.__img&&window.__img.length>5000"), 'картинка итогов не собралась')
         step[0] = 'профиль победителя'
         wid = pg.evaluate("build(CUR.T).places[0].ids[0]"); tid = pg.evaluate("CUR.T.id")
         pg.evaluate("CUR.T.pub=true;render()"); pg.evaluate("id=>{location.hash='#p-'+id}", wid); W(700)
-        ok(pg.locator('.pp-hero h1').count() == 1, 'профиль победителя не открылся')
+        ok(pg.locator('.z-ph h1').count() == 1, 'профиль победителя не открылся')
         step[0] = 'закрыть турнир'
         pg.evaluate("id=>{location.hash='#t-'+id}", tid); W(700); pg.evaluate("UI.tab[CUR.T.id]='result';render();scrollTo(0,0)"); W(300)
         if pg.locator('[data-act=closeAsk]').count():
