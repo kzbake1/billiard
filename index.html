@@ -2283,7 +2283,10 @@ button.au-lk{width:100%;border:0;background:none;cursor:pointer}
 .rs-l a:hover,.rs-q a:hover{color:var(--blue-i)}
 .sh-r[data-act]{cursor:pointer}.sh-r.live .sc{background:var(--red-s);color:var(--red)}.sh-r.ready .sc{background:var(--green-s);color:var(--green);font-weight:500;font-size:12px}.sh-r.wait .sc{background:none}
 .z-print{display:none}
-@media print{.z-print{display:block}.zs-scr,.z-band{display:none!important}}
+@media print{.z-print{display:block}.zs-scr{display:none!important}
+body.z{background:#fff!important;padding:0!important}.z-band{background:none!important;padding:0 0 8px!important}.z-band,.z-band *{color:#000!important}
+.z-tabs,.tb-top,.tb-lk,.z-note,.rs-t,.tb-win i,.z-chip i{display:none!important}.tb-win,.z-band .z-chip{background:none!important;padding:0!important}.tb-g{display:block!important}.tb-g h1{font-size:24px!important;margin-top:4px!important}
+.z-w{max-width:none!important;padding:0!important}.z-card,.tb-w .panel{border-radius:0!important}}
 @media(max-width:760px){
 .z-tabs{overflow-x:auto!important;scrollbar-width:none}.z-tabs::-webkit-scrollbar{display:none}
 .z-tabs button{height:40px;padding:0 12px;font-size:13px}.z-tabs .tb-ab{display:none}
@@ -2343,6 +2346,25 @@ body.z .cb-bb{display:none!important}}
 @media(max-width:760px){.z-lr.tr .zgo{display:none}.nt-w .wz-card{padding:20px 16px;margin-top:16px}}
 body.z:has(.wz),body.z:has(.wz) main{background:var(--bg)}body.z:has(.wz) .wz .wz-acts{background:#fff}
 body.z:has(.wz) .wz .wz-acts .btn.ghost{background-color:#EEF0F4!important}
+/* ---- правки после полной проверки 18.12.2026 ---- */
+.z{--green:#087A53;--red:#C9303A}
+.z .z-band .z-btn.zred{background:var(--red)!important;color:#fff!important}
+.tb-w .tc-mno,.tb-w .st.done{color:var(--sub)!important}
+.tb-w th,.tb-w .tc-tn,.tb-w label,.tb-w .round-title{text-transform:none!important;letter-spacing:0!important}
+.tb-w h2{font-size:18px!important;line-height:1.3!important;font-weight:600!important;letter-spacing:0!important}
+.tb-top .z-bk{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tb-top .tb-ac{flex:none}
+.z-bk{min-height:32px}.rs-t button{min-height:32px}.fq-lg button{min-height:32px}
+@media(max-width:760px){.z-seg button{padding:8px 12px}.au-lk{padding:6px 0}}
+/* планшет */
+@media(min-width:761px) and (max-width:1020px){
+.hm-r{grid-template-columns:118px minmax(0,1fr) 130px 52px 170px!important;gap:0 12px}.hm-r .p span{display:none}
+.z-cols:not(.cb-2){grid-template-columns:minmax(0,1fr)!important}
+.tb-g{grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+.cl-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:1020px){body.z header.top .acc-t,body.z header.top .acc>svg{display:none}}
+@media(max-width:760px){.cb-w .panel.cb-tb{padding:4px 10px;overflow-x:auto}.cb-w .cb-tb table.tb td,.cb-w .cb-tb table.tb th{padding-left:4px;padding-right:4px}}
+.tb-w .st{text-transform:none!important;letter-spacing:0!important}
 
 /*/Z-CSS*/
 </style>
