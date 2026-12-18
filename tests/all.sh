@@ -20,6 +20,7 @@ sync_fin	sync_fin ok	python3 tests/sync_fin.py
 name_lock	name_lock ok	python3 tests/name_lock.py
 audit2	audit2 ok	python3 tests/audit2.py
 home_ux	home_ux ok	python3 tests/home_ux.py
+zui	zui ok	python3 tests/zui.py
 qlinks	qlinks ok	python3 tests/qlinks.py
 save_hang	save_hang ok	python3 tests/save_hang.py
 late	deep fails 0	node tests/late.js
