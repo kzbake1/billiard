@@ -1,5 +1,5 @@
 from playwright.sync_api import sync_playwright
-mock=open('/home/claude/test/mock.js').read()
+mock=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'mock.js')).read()
 P='"\'><img src=x onerror=__h(1)>'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_context(viewport={'width':1300,'height':900}).new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))

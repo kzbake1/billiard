@@ -1,8 +1,8 @@
 # Реклама: баннер под обложкой главной и вкладка «Реклама» в админке (ожидается «ads ok»)
-import os;os.system("/home/claude/test/mkcopy.sh")
+import os;os.system("sh "+os.path.join(os.path.dirname(os.path.abspath(__file__)),"mkcopy.sh"))
 from playwright.sync_api import sync_playwright
 U='https://dhsrklircobualygdacz.supabase.co/storage/v1/object/public/ad-image/11111111-1111-1111-1111-111111111111/'
-mock=open('/home/claude/test/mock.js').read()
+mock=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'mock.js')).read()
 mock=mock.replace("promo_use:[]};","promo_use:[],site_day:[{day:'2026-11-20',visits:40,mobile:30}],ad:[],ad_stat:[{ad_id:'11111111-1111-1111-1111-111111111111',day:'2026-11-20',views:100,clicks:3}]};",1)
 mock=mock.replace(" if(!isA)return{data:null,error:{message:'Только для администратора'}};",
  " if(n==='current_ads'){window.__hits=window.__hits||[];return{data:window.__AD?(Array.isArray(window.__AD)?window.__AD:[window.__AD]):[]}}if(n==='ad_hit'){(window.__hits=window.__hits||[]).push(a.p_kind);return{data:null}}if(n==='site_hit'){(window.__sv=window.__sv||[]).push(a.p_mobile);return{data:null}}\n if(!isA)return{data:null,error:{message:'Только для администратора'}};",1)

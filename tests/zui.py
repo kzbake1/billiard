@@ -29,13 +29,17 @@ with sync_playwright() as p:
         pid=T("CUR.b.places[0].ids[0]");T(f"location.hash='#p-{pid}'");W(400);nm=T("(document.querySelector('.z-ph h1')||{}).textContent||''")
         T("window.__sh=null;navigator.share=d=>{window.__sh=d;return Promise.resolve()};try{navigator.clipboard.writeText=x=>{window.__cp=x;return Promise.resolve()}}catch(e){}")
         pg.click('[data-act=shareP]');W(300);sh=T("JSON.stringify(window.__sh||'')");ck(t+'поделиться игроком: имя в заголовке',(not sh or sh=='""') or (nm and nm in sh),(nm,sh))
-        # страховка: новый экран упал — показан прежний, без пустой страницы
+        # страховка: новый экран упал — вместо пустой страницы короткое сообщение (прежней главной больше нет)
         T("window.__zt=zTRow;zTRow=function(){throw new Error('zui-test')};location.hash='#home'");W(400)
-        ck(t+'страховка: при ошибке показан прежний экран',T("document.getElementById('app').innerText.length>50&&!document.body.classList.contains('z')&&window.__zErr>0"),T("document.getElementById('app').innerText.length"))
+        ck(t+'страховка: при ошибке на главной — сообщение, не пустая страница',T("/Не удалось показать страницу/.test(document.getElementById('app').innerText)&&window.__zErr>0"),T("document.getElementById('app').innerText.slice(0,80)"))
         T("zTRow=window.__zt;window.__zErr=0;render()");W(300);ck(t+'после ошибки новый вид возвращается',T("document.body.classList.contains('z')&&!!document.querySelector('.hm-b')"))
         # клуб: значок в шапке -> меню с «Выйти»
         T("location.hash='#cabinet'");W(400);pg.fill('#lg-email','club@x.kz');pg.fill('#lg-pass','12345678');pg.press('#lg-pass','Enter');W(1400)
         ck(t+'кабинет в новом виде',T("!!S.session&&!!document.querySelector('.z-band .z-tabs button[data-act=cbGo]')"))
+        # страховка в кабинете: новая шапка упала — показан прежний кабинет
+        T("window.__zc=zCabFix;zCabFix=function(){throw new Error('zui-test')};window.__zErr=0;render()");W(300)
+        ck(t+'страховка: при ошибке в кабинете показан прежний кабинет',T("document.getElementById('app').innerText.length>50&&!document.body.classList.contains('z')&&window.__zErr>0"),T("document.getElementById('app').innerText.length"))
+        T("zCabFix=window.__zc;window.__zErr=0;render()");W(300);ck(t+'кабинет: новый вид возвращается',T("document.body.classList.contains('z')&&!!document.querySelector('.z-band .z-tabs button[data-act=cbGo]')"))
         T("location.hash='#home'");W(300);pg.click('header .acc');W(300);lo=pg.locator('[data-act=logout]:visible');ck(t+'значок клуба открывает меню с «Выйти»',lo.count()>=1)
         if lo.count():
             bx=lo.first.bounding_box();ck(t+'«Выйти» на экране',bx['x']>=0 and bx['x']+bx['width']<=w,bx);lo.first.click();W(700);ck(t+'выход',T("!S.session"))

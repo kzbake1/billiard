@@ -1,5 +1,6 @@
-/* ===== Новый вид страниц (макет v5, 18.12.2026). Старые render* остаются ниже по коду как запасные, здесь они переопределяются. ===== */
+/* ===== Новый вид страниц (макет v5, 18.12.2026). Экраны, заменённые целиком (главная, клубы, клуб, тренеры, календарь, тарифы, игрок), живут только здесь; турнир и кабинет перекладывают прежнюю разметку в новую шапку. ===== */
 const Z_NAMES=['renderHome','renderClubs','renderClub','renderCoaches','renderCoach','renderRating','renderCal','renderPrice','renderPlayer','renderCabinet','renderCounter','renderT','renderResult','renderSheet','renderCreate','cabRows'];
+var renderHome,renderClubs,renderClub,renderCoaches,renderCoach,renderCal,renderPrice,renderPlayer,cabRows; /* прежних версий этих экранов больше нет — объявляем имена здесь */
 const Z_OLD={};Z_NAMES.forEach(n=>Z_OLD[n]=window[n]);
 const zOn=h=>!ADM&&!/^(tablo-|s-|g-|admin|pult-|reset$)/.test(h)&&!(h.startsWith('t-')&&zTno(h))&&!/access_token=|type=recovery|error_code=|error=/.test(h)&&!((h==='cabinet'||h==='create')&&S.admin&&!S.session)&&!(h==='schet'&&typeof CT!=='undefined'&&CT&&!CT.setup);
 const zTno=h=>{const T=S.tournaments.find(t=>t.id===h.slice(2));return!!T&&!isPub(T)&&!isOwner(T)};
@@ -287,6 +288,8 @@ function zCabFix(w){
   const h1=hd.querySelector('h1'),p=hd.querySelector('p');const t=h1?h1.textContent:'Новый турнир',sub=p?p.textContent:'';hd.remove();
   return`<section class="z-band"><div class="nt5">${zBack('#cabinet','Кабинет клуба')}<div class="z-ph"><div class="tx"><h1>${esc(t)}</h1>${sub?`<p class="sub">${esc(sub)}</p>`:''}</div></div></div></section><div class="nt5 tb-w nt-w">${d.innerHTML}</div>`}}
 
-/* Страховка: если новый экран упал с ошибкой — показываем прежний, сайт не остаётся пустым */
-Z_NAMES.forEach(n=>{const nw=window[n],od=Z_OLD[n];if(typeof nw!=='function'||typeof od!=='function'||nw===od)return;
-  window[n]=function(){try{return nw.apply(this,arguments)}catch(e){console.error('z-ui',n,e);window.__zErr=(window.__zErr||0)+1;if(n!=='cabRows'&&n!=='renderResult'&&n!=='renderSheet')document.body.classList.remove('z');return od.apply(this,arguments)}}});
+/* Страховка: если новый экран упал с ошибкой — не оставляем пустую страницу: показываем прежний экран, а где его уже нет — короткое сообщение */
+Z_NAMES.forEach(n=>{const nw=window[n],od=Z_OLD[n];if(typeof nw!=='function'||nw===od)return;
+  window[n]=function(){try{return nw.apply(this,arguments)}catch(e){console.error('z-ui',n,e);window.__zErr=(window.__zErr||0)+1;
+    if(typeof od==='function'){if(n!=='cabRows'&&n!=='renderResult'&&n!=='renderSheet')document.body.classList.remove('z');return od.apply(this,arguments)}
+    return n==='cabRows'?'':'<div class="z-w"><div class="z-card p zm-e" style="margin-top:24px">Не удалось показать страницу. Обновите её. Если не поможет — напишите нам в WhatsApp +7 776 430 83 22.</div></div>'}}});
