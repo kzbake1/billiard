@@ -5084,7 +5084,7 @@ const A={
     if(r.error){er.textContent=/different|same/i.test(r.error.message||'')?'Новый пароль совпадает со старым':'Не получилось сохранить. Запросите новую ссылку';return}
     UI.recovery=false;S.pwOk=true;closeModal();if(!S.session)await loadSession();toast('Пароль сохранён');if(location.hash==='#reset')location.hash='#cabinet';else render()},
   pwOpen(){UI.acc=false;render();openModal(`<div class="pm"><div class="pm-h"><div class="pm-ti"><b>Сменить пароль</b><span>Для входа в профиль клуба</span></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div><div class="field"><label>Новый пароль</label><input id="np1" type="password" autocomplete="new-password"></div><div class="field"><label>Повторите пароль</label><input id="np2" type="password" autocomplete="new-password"></div><div class="err" id="np-err"></div><div class="pm-acts"><button class="btn blue" data-act="pwSave">Сохранить</button><button class="btn ghost" data-act="close">Отмена</button></div></div>`)},
-  accMenu(){if(innerWidth<=640){UI.acc=false;UI.cabTab=location.hash==='#cabinet'?'m':'t';if(location.hash!=='#cabinet')location.hash='#cabinet';else render();scrollTo(0,0);return}UI.acc=!UI.acc;render()},
+  accMenu(){if(false&&innerWidth<=640){UI.acc=false;UI.cabTab=location.hash==='#cabinet'?'m':'t';if(location.hash!=='#cabinet')location.hash='#cabinet';else render();scrollTo(0,0);return}UI.acc=!UI.acc;render()},
   cabF(el){UI.cabF=el.dataset.f;render()},
   cbGo(el){UI.cabTab=el.dataset.to;UI.cabEdit=null;render();if(el.closest(".cb-bb"))scrollTo(0,0);const n=document.querySelector('.cb-nav a.on');if(n&&n.scrollIntoView&&innerWidth<=900)n.scrollIntoView({inline:'center',block:'nearest'})},
   editFloors(){UI.cabTab='z';UI.cabEdit='z';UI.acc=false;if(location.hash!=='#cabinet')location.hash='#cabinet';render();setTimeout(()=>{const i=document.querySelector('#cl-floors .fl-n');i&&i.focus()},60)},
@@ -5114,7 +5114,7 @@ const A={
     Object.assign(p,n);closeModal();render();toast('Игрок сохранён')},
   cCity(el){UI.ccity=el.dataset.v;render()},
   cCtry(el){UI.cctry=el.dataset.v;UI.ccity='';render()},
-  shareP(el){const u=location.origin+'/player/'+encodeURIComponent(el.dataset.id);const t=document.querySelector('.pp-hero h1');const title=(t?t.textContent:'Игрок')+' — kazbilliard';
+  shareP(el){const u=location.origin+'/player/'+encodeURIComponent(el.dataset.id);const t=document.querySelector('.pp-hero h1,.z-ph h1');const title=(t?t.textContent:'Игрок')+' — kazbilliard';
     if(navigator.share){navigator.share({title,url:u}).catch(()=>{});return}
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Ссылка скопирована')).catch(()=>prompt('Ссылка на профиль',u))},
   async pPhotoDel(el){const id=el.dataset.id;if(!/^[a-z0-9]{1,12}$/.test(id)||!sb)return;const r=await sb.storage.from('player-photo').remove([id+'/photo.webp']);if(r.error){toast('Не получилось убрать фото');return}pPhotoApply(id,'');toast('Фото убрано')},
@@ -5654,9 +5654,9 @@ renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createEleme
   /* вкладки */
   const tbs=[...d.querySelectorAll('.tabs button')];const tabs=tbs.length>1?`<div class="z-tabs">${tbs.map(x=>{const cn=x.querySelector('.cnt');const t=cn?x.textContent.slice(0,-cn.textContent.length):x.textContent;return`<button class="${x.className}" data-act="tab" data-id="${T.id}" data-tab="${x.dataset.tab}">${esc(t)}${cn?`<em>${esc(cn.textContent)}</em>`:''}</button>`}).join('')}</div>`:'';
   tb.remove();
-  /* участники: без столбца «Страна» и без пустых столбцов */
+  /* участники: без пустых столбцов; «Страна» скрыта, только если она у всех одна */
   d.querySelectorAll('.pl-p table.tb').forEach(t=>{const ths=[...t.querySelectorAll('thead th')],rows=[...t.querySelectorAll('tbody tr')];if(!rows.length||rows.some(r=>r.children.length!==ths.length))return;
-    const kill=ths.map((th,i)=>{const nm=th.textContent.trim().toLowerCase();return nm==='страна'||(i>1&&nm&&rows.every(r=>!r.children[i].textContent.trim()&&!r.children[i].querySelector('button,input,select,svg,img')))});
+    const kill=ths.map((th,i)=>{const nm=th.textContent.trim().toLowerCase();return(nm==='страна'&&new Set(rows.map(r=>r.children[i].textContent.trim())).size<2)||(i>1&&nm&&rows.every(r=>!r.children[i].textContent.trim()&&!r.children[i].querySelector('button,input,select,svg,img')))});
     kill.forEach((k,i)=>{if(k){ths[i].remove();rows.forEach(r=>r.children[i].dataset.zk='1')}});rows.forEach(r=>[...r.querySelectorAll('[data-zk]')].forEach(x=>x.remove()))});
   const band=`<section class="z-band${tabs?' tabbed':''} tb-b"><div class="z-w${wide?' wide':''}"><div class="tb-top">${zBack(bk[0],bk[1])}<div class="tb-ac">${acts}</div></div>
   <div class="tb-g"><div><div class="tb-ch">${chips}</div><h1>${esc(T.title)}</h1>${rt}<div class="z-meta">${meta}</div>${links}</div>${win||prog?`<div>${win}${prog}</div>`:''}</div>${tabs}</div></section>`;
