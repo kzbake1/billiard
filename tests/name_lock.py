@@ -1,4 +1,4 @@
-# 16.12.2026: клуб не меняет имя игрока, у которого есть сыгранные встречи; у новичка — меняет
+# 16.12.2026: клуб не меняет имя игрока, у которого есть сыгранные встречи (кроме регистра букв; первая буква всегда заглавная); у новичка — меняет
 from playwright.sync_api import sync_playwright
 import os
 mock=open(os.path.join(os.path.dirname(__file__),'mock.js')).read()
@@ -12,7 +12,7 @@ with sync_playwright() as p:
       const T={id:'nlT',title:'T',clubId:S.session,format:'se',status:'live',players:[P1,B].map(x=>Object.assign({},x)),results:{},pub:true,date:'2026-12-10'};
       const m=build(T).all.find(x=>x.state==='ready');T.results[m.id]={a:m.a.id,b:m.b.id,sa:2,sb:0,done:true};S.tournaments.push(T);
       const tryR=(id,first)=>{A.rEdit({dataset:{id}});document.getElementById('re-first').value=first;A.rSave({dataset:{id}});const e=document.getElementById('re-err');const msg=e?e.textContent:'';closeModal();return msg};
-      const m1=tryR('nl1','Другой'),f1=P1.first,m2=tryR('nl1','арман'),m3=tryR('nl3','Новое');
+      const m1=tryR('nl1','Другой'),f1=P1.first,m2=tryR('nl1','арМан'),m3=tryR('nl3','Новое');
       return [m1.includes('уже играл'),f1,m2,P1.first,m3,N.first]}""")
-    ok=r[0] and r[1]=='Арман' and r[2]=='' and r[3]=='арман' and r[4]=='' and r[5]=='Новое' and not errs
+    ok=r[0] and r[1]=='Арман' and r[2]=='' and r[3]=='АрМан' and r[4]=='' and r[5]=='Новое' and not errs
     print('name_lock','ok' if ok else 'FAIL '+str(r)+' '+str(errs))
