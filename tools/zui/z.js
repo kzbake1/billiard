@@ -225,10 +225,12 @@ renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createEleme
   /* вкладки */
   const tbs=[...d.querySelectorAll('.tabs button')];const tabs=tbs.length>1?`<div class="z-tabs tb-tabs">${tbs.map(x=>{const cn=x.querySelector('.cnt');const t=cn?x.textContent.slice(0,-cn.textContent.length):x.textContent;return`<button class="${x.className}" data-act="tab" data-id="${T.id}" data-tab="${x.dataset.tab}">${esc(t)}${cn?`<em>${esc(cn.textContent)}</em>`:''}</button>`}).join('')}</div>`:'';
   tb.remove();
-  /* участники: без пустых столбцов; «Страна» скрыта, только если она у всех одна */
+  /* участники: без пустых столбцов и без столбца «Клуб»; «Страна» скрыта, только если она у всех одна */
   d.querySelectorAll('.pl-p table.tb').forEach(t=>{const ths=[...t.querySelectorAll('thead th')],rows=[...t.querySelectorAll('tbody tr')];if(!rows.length||rows.some(r=>r.children.length!==ths.length))return;
-    const kill=ths.map((th,i)=>{const nm=th.textContent.trim().toLowerCase();return(nm==='страна'&&new Set(rows.map(r=>r.children[i].textContent.trim())).size<2)||(i>1&&nm&&rows.every(r=>!r.children[i].textContent.trim()&&!r.children[i].querySelector('button,input,select,svg,img')))});
+    const kill=ths.map((th,i)=>{const nm=th.textContent.trim().toLowerCase();return nm==='клуб'||(nm==='страна'&&new Set(rows.map(r=>r.children[i].textContent.trim())).size<2)||(i>1&&nm&&rows.every(r=>!r.children[i].textContent.trim()&&!r.children[i].querySelector('button,input,select,svg,img')))});
     kill.forEach((k,i)=>{if(k){ths[i].remove();rows.forEach(r=>r.children[i].dataset.zk='1')}});rows.forEach(r=>[...r.querySelectorAll('[data-zk]')].forEach(x=>x.remove()))});
+  /* подготовка: блок «Новый участник» — сверху во всю ширину, список под ним */
+  d.querySelectorAll('.two').forEach(x=>{if(x.querySelector('.np-p'))x.classList.add('np-top')});
   const band=`<section class="z-band tb-b"><div class="z-w${wide?' wide':''}"><div class="tb-top">${zBack(bk[0],bk[1])}<div class="tb-ac">${acts}</div></div>
   <div class="tb-g"><div><div class="tb-ch">${chips}</div><h1>${esc(T.title)}</h1>${rt}<div class="z-meta">${meta}</div>${links}</div>${win||prog?`<div>${win}${prog}</div>`:''}</div></div></section>${tabs?`<div class="z-w${wide?' wide':''} tb-tw">${tabs}</div>`:''}`; /* вкладки — белой полосой под шапкой */
   return band+`<div class="z-w${wide?' wide':''} tb-w tb-${tab||'x'}">${draft}${d.innerHTML}</div>`};

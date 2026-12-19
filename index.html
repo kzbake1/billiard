@@ -1853,6 +1853,23 @@ body.z .cb-bb{display:none!important}}
 .z .hm-lt{height:48px;background:var(--blue-s);border-bottom:0;border-radius:14px 14px 0 0}
 .z .hm-lt span{font-weight:500;color:var(--blue-i)}
 @media(max-width:760px){.z .hm-lt{height:46px}}
+/* участники в подготовке: «Новый участник» сверху во всю ширину — имя, фамилия и кнопка в одну строку; список под ним */
+.z .tb-w .two.np-top{grid-template-columns:minmax(0,1fr)!important}
+.z .tb-w .two.np-top>div:last-child{order:-1}
+.z .tb-w .np-top .np-p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:end;margin-bottom:0!important}
+.z .tb-w .np-top .np-p>h3,.z .tb-w .np-top .np-p>#np-sim,.z .tb-w .np-top .np-p>details,.z .tb-w .np-top .np-p>.err{grid-column:1/-1}
+.z .tb-w .np-top .np-p>.row2{grid-column:1;grid-row:2}.z .tb-w .np-top .np-p>.row2 .field{margin-bottom:0}.z .tb-w .np-top .np-p>details{margin-top:14px}
+.z .tb-w .np-top .np-p>[data-act=addP]{grid-column:2;grid-row:2;margin:0;width:auto}
+@media(max-width:760px){.z .tb-w .np-top .np-p{grid-template-columns:minmax(0,1fr)}.z .tb-w .np-top .np-p>.row2{grid-template-columns:1fr 1fr}.z .tb-w .np-top .np-p>[data-act=addP]{grid-column:1;grid-row:3;width:100%;margin-top:12px}}
+.z .tb-w .np-top .np-p>h3{margin-bottom:12px!important}
+.z .tb-w .np-top .np-p>details{border-bottom:0!important;margin-bottom:0!important;padding-bottom:0!important}
+.z .tb-w .np-top .np-p>details[open]{padding-bottom:4px!important}
+.z .tb-w .np-top .np-p>.err:empty{display:none}
+/* то же для блока «Опоздавший игрок», когда турнир уже идёт */
+.z .tb-w .np-top .lt-p>p,.z .tb-w .np-top .lt-p>#lt-sim{grid-column:1/-1}
+.z .tb-w .np-top .lt-p>.row2{grid-row:3}
+.z .tb-w .np-top .lt-p>.lt-go{grid-column:2;grid-row:3;margin:0;width:auto}
+@media(max-width:760px){.z .tb-w .np-top .lt-p>.lt-go{grid-column:1;grid-row:4;width:100%;margin-top:12px}}
 
 /*/Z-CSS*/
 </style>
@@ -5004,10 +5021,12 @@ renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createEleme
   /* вкладки */
   const tbs=[...d.querySelectorAll('.tabs button')];const tabs=tbs.length>1?`<div class="z-tabs tb-tabs">${tbs.map(x=>{const cn=x.querySelector('.cnt');const t=cn?x.textContent.slice(0,-cn.textContent.length):x.textContent;return`<button class="${x.className}" data-act="tab" data-id="${T.id}" data-tab="${x.dataset.tab}">${esc(t)}${cn?`<em>${esc(cn.textContent)}</em>`:''}</button>`}).join('')}</div>`:'';
   tb.remove();
-  /* участники: без пустых столбцов; «Страна» скрыта, только если она у всех одна */
+  /* участники: без пустых столбцов и без столбца «Клуб»; «Страна» скрыта, только если она у всех одна */
   d.querySelectorAll('.pl-p table.tb').forEach(t=>{const ths=[...t.querySelectorAll('thead th')],rows=[...t.querySelectorAll('tbody tr')];if(!rows.length||rows.some(r=>r.children.length!==ths.length))return;
-    const kill=ths.map((th,i)=>{const nm=th.textContent.trim().toLowerCase();return(nm==='страна'&&new Set(rows.map(r=>r.children[i].textContent.trim())).size<2)||(i>1&&nm&&rows.every(r=>!r.children[i].textContent.trim()&&!r.children[i].querySelector('button,input,select,svg,img')))});
+    const kill=ths.map((th,i)=>{const nm=th.textContent.trim().toLowerCase();return nm==='клуб'||(nm==='страна'&&new Set(rows.map(r=>r.children[i].textContent.trim())).size<2)||(i>1&&nm&&rows.every(r=>!r.children[i].textContent.trim()&&!r.children[i].querySelector('button,input,select,svg,img')))});
     kill.forEach((k,i)=>{if(k){ths[i].remove();rows.forEach(r=>r.children[i].dataset.zk='1')}});rows.forEach(r=>[...r.querySelectorAll('[data-zk]')].forEach(x=>x.remove()))});
+  /* подготовка: блок «Новый участник» — сверху во всю ширину, список под ним */
+  d.querySelectorAll('.two').forEach(x=>{if(x.querySelector('.np-p'))x.classList.add('np-top')});
   const band=`<section class="z-band tb-b"><div class="z-w${wide?' wide':''}"><div class="tb-top">${zBack(bk[0],bk[1])}<div class="tb-ac">${acts}</div></div>
   <div class="tb-g"><div><div class="tb-ch">${chips}</div><h1>${esc(T.title)}</h1>${rt}<div class="z-meta">${meta}</div>${links}</div>${win||prog?`<div>${win}${prog}</div>`:''}</div></div></section>${tabs?`<div class="z-w${wide?' wide':''} tb-tw">${tabs}</div>`:''}`; /* вкладки — белой полосой под шапкой */
   return band+`<div class="z-w${wide?' wide':''} tb-w tb-${tab||'x'}">${draft}${d.innerHTML}</div>`};
