@@ -22,6 +22,7 @@ audit2	audit2 ok	python3 tests/audit2.py
 home_ux	home_ux ok	python3 tests/home_ux.py
 zui	zui ok	python3 tests/zui.py
 capname	capname ok	python3 tests/capname.py
+pl_diff	pl_diff ok	python3 tests/pl_diff.py
 qlinks	qlinks ok	python3 tests/qlinks.py
 save_hang	save_hang ok	python3 tests/save_hang.py
 late	deep fails 0	node tests/late.js
