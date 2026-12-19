@@ -9,3 +9,7 @@
 @media(max-width:760px){.z .z-w.tb-tw{padding:0}.z .tb-tabs{gap:20px;padding:0 16px;border-radius:0}.z .tb-tabs button{height:46px;font-size:14px}}
 /* сетка — как на основном сайте: свои цвета, размеры и подписи, без белой карточки */
 .z .tb-w .bracket,.z .tb-w .uni{--ink:#111111;--sub:#4D4D4D;--line:#E4E4E4;--bg:#F7F7F7;color:var(--ink);font-size:15px;line-height:1.45}
+/* главная: у блоков «Сейчас идут», «Скоро», «Завершённые» — голубая шапка, чтобы блоки не сливались */
+.z .hm-lt{height:48px;background:var(--blue-s);border-bottom:0;border-radius:14px 14px 0 0}
+.z .hm-lt span{font-weight:500;color:var(--blue-i)}
+@media(max-width:760px){.z .hm-lt{height:46px}}

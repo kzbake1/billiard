@@ -41,9 +41,9 @@ renderHome=function(){
   <div class="hm-st"><span><b>${nT}</b> ${plW(nT,['турнир','турнира','турниров'])}</span><span><b>${nPl}</b> ${plW(nPl,['игрок','игрока','игроков'])}</span><a href="#clubs"><b>${nClubs}</b> клуб${plural(nClubs)}</a></div></div></section>`;
   const join=S.session?'':zCta('Проводите бильярдные турниры?','Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.');
   const spons=`<section class="hm-sp"><p>Спонсоры</p><div><img src="/sponsors/chimba.svg" alt="Chimba" loading="lazy"><img src="/sponsors/pro-billiards-kazakhstan.png" alt="Pro Billiards Kazakhstan" loading="lazy"></div></section>`;
-  const card=(t,n,head,rows,extra)=>`<section class="z-card hm-c"><div class="hm-lt"><b>${t}</b><span>${n}</span></div>${zTHead(head,'hm-r',1)}${rows}${extra||''}</section>`;
-  const cards=[live.length?card('Сейчас идут',live.length,'Статус',live.map(x=>zTRow(x.T,x.b,'live',{place:1,cls:'hm-r'})).join('')):'',
-    soon.length?card('Скоро',soon.length,'',soon.map(x=>zTRow(x.T,null,'soon',{place:1,cls:'hm-r'})).join('')):'',
+  const card=(t,n,head,rows,extra)=>`<section class="z-card hm-c"><div class="hm-lt"><b>${t}</b><span>${n}</span></div>${head==null?'':zTHead(head,'hm-r',1)}${rows}${extra||''}</section>`; /* head==null — без строки с названиями столбцов (короткие блоки) */
+  const cards=[live.length?card('Сейчас идут',live.length,null,live.map(x=>zTRow(x.T,x.b,'live',{place:1,cls:'hm-r'})).join('')):'',
+    soon.length?card('Скоро',soon.length,null,soon.map(x=>zTRow(x.T,null,'soon',{place:1,cls:'hm-r'})).join('')):'',
     done.length?card('Завершённые',done.length,'Победитель',dn.map(x=>zTRow(x.T,x.b,'done',{place:1,cls:'hm-r'})).join(''),done.length>10?`<button class="z-more" data-act="homeMore">${more?'Свернуть':'Показать все · '+done.length}</button>`:''):''].filter(Boolean);
   if(!cards.length)cards.push(`<section class="z-card hm-c hm-e">${S.session?'Турниров пока нет.<br><br><button class="z-btn" data-act="newT">'+ZI.plus+'Создать первый турнир</button>':'Турниров пока нет. Они появятся здесь, когда клубы их создадут.'}</section>`);
   return hero+`<div class="z-w hm-w">${cards.join('')}${rkBanner()}${join}${spons}</div>`};
