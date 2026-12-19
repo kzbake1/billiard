@@ -17,7 +17,7 @@ with sync_playwright() as p:
           const Q={id:'zq1',title:'Зет турнир',clubId:c.id,city:'Алматы',discipline:'Московская пирамида',format:'se',status:'live',players:P,results:{},pub:true,date:kzDay(-1)};
           for(let i=0;i<40;i++){const mm=build(Q).all.find(x=>x.state==='ready');if(!mm)break;Q.results[mm.id]={a:mm.a.id,b:mm.b.id,sa:2,sb:0,done:true}}
           S.tournaments.push(Q);location.hash='#t-zq1'}""");W(500)
-        ck(t+'страница турнира в новом виде',T("document.body.classList.contains('z')&&!!document.querySelector('.z-band .z-tabs')"))
+        ck(t+'страница турнира в новом виде',T("document.body.classList.contains('z')&&!!document.querySelector('.tb-tw .z-tabs.tb-tabs')"))
         tabs=T("[...document.querySelectorAll('.z-tabs button')].map(b=>b.dataset.tab)")
         for tb in tabs:
             pg.click(f'.z-tabs button[data-tab={tb}]');W(250);ck(t+'вкладка '+tb,T("(document.querySelector('.z-tabs button.on')||{dataset:{}}).dataset.tab")==tb)

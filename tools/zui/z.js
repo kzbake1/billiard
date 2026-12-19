@@ -201,7 +201,7 @@ renderPlayer=function(id){const H=pHist(id);const bk=backTo('p-'+id);
 const zT0=renderT;
 renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createElement('div');d.innerHTML=html;const q=s=>d.querySelector(s);
   const st=tStatus(T,b),c=club(T.clubId),own=isOwner(T);const tb=q('.tband');if(!tb)return html;
-  const tab=(q('.tabs button.on')||{dataset:{}}).dataset.tab||'';const wide=tab==='grid'&&T.format==='de';
+  const tab=(q('.tabs button.on')||{dataset:{}}).dataset.tab||'';const wide=tab==='grid'&&(T.format==='de'||T.format==='se'); /* сетка — во всю ширину окна, как на основном сайте */
   /* действия справа сверху */
   const act=q('.th-act');let acts='';if(act){act.querySelectorAll('.th-ed').forEach(x=>x.className='z-btn g s th-ed');act.querySelectorAll('.dots').forEach(x=>{x.className='z-btn g s sq zdots';x.innerHTML=ZI.more});
     act.querySelectorAll('.btn.red').forEach(x=>x.className='z-btn s zred');act.querySelectorAll('.btn.ghost').forEach(x=>x.className='z-btn g s');acts=act.innerHTML}
@@ -223,14 +223,14 @@ renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createEleme
   const lk=q('.th-links');let links='';if(lk){lk.querySelectorAll('.th-reg').forEach(x=>x.className='z-btn th-reg');lk.querySelectorAll('.tv').forEach(x=>x.className='z-btn g tv');links=`<div class="tb-lk">${lk.innerHTML}</div>`}
   const dr=q('.th-draft');const draft=dr?`<div class="z-note" style="margin-top:20px">${ZI.eye}<span>Черновик — виден только вам</span><button class="z-btn s" data-act="pubT">Опубликовать</button></div>`:'';
   /* вкладки */
-  const tbs=[...d.querySelectorAll('.tabs button')];const tabs=tbs.length>1?`<div class="z-tabs">${tbs.map(x=>{const cn=x.querySelector('.cnt');const t=cn?x.textContent.slice(0,-cn.textContent.length):x.textContent;return`<button class="${x.className}" data-act="tab" data-id="${T.id}" data-tab="${x.dataset.tab}">${esc(t)}${cn?`<em>${esc(cn.textContent)}</em>`:''}</button>`}).join('')}</div>`:'';
+  const tbs=[...d.querySelectorAll('.tabs button')];const tabs=tbs.length>1?`<div class="z-tabs tb-tabs">${tbs.map(x=>{const cn=x.querySelector('.cnt');const t=cn?x.textContent.slice(0,-cn.textContent.length):x.textContent;return`<button class="${x.className}" data-act="tab" data-id="${T.id}" data-tab="${x.dataset.tab}">${esc(t)}${cn?`<em>${esc(cn.textContent)}</em>`:''}</button>`}).join('')}</div>`:'';
   tb.remove();
   /* участники: без пустых столбцов; «Страна» скрыта, только если она у всех одна */
   d.querySelectorAll('.pl-p table.tb').forEach(t=>{const ths=[...t.querySelectorAll('thead th')],rows=[...t.querySelectorAll('tbody tr')];if(!rows.length||rows.some(r=>r.children.length!==ths.length))return;
     const kill=ths.map((th,i)=>{const nm=th.textContent.trim().toLowerCase();return(nm==='страна'&&new Set(rows.map(r=>r.children[i].textContent.trim())).size<2)||(i>1&&nm&&rows.every(r=>!r.children[i].textContent.trim()&&!r.children[i].querySelector('button,input,select,svg,img')))});
     kill.forEach((k,i)=>{if(k){ths[i].remove();rows.forEach(r=>r.children[i].dataset.zk='1')}});rows.forEach(r=>[...r.querySelectorAll('[data-zk]')].forEach(x=>x.remove()))});
-  const band=`<section class="z-band${tabs?' tabbed':''} tb-b"><div class="z-w${wide?' wide':''}"><div class="tb-top">${zBack(bk[0],bk[1])}<div class="tb-ac">${acts}</div></div>
-  <div class="tb-g"><div><div class="tb-ch">${chips}</div><h1>${esc(T.title)}</h1>${rt}<div class="z-meta">${meta}</div>${links}</div>${win||prog?`<div>${win}${prog}</div>`:''}</div>${tabs}</div></section>`;
+  const band=`<section class="z-band tb-b"><div class="z-w${wide?' wide':''}"><div class="tb-top">${zBack(bk[0],bk[1])}<div class="tb-ac">${acts}</div></div>
+  <div class="tb-g"><div><div class="tb-ch">${chips}</div><h1>${esc(T.title)}</h1>${rt}<div class="z-meta">${meta}</div>${links}</div>${win||prog?`<div>${win}${prog}</div>`:''}</div></div></section>${tabs?`<div class="z-w${wide?' wide':''} tb-tw">${tabs}</div>`:''}`; /* вкладки — белой полосой под шапкой */
   return band+`<div class="z-w${wide?' wide':''} tb-w tb-${tab||'x'}">${draft}${d.innerHTML}</div>`};
 {const f0=tabsIntoView;tabsIntoView=function(){f0();const w=document.querySelector('.z-tabs'),a=w&&w.querySelector('.on');if(w&&a)w.scrollLeft=Math.max(0,a.offsetLeft+a.offsetWidth-w.clientWidth+16)}}
 

@@ -1461,23 +1461,6 @@ a.z-lr:hover{background:#FAFBFC}
 .z-hint{margin-top:6px;font-size:12px;line-height:17px;color:var(--mute)}
 
 
-/* турнирная сетка */
-.z .bracket{background:none!important;border:0!important;padding:0!important;margin:0!important;overflow:visible!important}
-.z .bracket .round-title{font-size:12px!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important;color:var(--mute)!important;border-bottom:1px solid var(--line)!important}
-.z .bracket .round-title small{text-transform:none!important;letter-spacing:0!important;color:var(--mute)!important;font-weight:400!important}
-.z .bracket .m{border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important;background:#fff!important;overflow:hidden}
-.z .bracket .m .row{border-color:var(--line)!important}
-.z .bracket .m .row .n{font-size:14px!important;color:var(--sub)!important;font-weight:400!important}
-.z .bracket .m .row.win .n{color:var(--ink)!important;font-weight:600!important}
-.z .bracket .m .row .sc{color:var(--mute)!important;font-weight:500!important;font-variant-numeric:tabular-nums}
-.z .bracket .m .row.win .sc{color:var(--ink)!important;font-weight:700!important}
-.z .bracket .m .row.win{background:#F7F9FC!important}
-.z .bracket .m-meta{color:var(--mute)!important;font-size:11px!important}
-.z .bracket .cap b{font-size:11px!important;font-weight:500!important;color:var(--mute)!important}
-.z .bracket .sw.fin .m{border:1.5px solid var(--amber)!important;box-shadow:0 0 0 4px var(--amber-s)!important}
-.z .bracket .sw.fin .m .row.win{background:var(--amber-s)!important}
-.z .bracket .fin-t{color:var(--amber-i)!important;font-size:12px!important;font-weight:600!important}
-.z .bracket .round.ghost{opacity:.5}.z .bracket .m.s-gh{border-style:dashed!important;background:transparent!important}
 
 
 
@@ -1645,12 +1628,7 @@ a.z-lr:hover{background:#FAFBFC}
 .tb-win small{display:block;font-size:12px;color:#fff}.tb-win b{display:block;margin-top:2px;font-size:18px;font-weight:600;color:#fff}
 .tb-win.q b{font-size:14px;line-height:20px;font-weight:500}
 .tb-st{display:flex;gap:20px;margin-top:12px;font-size:13px;color:#fff}.tb-st b{font-weight:600;font-variant-numeric:tabular-nums}
-.z .bracket .cap b:not(.mk){font-size:11px!important;font-weight:500!important;color:var(--mute)!important}
-.z .bracket .cap{font-size:11px!important;color:var(--mute)!important}
-.z .bracket .cap .mk{display:inline-block;padding:1px 6px;border-radius:5px;background:var(--blue-s)!important;color:var(--blue-i)!important;font-size:11px!important;font-weight:600!important;border:0!important}
-.z .m-meta .mk,.z .bracket .mw .mk{background:var(--blue-s)!important;color:var(--blue-i)!important;border:0!important}
-.z-w.wide{max-width:1400px}
-.z .uni{background:none!important;border:0!important;padding:0!important;margin:0!important;overflow:visible!important}
+.z-w.wide{max-width:none}
 /* итоги */
 .rs-g{grid-template-columns:minmax(0,5fr) minmax(0,6fr);margin-top:20px}
 .rs-p{display:flex;gap:16px;padding:16px 20px;border-top:1px solid var(--line)}.rs-p:first-child{border-top:0}
@@ -1792,10 +1770,7 @@ body.z{background:#fff!important;padding:0!important}.z-band{background:none!imp
 }
 /* сетка: легенда/масштаб и белая карточка */
 .tb-w .lz{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:20px 0 12px!important;padding:0!important;background:none!important;border:0!important;position:static!important}
-.z .tb-w .bracket,.z .tb-w .uni{background:#fff!important;border-radius:14px!important;padding:24px!important;border:0!important;box-shadow:none!important;overflow:auto!important;max-width:100%}
-.z .tb-w .uni .bracket{background:none!important;padding:0!important;overflow:visible!important;border-radius:0!important;max-width:none}
 .tb-w .wm{min-width:0;max-width:100%}.tb-w .withside{max-width:100%}
-.tb-w .bracket>.bk-in{margin:0 auto}
 .tb-w .withside{margin-top:0!important}
 /* прежние блоки внутри новой страницы турнира: участники, о турнире, столы, этапы */
 .tb-w>.prep,.tb-w>.two,.tb-w>.about,.tb-w>.panel,.tb-w>.note,.tb-w>.empty,.tb-w>.cbar{margin-top:20px}
@@ -1817,7 +1792,7 @@ body.z{background:#fff!important;padding:0!important}.z-band{background:none!imp
 .tb-w .field input:focus,.tb-w .field select:focus,.tb-w textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px var(--blue-s)!important;outline:0}
 .tb-w .two{gap:20px}
 .tb-w .empty{background:#fff;border-radius:14px;padding:32px 24px;color:var(--sub)}
-@media(max-width:760px){.tb-w .prep{display:block}.tb-w .prep .prep-a{margin-top:12px}.z .tb-w .bracket,.z .tb-w .uni{padding:16px!important}.z .tb-w .uni .bracket{padding:0!important}.tb-w .lz{margin:16px 0 10px!important}}
+@media(max-width:760px){.tb-w .prep{display:block}.tb-w .prep .prep-a{margin-top:12px}.tb-w .lz{margin:16px 0 10px!important}}
 .tb-w>*:first-child{margin-top:20px}
 .zqt{font-style:normal}
 /* кабинет */
@@ -1848,7 +1823,7 @@ body.z .cb-bb{display:none!important}}
 .z{--green:#087A53;--red:#C9303A}
 .z .z-band .z-btn.zred{background:var(--red)!important;color:#fff!important}
 .tb-w .tc-mno,.tb-w .st.done{color:var(--sub)!important}
-.tb-w th,.tb-w .tc-tn,.tb-w label,.tb-w .round-title{text-transform:none!important;letter-spacing:0!important}
+.tb-w th,.tb-w .tc-tn,.tb-w label{text-transform:none!important;letter-spacing:0!important}
 .tb-w h2{font-size:18px!important;line-height:1.3!important;font-weight:600!important;letter-spacing:0!important}
 .tb-top .z-bk{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tb-top .tb-ac{flex:none}
 .z-bk{min-height:32px}.rs-t button{min-height:32px}.fq-lg button{min-height:32px}
@@ -1864,6 +1839,16 @@ body.z .cb-bb{display:none!important}}
 @media(max-width:760px){.cb-w .panel.cb-tb{padding:4px 10px;overflow-x:auto}.cb-w .cb-tb table.tb td,.cb-w .cb-tb table.tb th{padding-left:4px;padding-right:4px}}
 .tb-w .st{text-transform:none!important;letter-spacing:0!important}
 /* дополнения к новому виду — новые правила писать сюда */
+/* вкладки турнира: белая полоса под синей шапкой, серый текст, активная — синяя с чертой */
+.z .tb-tabs{margin:0;gap:28px;padding:0 28px;background:#fff;border-radius:0 0 16px 16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.z .tb-tabs::-webkit-scrollbar{display:none}
+.z .tb-tabs button{flex:none;height:54px;padding:2px 0 0;border-radius:0;background:none;font-size:15px;font-weight:500;color:var(--mute);border-bottom:2px solid transparent}
+.z .tb-tabs button:hover{color:var(--ink)}
+.z .tb-tabs button.on{background:none;color:var(--blue);font-weight:600;border-bottom-color:var(--blue)}
+.z .tb-tabs button em,.z .tb-tabs button.on em{background:#F0F1F4;color:var(--sub);font-weight:600;border-radius:10px;padding:1px 8px}
+@media(max-width:760px){.z .z-w.tb-tw{padding:0}.z .tb-tabs{gap:20px;padding:0 16px;border-radius:0}.z .tb-tabs button{height:46px;font-size:14px}}
+/* сетка — как на основном сайте: свои цвета, размеры и подписи, без белой карточки */
+.z .tb-w .bracket,.z .tb-w .uni{--ink:#111111;--sub:#4D4D4D;--line:#E4E4E4;--bg:#F7F7F7;color:var(--ink);font-size:15px;line-height:1.45}
 
 /*/Z-CSS*/
 </style>
@@ -4973,7 +4958,7 @@ renderPlayer=function(id){const H=pHist(id);const bk=backTo('p-'+id);
 const zT0=renderT;
 renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createElement('div');d.innerHTML=html;const q=s=>d.querySelector(s);
   const st=tStatus(T,b),c=club(T.clubId),own=isOwner(T);const tb=q('.tband');if(!tb)return html;
-  const tab=(q('.tabs button.on')||{dataset:{}}).dataset.tab||'';const wide=tab==='grid'&&T.format==='de';
+  const tab=(q('.tabs button.on')||{dataset:{}}).dataset.tab||'';const wide=tab==='grid'&&(T.format==='de'||T.format==='se'); /* сетка — во всю ширину окна, как на основном сайте */
   /* действия справа сверху */
   const act=q('.th-act');let acts='';if(act){act.querySelectorAll('.th-ed').forEach(x=>x.className='z-btn g s th-ed');act.querySelectorAll('.dots').forEach(x=>{x.className='z-btn g s sq zdots';x.innerHTML=ZI.more});
     act.querySelectorAll('.btn.red').forEach(x=>x.className='z-btn s zred');act.querySelectorAll('.btn.ghost').forEach(x=>x.className='z-btn g s');acts=act.innerHTML}
@@ -4995,14 +4980,14 @@ renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createEleme
   const lk=q('.th-links');let links='';if(lk){lk.querySelectorAll('.th-reg').forEach(x=>x.className='z-btn th-reg');lk.querySelectorAll('.tv').forEach(x=>x.className='z-btn g tv');links=`<div class="tb-lk">${lk.innerHTML}</div>`}
   const dr=q('.th-draft');const draft=dr?`<div class="z-note" style="margin-top:20px">${ZI.eye}<span>Черновик — виден только вам</span><button class="z-btn s" data-act="pubT">Опубликовать</button></div>`:'';
   /* вкладки */
-  const tbs=[...d.querySelectorAll('.tabs button')];const tabs=tbs.length>1?`<div class="z-tabs">${tbs.map(x=>{const cn=x.querySelector('.cnt');const t=cn?x.textContent.slice(0,-cn.textContent.length):x.textContent;return`<button class="${x.className}" data-act="tab" data-id="${T.id}" data-tab="${x.dataset.tab}">${esc(t)}${cn?`<em>${esc(cn.textContent)}</em>`:''}</button>`}).join('')}</div>`:'';
+  const tbs=[...d.querySelectorAll('.tabs button')];const tabs=tbs.length>1?`<div class="z-tabs tb-tabs">${tbs.map(x=>{const cn=x.querySelector('.cnt');const t=cn?x.textContent.slice(0,-cn.textContent.length):x.textContent;return`<button class="${x.className}" data-act="tab" data-id="${T.id}" data-tab="${x.dataset.tab}">${esc(t)}${cn?`<em>${esc(cn.textContent)}</em>`:''}</button>`}).join('')}</div>`:'';
   tb.remove();
   /* участники: без пустых столбцов; «Страна» скрыта, только если она у всех одна */
   d.querySelectorAll('.pl-p table.tb').forEach(t=>{const ths=[...t.querySelectorAll('thead th')],rows=[...t.querySelectorAll('tbody tr')];if(!rows.length||rows.some(r=>r.children.length!==ths.length))return;
     const kill=ths.map((th,i)=>{const nm=th.textContent.trim().toLowerCase();return(nm==='страна'&&new Set(rows.map(r=>r.children[i].textContent.trim())).size<2)||(i>1&&nm&&rows.every(r=>!r.children[i].textContent.trim()&&!r.children[i].querySelector('button,input,select,svg,img')))});
     kill.forEach((k,i)=>{if(k){ths[i].remove();rows.forEach(r=>r.children[i].dataset.zk='1')}});rows.forEach(r=>[...r.querySelectorAll('[data-zk]')].forEach(x=>x.remove()))});
-  const band=`<section class="z-band${tabs?' tabbed':''} tb-b"><div class="z-w${wide?' wide':''}"><div class="tb-top">${zBack(bk[0],bk[1])}<div class="tb-ac">${acts}</div></div>
-  <div class="tb-g"><div><div class="tb-ch">${chips}</div><h1>${esc(T.title)}</h1>${rt}<div class="z-meta">${meta}</div>${links}</div>${win||prog?`<div>${win}${prog}</div>`:''}</div>${tabs}</div></section>`;
+  const band=`<section class="z-band tb-b"><div class="z-w${wide?' wide':''}"><div class="tb-top">${zBack(bk[0],bk[1])}<div class="tb-ac">${acts}</div></div>
+  <div class="tb-g"><div><div class="tb-ch">${chips}</div><h1>${esc(T.title)}</h1>${rt}<div class="z-meta">${meta}</div>${links}</div>${win||prog?`<div>${win}${prog}</div>`:''}</div></div></section>${tabs?`<div class="z-w${wide?' wide':''} tb-tw">${tabs}</div>`:''}`; /* вкладки — белой полосой под шапкой */
   return band+`<div class="z-w${wide?' wide':''} tb-w tb-${tab||'x'}">${draft}${d.innerHTML}</div>`};
 {const f0=tabsIntoView;tabsIntoView=function(){f0();const w=document.querySelector('.z-tabs'),a=w&&w.querySelector('.on');if(w&&a)w.scrollLeft=Math.max(0,a.offsetLeft+a.offsetWidth-w.clientWidth+16)}}
 
