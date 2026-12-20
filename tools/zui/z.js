@@ -15,7 +15,9 @@ function zTDate(T){const ls=liveSince(T);if(ls)return`<span class="d"><b>${esc(l
   return`<span class="d"><b>${T.date?esc(fdates(T).replace(' '+zYr(),'')):'—'}</b><small>${esc([T.time,days].filter(Boolean).join(' · '))}</small></span>`}
 function zTRes(T,b,kind,o){o=o||{};
   if(o.tag)return`<span class="r"><em class="z-chip warn">${o.tag}</em></span>`;
-  if(kind==='live'){const pl=b.all.filter(m=>m.state!=='bye'),dn=pl.filter(m=>m.state==='done').length;return`<span class="r"><em class="z-chip lv"><i></i>идёт</em>${!T.match&&pl.length?`<span class="z-pr">${dn} из ${pl.length}</span>`:''}</span>`}
+  if(kind==='live'){const pl=b.all.filter(m=>m.state!=='bye'),dn=pl.filter(m=>m.state==='done').length,pc=pl.length?Math.round(dn*100/pl.length):0;
+    /* 20.12.2026: ход турнира — полоска с процентом, как на прежней главной; на телефоне «идёт» стоит справа сверху */
+    return`<span class="r lvr"><em class="z-chip lv"><i></i>идёт</em>${!T.match&&pl.length?`<span class="z-prg" title="Сыграно ${dn} из ${pl.length} встреч"><span class="pl-pb"><u style="width:${pc}%"></u></span><span class="z-pr"><b>${pc}%</b><i> · ${dn} из ${pl.length}</i></span></span>`:''}</span>`}
   if(kind==='soon')return`<span class="zx"><span class="z-btn l2 s">${o.btn||'Подробнее'}</span></span>`;
   if(b&&(b.stop||T.stopAt))return`<span class="r"><em>отбор ·</em><span>вышли ${(T.stopAt||'')||(typeof stQuals==='function'?stQuals(T).length:'')}</span></span>`;
   const w=b&&b.places&&b.places[0]&&b.places[0].ids[0];
