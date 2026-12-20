@@ -12,8 +12,8 @@ with sync_playwright() as p:
       const fp=[...stQuals(A),...stQuals(B)].map(p=>Object.assign({},p));
       const F={id:'fin',title:'Финал',clubId:c.id,city:'Алматы',format:'se',status:'live',players:fp,results:{},pub:true,date:kzDay(0)};S.tournaments.push(F);
       for(let i=0;i<10;i++){const m=build(F).all.find(x=>x.state==='ready');if(!m)break;F.results[m.id]={a:m.a.id,b:m.b.id,sa:2,sb:0,done:true}}
-      location.hash='#t-fin';UI.tab=UI.tab||{};UI.tab['fin']='result';render();const t1=(document.querySelector('.res-q')||{innerText:''}).innerText+(document.querySelector('.th-info').innerText.includes('Отборы:')?' HERO':'');
-      window.__t1=1;location.hash='#t-qa';render();const t2=document.querySelector('.th-info').innerText;
+      location.hash='#t-fin';UI.tab=UI.tab||{};UI.tab['fin']='result';render();const t1=(document.querySelector('.rs-g>section+section')||{innerText:''}).innerText+(document.querySelector('.tb-g .z-meta').innerText.includes('Отборы:')?' HERO':'');
+      window.__t1=1;location.hash='#t-qa';render();const t2=document.querySelector('.tb-g .z-meta').innerText;
       return [stQuals(A).length,t1.includes('Отбор крепкие')&&t1.includes('Отбор сладкие')&&t1.includes('Сетка отбора')&&!t1.includes('HERO'),t2.includes('Финал: Финал')]}""")
     pg.evaluate("()=>{location.hash='#t-fin';render()}");pg.wait_for_timeout(300);pg.screenshot(path='/tmp/ql.png',full_page=True)
     ok=r[0]==4 and r[1] and r[2] and not errs

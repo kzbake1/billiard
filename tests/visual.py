@@ -55,7 +55,7 @@ SCREENS = [
  ('price', None, ["location.hash='#price';scrollTo(0,0)"]),
  ('cabinet', 'club', ["location.hash='#cabinet';UI.cabTab='t';render();scrollTo(0,0)"]),
  ('clubmenu', 'club', ["location.hash='#cabinet';UI.cabTab='m';render();scrollTo(0,0)"]),
- ('newt', 'club', ["location.hash='#cabinet';UI.cabTab='t';render()", "document.querySelector('.btn.blue').click()"]),
+ ('newt', 'club', ["location.hash='#cabinet';UI.cabTab='t';render()", "document.querySelector('[data-act=newT]').click()"]),
  ('reg', 'club', ["location.hash='#t-vt3'", "UI.tab['vt3']='people';render();scrollTo(0,0)"]),
  ('draw', 'club', ["location.hash='#t-vt3'", "UI.tab['vt3']='people';render()", "A.drawOpen&&A.drawOpen({dataset:{}})"]),
  ('ogrid', 'club', ["location.hash='#t-vt1'", "UI.tab['vt1']='grid';render();scrollTo(0,0)"]),

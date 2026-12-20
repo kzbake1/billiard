@@ -1,12 +1,12 @@
 # Реклама: вредный код во всех полях баннера — на главной и в админке (ожидается «ads_xss ok»)
-import os,json;os.system("/home/claude/test/mkcopy.sh")
+import os,json;os.system("sh "+os.path.join(os.path.dirname(os.path.abspath(__file__)),"mkcopy.sh"))
 from playwright.sync_api import sync_playwright
 P=lambda f:"\"'><img src=x onerror=__h('%s')>"%f
 A=lambda f:"1 autofocus onfocus=__h('%s') x="%f
 ad={'id':'11111111-1111-1111-1111-111111111111','advertiser':P('adv'),'eyebrow':A('eye'),'title':P('title'),'subtitle':P('sub'),'button':P('btn'),
     'link':"https://x.kz/\" onmouseover=__h('link') x=\"",'note':P('note'),'amount':"1<img src=x onerror=__h('amount')>",
     'starts_on':"2020-01-01<img src=x onerror=__h('d1')>",'ends_on':"2099-12-31",'enabled':True,'created_at':'2026-11-26'}
-mock=open('/home/claude/test/mock.js').read()
+mock=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'mock.js')).read()
 mock=mock.replace("promo_use:[]};","promo_use:[],ad:["+json.dumps(ad)+"],ad_stat:[{ad_id:'11111111-1111-1111-1111-111111111111',day:\"2026<img src=x onerror=__h('day')>\",views:'1<b>',clicks:'x'}]};",1)
 mock=mock.replace(" if(!isA)return{data:null,error:{message:'Только для администратора'}};",
  " if(n==='current_ads')return{data:window.__AD?[window.__AD]:[]};if(n==='ad_hit')return{data:null};\n if(!isA)return{data:null,error:{message:'Только для администратора'}};",1)

@@ -1,8 +1,8 @@
 # Реклама: баннер под обложкой главной и вкладка «Реклама» в админке (ожидается «ads ok»)
-import os;os.system("/home/claude/test/mkcopy.sh")
+import os;os.system("sh "+os.path.join(os.path.dirname(os.path.abspath(__file__)),"mkcopy.sh"))
 from playwright.sync_api import sync_playwright
 U='https://dhsrklircobualygdacz.supabase.co/storage/v1/object/public/ad-image/11111111-1111-1111-1111-111111111111/'
-mock=open('/home/claude/test/mock.js').read()
+mock=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'mock.js')).read()
 mock=mock.replace("promo_use:[]};","promo_use:[],site_day:[{day:'2026-11-20',visits:40,mobile:30}],ad:[],ad_stat:[{ad_id:'11111111-1111-1111-1111-111111111111',day:'2026-11-20',views:100,clicks:3}]};",1)
 mock=mock.replace(" if(!isA)return{data:null,error:{message:'Только для администратора'}};",
  " if(n==='current_ads'){window.__hits=window.__hits||[];return{data:window.__AD?(Array.isArray(window.__AD)?window.__AD:[window.__AD]):[]}}if(n==='ad_hit'){(window.__hits=window.__hits||[]).push(a.p_kind);return{data:null}}if(n==='site_hit'){(window.__sv=window.__sv||[]).push(a.p_mobile);return{data:null}}\n if(!isA)return{data:null,error:{message:'Только для администратора'}};",1)
@@ -26,7 +26,7 @@ with sync_playwright() as p:
         if 'Реклама' not in a.inner_text():bad.append('label')
         if 'Наклейки <b>и</b> ремонт' not in a.inner_text():bad.append('title escaped')
         if pg.evaluate("getComputedStyle(document.querySelector('.rk-ds a.hads')).backgroundColor")!='rgb(22, 103, 255)':bad.append('not blue')
-        if not pg.evaluate("document.querySelector('.hhero').nextElementSibling.classList.contains('rk-rot')"):bad.append('not after hero')
+        if not pg.evaluate("document.querySelector('.hm-w .rk-rot')"):bad.append('not after hero')
         if pg.evaluate("(window.__hits||[]).filter(x=>x==='view').length")!=1:bad.append('view count')
         pg.evaluate("document.querySelector('.rk-ds a.hads').addEventListener('click',e=>e.preventDefault())");a.click();pg.wait_for_timeout(200)
         if 'click' not in pg.evaluate("window.__hits||[]"):bad.append('click count')
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     if pg.query_selector('.hads'):bad.append('banner without ad')
     f=pg.query_selector('.rk-ds a.hfree')
     if not f or 'Здесь может быть ваша реклама' not in f.inner_text() or not f.get_attribute('href').startswith('https://wa.me/77764308322'):bad.append('free banner')
-    elif not pg.evaluate("document.querySelector('.hhero').nextElementSibling.querySelector('.hfree')"):bad.append('free not after hero')
+    elif not pg.evaluate("document.querySelector('.hm-w .hfree')"):bad.append('free not after hero')
     pg.close()
     pg=page('null',390);pg.goto('file:///home/claude/site_t/index.html');pg.wait_for_timeout(900)
     bx=pg.query_selector('a.hfree').bounding_box()

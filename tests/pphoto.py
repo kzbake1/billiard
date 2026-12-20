@@ -11,11 +11,11 @@ with sync_playwright() as p:
     pg.evaluate("UI.tab[CUR.T.id]='people';render()");pg.wait_for_timeout(300)
     pg.evaluate("A.editP({dataset:{id:'f0'}})");pg.wait_for_timeout(300)
     assert pg.locator('[data-pphoto="f0"]').count()==1,'no photo input'
-    pg.set_input_files('[data-pphoto="f0"]','/home/claude/dbg/face.jpg');pg.wait_for_timeout(1500)
+    pg.set_input_files('[data-pphoto="f0"]',__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'face.jpg'));pg.wait_for_timeout(1500)
     up=pg.evaluate("window.__up");ph=pg.evaluate("CUR.T.players.find(p=>p.id==='f0').photo")
     ok1=up and up[0]=='player-photo' and up[1]=='f0/photo.webp' and up[2]<290000 and 'player-photo/f0/photo.webp?v=' in ph
     pg.evaluate("closeModal();location.hash='#p-f0'");pg.wait_for_timeout(600)
-    ok2=pg.evaluate("!!document.querySelector('.pp-hero .ch-av img')")
+    ok2=pg.evaluate("!!document.querySelector('.z-ph .av img')")
     pg.evaluate("location.hash='#t-ph1'");pg.wait_for_timeout(500);pg.evaluate("A.editP({dataset:{id:'f0'}})");pg.wait_for_timeout(300)
     pg.click('[data-act="pPhotoDel"]');pg.wait_for_timeout(700)
     ok3=pg.evaluate("window.__rm&&window.__rm[0]==='f0/photo.webp'&&!CUR.T.players.find(p=>p.id==='f0').photo")
