@@ -25,6 +25,7 @@ capname	capname ok	python3 tests/capname.py
 pl_diff	pl_diff ok	python3 tests/pl_diff.py
 unbuild	unbuild ok	python3 tests/unbuild.py
 undraw	undraw ok	python3 tests/undraw.py
+seat_reset	seat_reset ok	python3 tests/seat_reset.py
 qlinks	qlinks ok	python3 tests/qlinks.py
 save_hang	save_hang ok	python3 tests/save_hang.py
 late	deep fails 0	node tests/late.js
