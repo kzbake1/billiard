@@ -21,7 +21,7 @@ with sync_playwright() as p:
         pg.evaluate("()=>A.editP({dataset:{id:'e14'}})");pg.wait_for_timeout(300)
         ck(t+'пока ошибки нет, окно не прокручено',pg.evaluate("()=>document.querySelector('#modal .dlg').scrollTop===0&&!document.getElementById('ep-err').textContent"))
         pg.fill('#ep-first','Эдуард');pg.evaluate("()=>document.querySelector('#modal [data-act=saveP]').click()");pg.wait_for_timeout(900);r=pg.evaluate(VIS,'ep-err')
-        ck(t+'отказ сменить имя виден на экране',r.get('vis') and 'уже играл' in r.get('text',''),r)
+        ck(t+'отказ сменить имя виден на экране',r.get('vis') and 'другой клуб' in r.get('text',''),r)
         ck(t+'имя не изменилось, ничего не сохранено',pg.evaluate("()=>S.tournaments.find(t=>t.id==='ep1').players[14].first==='Едуард'&&window.__saved===0"))
         # ошибка в годе рождения у новичка тоже видна
         pg.evaluate("()=>{closeModal();A.editP({dataset:{id:'e3'}})}");pg.wait_for_timeout(300)
