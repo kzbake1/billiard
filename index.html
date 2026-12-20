@@ -180,6 +180,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .m:hover{border-color:var(--ink)}
 .m .row{display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center;gap:6px;padding:4px 12px;font-size:14.5px}
 .m .row+.row{border-top:1px solid var(--line)}
+.m.fl .row{grid-template-columns:minmax(0,1fr) 20px 28px}.m .m-fl{display:block;width:20px;height:15px;border-radius:2px}.m img.m-fl{box-shadow:0 0 0 1px rgba(16,24,40,.14);object-fit:cover}
 .mw{position:relative}
 .m-meta{position:absolute;left:2px;right:2px;bottom:100%;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;line-height:14px;color:#6E6E6E;white-space:nowrap}
 .m-meta>span:first-child{display:inline-flex;align-items:center;gap:5px}
@@ -2853,10 +2854,12 @@ function mCard(T,m,mk){
   const r=m.res,showSc=m.state==='done'||m.state==='live';
   const cls=s=>{if(s.t==='tbd')return'tbd';if(s.t==='bye')return'wo';if(m.state!=='done')return'';return m.winner.t==='p'&&m.winner.id===s.id?'win':'lose'};
   const fo=foraOf(T,m);
-  const row=(s,sc)=>`<div class="row ${cls(s)}"${s.t==='p'?` data-pid="${s.id}"`:''}><span class="n">${s.t==='tbd'?'&nbsp;':s.t==='bye'?'<i class="by">без соперника</i>':esc(pname(T,s))}${vfS(T,s)}${fo&&s.t==='p'&&s.id===fo.id?`<i class="fb" title="Фора ${fo.n} шар${fo.n>1&&fo.n<5?'а':fo.n>4?'ов':''}">+${fo.n}</i>`:''}</span><span class="sc">${showSc?sc:''}</span></div>`;
+  /* 21.12.2026: в международном турнире рядом с игроком — флаг его страны (страна из карточки участника; нет страны в списке — пустое место) */
+  const intl=T.category==='Международный';const fl=s=>{if(!intl)return'';const q=s.t==='p'&&(T.players||[]).find(x=>x.id===s.id);const k=q&&CTRY[String(q.country||'').trim().toLowerCase()];return k?`<img class="m-fl" src="/flags/${k}.svg" alt="${esc(q.country)}" title="${esc(q.country)}" width="20" height="15">`:'<i class="m-fl"></i>'};
+  const row=(s,sc)=>`<div class="row ${cls(s)}"${s.t==='p'?` data-pid="${s.id}"`:''}><span class="n">${s.t==='tbd'?'&nbsp;':s.t==='bye'?'<i class="by">без соперника</i>':esc(pname(T,s))}${vfS(T,s)}${fo&&s.t==='p'&&s.id===fo.id?`<i class="fb" title="Фора ${fo.n} шар${fo.n>1&&fo.n<5?'а':fo.n>4?'ов':''}">+${fo.n}</i>`:''}</span>${fl(s)}<span class="sc">${showSc?sc:''}</span></div>`;
   const tm=m.state==='done'&&r&&r.ts?new Date(r.ts).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}):'';
   const st={live:m.res&&m.res.paused?'<span class="mst">пауза</span>':`<span class="mst live">● играют</span>`,ready:hasFree(T)?'<span class="mst ok">● на очереди</span>':'<span class="mst">ждут стола</span>',bye:''}[m.state]||'';
-  const rcls=m.state==='ready'&&!hasFree(T)?' nofree':'';return`<div class="mw" data-no="${m.no}"><div class="m-meta"><span>${mk?`<b class="mk ${mk.c}">${mk.n}</b>`:'№'+m.no}${m.state==='live'&&r&&r.table?' · <b class="m-tb">стол '+r.table+'</b>'+(tvOf(T,r.table)?' · ТВ':''):''}${r&&r.video&&(m.state==='live'||m.state==='done')?`<a class="m-tv" href="${esc(r.video)}" target="_blank" rel="noopener" data-act="ext" title="${m.state==='live'?'Смотреть трансляцию':'Запись встречи'}" aria-label="Трансляция">${IC.play}</a>`:''}</span>${st}</div><div class="m s-${m.state}${rcls}" data-act="match" data-mid="${m.id}">${row(m.a,scTxt(r,'a'))}${row(m.b,scTxt(r,'b'))}</div></div>`;
+  const rcls=m.state==='ready'&&!hasFree(T)?' nofree':'';return`<div class="mw" data-no="${m.no}"><div class="m-meta"><span>${mk?`<b class="mk ${mk.c}">${mk.n}</b>`:'№'+m.no}${m.state==='live'&&r&&r.table?' · <b class="m-tb">стол '+r.table+'</b>'+(tvOf(T,r.table)?' · ТВ':''):''}${r&&r.video&&(m.state==='live'||m.state==='done')?`<a class="m-tv" href="${esc(r.video)}" target="_blank" rel="noopener" data-act="ext" title="${m.state==='live'?'Смотреть трансляцию':'Запись встречи'}" aria-label="Трансляция">${IC.play}</a>`:''}</span>${st}</div><div class="m s-${m.state}${rcls}${intl?' fl':''}" data-act="match" data-mid="${m.id}">${row(m.a,scTxt(r,'a'))}${row(m.b,scTxt(r,'b'))}</div></div>`;
 }
 function bracketHTML(T,rounds,opt){opt=opt||{};
   const rs=rounds.map((rd,i)=>{const n=rd.matches.length,nx=rounds[i+1]?rounds[i+1].matches.length:0;const join=!!nx&&n===nx*2;const step=join?2:1;const groups=[];
