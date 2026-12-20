@@ -2188,16 +2188,20 @@ function merge3(b,l,s){b=b||{};l=l||{};s=s||{};const out={};const ks=o=>Object.k
     if(j){if(rb[k]!==undefined)R[k]=rb[k];else delete R[k];if(typeof toast==='function'&&typeof setTimeout==='function')setTimeout(()=>toast('Стол '+rs[j].table+' уже занят — встречу начали с другого устройства. Выберите другой стол'),50)}}
   out.results=R;return out}
 function applyData(T,d){Object.keys(T).forEach(k=>{if(k!=='id'&&k!=='clubId')delete T[k]});Object.assign(T,JSON.parse(jsq(d)))}
-async function saveT1(T){const base=JSON.parse(SNAP.t[T.id]);const sent=tData(T);let r={};
+async function saveT1(T){const base=JSON.parse(SNAP.t[T.id]);
+  // 20.12.2026: снимок отправляемого — отдельная копия. Раньше он ссылался на живые объекты турнира: если за время записи (1–3 с) нажимали «Завершить встречу»,
+  // снимок менялся вместе с ними, сайт считал завершение уже записанным и больше его не отправлял — на сервере встреча оставалась «играют» и потом «откатывалась».
+  const sent=JSON.parse(jsq(tData(T)));let r={};
   // запись с проверкой версии (_r): если сетку успел поменять другой телефон, база отклонит запись (conflict) — перечитываем и сливаем заново
   for(let tryN=0;tryN<8;tryN++){
     const {data:row,error}=await sb.from('tournament').select('data').eq('id',T.id).maybeSingle();if(error)return{error};
     const rev=row&&row.data?(+row.data._r||0):0;
     const sv=row&&row.data?noW(cleanData(row.data)):null;const merged=merge3(base,sent,sv||base);
     if(sv&&jsq(merged)===jsq(sv)){SNAP.t[T.id]=jsq(merged);const now=tData(T);const fin=merge3(sent,now,merged);if(jsq(fin)!==jsq(now)){applyData(T,fin);softRender()}return{}}
+    const mj=jsq(merged);
     r=await sb.from('tournament').update({data:Object.assign({},merged,{_w:wTag(T.id),_v:APP_V,_r:rev+1})}).eq('id',T.id);
     if(r.error&&/conflict/.test(r.error.message||'')){await new Promise(z=>setTimeout(z,80+Math.random()*250));continue}
-    if(!r.error){REV[T.id]=Math.max(REV[T.id]||0,rev+1);SNAP.t[T.id]=jsq(merged);OWN_TS[T.id]=Date.now();const now=tData(T);const fin=merge3(sent,now,merged);if(jsq(fin)!==jsq(now)){applyData(T,fin);softRender()}}
+    if(!r.error){REV[T.id]=Math.max(REV[T.id]||0,rev+1);SNAP.t[T.id]=mj;OWN_TS[T.id]=Date.now();const now=tData(T);const fin=merge3(sent,now,merged);if(jsq(fin)!==jsq(now)){applyData(T,fin);softRender()}}
     return r}
   return r}
 async function doSave(){
