@@ -24,8 +24,10 @@ function zTRes(T,b,kind,o){o=o||{};
   return w?`<span class="r"><i class="z-tro">${ZI.trophy}</i><b>${esc(pname(T,P(w)))}${vfS(T,P(w))}</b></span>`:'<span class="r"><em>—</em></span>'}
 function zTRow(T,b,kind,o){o=o||{};const c=club(T.clubId);const kg=clubCtry({city:T.city||c.city})==='KG';
   const fl=kg?'<img class="h-fl" src="/flags/kg.svg" alt="Кыргызстан" title="Кыргызстан" width="20" height="15">':'';
-  let pl='';if(o.place){const v=tVen(T),cy=T.city||c.city;const ad=[cy,v&&v.id?(club(v.id).address||''):v?'':(c.address||'')].filter(Boolean).join(', ');pl=`<span class="p">${ZI.pin}<b>${esc((v&&v.name)||c.name||'—')}</b>${ad?`<span>· ${esc(ad)}</span>`:''}</span>`}
-  return`<a class="z-lr tr ${o.cls||''}" href="#t-${T.id}">${zTDate(T)}<span class="t"><b>${fl}${esc(T.title||'Без названия')}${rTag(T)||''}</b><small>${esc([T.match?'Встреча':'',T.discipline].filter(Boolean).join(' · '))}</small></span>${pl}<span class="n z-num">${T.match&&T.status!=='reg'?mScoreH(T):T.players.length+ZI.ppl}</span>${zTRes(T,b,kind,o)}${o.go?`<span class="zgo">${ZI.chev}</span>`:''}</a>`}
+  const ds=[T.match?'Встреча':'',T.discipline].filter(Boolean).join(' · ');
+  /* 21.12.2026: на телефоне под названием одна серая строка «клуб · город · дисциплина» (улица и значок — только на компьютере) */
+  let pl='';if(o.place){const v=tVen(T),cy=T.city||c.city;const st=v&&v.id?(club(v.id).address||''):v?'':(c.address||'');pl=`<span class="p">${ZI.pin}<b>${esc((v&&v.name)||c.name||'—')}</b>${cy||st?`<span class="ci">· ${esc(cy||st)}</span>`:''}${cy&&st?`<span class="ad">, ${esc(st)}</span>`:''}${ds?`<span class="ds">· ${esc(ds)}</span>`:''}</span>`}
+  return`<a class="z-lr tr ${o.cls||''}" href="#t-${T.id}">${zTDate(T)}<span class="t"><b>${fl}${esc(T.title||'Без названия')}${rTag(T)||''}</b><small>${esc(ds)}</small></span>${pl}<span class="n z-num">${T.match&&T.status!=='reg'?mScoreH(T):T.players.length+ZI.ppl}</span>${zTRes(T,b,kind,o)}${o.go?`<span class="zgo">${ZI.chev}</span>`:''}</a>`}
 const zTHead=(last,cls,place)=>`<div class="z-lh ${cls||''}"><span>Дата</span><span>Турнир</span>${place?'<span>Место</span>':''}<span>Игроки</span><span>${last}</span></div>`;
 
 /* ---------- Главная ---------- */
@@ -43,8 +45,8 @@ renderHome=function(){
   <div class="hm-st"><span><b>${nT}</b> ${plW(nT,['турнир','турнира','турниров'])}</span><span><b>${nPl}</b> ${plW(nPl,['игрок','игрока','игроков'])}</span><a href="#clubs"><b>${nClubs}</b> клуб${plural(nClubs)}</a></div></div></section>`;
   const join=S.session?'':zCta('Проводите бильярдные турниры?','Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.');
   const spons=`<section class="hm-sp"><p>Спонсоры</p><div><img src="/sponsors/chimba.svg" alt="Chimba" loading="lazy"><img src="/sponsors/pro-billiards-kazakhstan.png" alt="Pro Billiards Kazakhstan" loading="lazy"></div></section>`;
-  const card=(t,n,head,rows,extra)=>`<section class="z-card hm-c"><div class="hm-lt"><b>${t}</b><span>${n}</span></div>${head==null?'':zTHead(head,'hm-r',1)}${rows}${extra||''}</section>`; /* head==null — без строки с названиями столбцов (короткие блоки) */
-  const cards=[live.length?card('Сейчас идут',live.length,null,live.map(x=>zTRow(x.T,x.b,'live',{place:1,cls:'hm-r'})).join('')):'',
+  const card=(t,n,head,rows,extra,live)=>`<section class="z-card hm-c${live?' hm-live':''}"><div class="hm-lt"><b>${live?'<i class="lv-dot"></i>':''}${t}</b><span>${n}</span></div>${head==null?'':zTHead(head,'hm-r',1)}${rows}${extra||''}</section>`; /* head==null — без строки с названиями столбцов (короткие блоки) */
+  const cards=[live.length?card('Сейчас идут',live.length,null,live.map(x=>zTRow(x.T,x.b,'live',{place:1,cls:'hm-r'})).join(''),'',1):'',
     soon.length?card('Скоро',soon.length,null,soon.map(x=>zTRow(x.T,null,'soon',{place:1,cls:'hm-r'})).join('')):'',
     done.length?card('Завершённые',done.length,'Победитель',dn.map(x=>zTRow(x.T,x.b,'done',{place:1,cls:'hm-r'})).join(''),done.length>10?`<button class="z-more" data-act="homeMore">${more?'Свернуть':'Показать все · '+done.length}</button>`:''):''].filter(Boolean);
   if(!cards.length)cards.push(`<section class="z-card hm-c hm-e">${S.session?'Турниров пока нет.<br><br><button class="z-btn" data-act="newT">'+ZI.plus+'Создать первый турнир</button>':'Турниров пока нет. Они появятся здесь, когда клубы их создадут.'}</section>`);
