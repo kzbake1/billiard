@@ -2342,6 +2342,8 @@ const tById=id=>S.tournaments.find(t=>t.id===id)||(needT(id),undefined);
 const club=id=>S.clubs.find(c=>c.id===id)||{name:'—',city:''};
 const isOwner=T=>S.session&&S.session===T.clubId;
 /* сетку можно отменить, пока турнир не начался: ни одна встреча не поставлена на стол и не имеет счёта */
+// закреплённые места опоздавших (seat, lgrp) относятся к уже построенной сетке: при отмене сетки, новой жеребьёвке и новой схеме их снимаем — иначе такой игрок вытолкнет другого из новой сетки
+const unseat=T=>(T.players||[]).forEach(p=>{delete p.seat;delete p.lgrp});
 const canUndraw=T=>!!T&&T.status==='reg'&&!!T.drawn&&!T.match&&!T.parent;
 const canUnbuild=T=>!!T&&T.status==='live'&&!T.closed&&!T.match&&!T.parent&&!T.stages&&!Object.keys(T.results||{}).length;
 function tStatus(T,b){if(T.status==='reg')return'reg';return(b||build(T)).finished?'done':'live'}
@@ -4539,11 +4541,11 @@ const A={
   askUnbuild(el){const T=tById(el.dataset.id);UI.tmenu=null;render();if(!T||!isOwner(T)||!canUnbuild(T))return;
     openModal(`<div class="dlg-h"><h3>Отменить сетку?</h3><button class="x" data-act="close">×</button></div><p style="margin:0 0 6px"><b>${esc(T.title)}</b></p><p class="muted" style="margin:0 0 20px">Турнир вернётся в подготовку. Участники и номера жеребьёвки останутся — список можно поправить и построить сетку заново.</p><div class="pm-acts"><button class="btn blue" data-act="unbuildT" data-id="${T.id}">Да, отменить сетку</button><button class="btn ghost" data-act="close">Нет</button></div>`)},
   unbuildT(el){const T=tById(el.dataset.id);closeModal();if(!T||!isOwner(T))return;if(!canUnbuild(T)){render();toast('Турнир уже начался — сетку отменить нельзя');return}
-    T.status='reg';T.results={};delete T.draw;delete T.poPerm;UI.tab[T.id]='people';save();render();toast('Сетка отменена — турнир снова в подготовке')},
+    T.status='reg';T.results={};delete T.draw;delete T.poPerm;unseat(T);UI.tab[T.id]='people';save();render();toast('Сетка отменена — турнир снова в подготовке')},
   askUndraw(el){const T=tById(el.dataset.id);const menu=!!UI.tmenu;UI.tmenu=null;UI.dm=null;if(menu)render();if(!T||!isOwner(T)||!canUndraw(T)){closeModal();return}
     openModal(`<div class="dlg-h"><h3>Отменить жеребьёвку?</h3><button class="x" data-act="close">×</button></div><p style="margin:0 0 6px"><b>${esc(T.title)}</b></p><p class="muted" style="margin:0 0 20px">Номера участников сбросятся. Сами участники останутся — жеребьёвку можно будет провести заново.</p><div class="pm-acts"><button class="btn blue" data-act="undrawT" data-id="${T.id}">Да, отменить</button><button class="btn ghost" data-act="close">Нет</button></div>`)},
   undrawT(el){const T=tById(el.dataset.id);closeModal();if(!T||!isOwner(T))return;if(!canUndraw(T)){render();if(T.status!=='reg')toast('Сетка уже построена — сначала отмените сетку');return}
-    T.drawn=false;T.seeds=0;T.players.forEach(p=>{delete p.no;p.seed=false});delete T.draw;delete T.poPerm;UI.dm=null;UI.psort={k:'pos',d:1};save();render();toast('Жеребьёвка отменена')},
+    T.drawn=false;T.seeds=0;unseat(T);T.players.forEach(p=>{delete p.no;p.seed=false});delete T.draw;delete T.poPerm;UI.dm=null;UI.psort={k:'pos',d:1};save();render();toast('Жеребьёвка отменена')},
   cancelConfirm(){UI.confirm=null;render()},
   delT(el){closeModal();const id=el.dataset.id,ix=S.tournaments.findIndex(t=>t.id===id),T=S.tournaments[ix],sj=SNAP.t[id];S.tournaments=S.tournaments.filter(t=>t.id!==id);UI.confirm=null;save();go('cabinet');
     if(T)toast('Турнир удалён',{label:'Вернуть',fn:()=>{if(S.tournaments.some(t=>t.id===id))return;S.tournaments.splice(Math.min(ix,S.tournaments.length),0,T);render();
@@ -4617,9 +4619,9 @@ const A={
   drawOpen(){UI.dm=null;openModal(drawHTML(CUR.T))},
   drawMan(){const T=CUR.T;UI.dm={nums:{}};if(T.drawn)T.players.forEach(p=>{if(p.no)UI.dm.nums[p.id]=p.no});openModal(drawHTML(T));drawCheck()},
   drawBack(){UI.dm=null;openModal(drawHTML(CUR.T))},
-  drawManSave(){const T=CUR.T;if(!isOwner(T)||T.status!=='reg'||!drawCheck())return;T.players.forEach(p=>{p.no=+UI.dm.nums[p.id];p.seed=false});T.players.sort((a,b)=>a.no-b.no);T.drawn=true;T.seeds=0;UI.psort={k:'pos',d:1};UI.dm=null;save();closeModal();render();toast('Жеребьёвка сохранена')},
+  drawManSave(){const T=CUR.T;if(!isOwner(T)||T.status!=='reg'||!drawCheck())return;unseat(T);T.players.forEach(p=>{p.no=+UI.dm.nums[p.id];p.seed=false});T.players.sort((a,b)=>a.no-b.no);T.drawn=true;T.seeds=0;UI.psort={k:'pos',d:1};UI.dm=null;save();closeModal();render();toast('Жеребьёвка сохранена')},
   drawApply(){const T=CUR.T;if(T.status!=='reg')return;UI.dm=null;const a=T.players.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-    a.forEach((p,i)=>{p.no=i+1;p.seed=false});T.players=a;T.drawn=true;T.seeds=0;UI.psort={k:'pos',d:1};save();closeModal();render();toast('Жеребьёвка проведена')},
+    a.forEach((p,i)=>{p.no=i+1;p.seed=false});T.players=a;unseat(T);T.drawn=true;T.seeds=0;UI.psort={k:'pos',d:1};save();closeModal();render();toast('Жеребьёвка проведена')},
   addQuals(el){const T=CUR.T;if(!isOwner(T)||T.status!=='reg')return;const t=tById(el.dataset.id);if(!t)return;let n=0;stQuals(t).forEach(p=>{if(T.players.some(x=>x.id===p.id))return;const c=Object.assign({},p);delete c.no;delete c.seed;delete c.grp;T.players.push(pub(c));n++});save();render();toast('Добавлено: '+n)},
   splitOpen(){const T=CUR.T;UI.tmenu=null;const hasL=new Set(T.players.map(p=>p.lvl).filter(Boolean)).size>1;UI.sp={by:hasL?'lvl':'man',k:4,race:T.raceTo||4,age:21,names:['Группа 1','Группа 2'],ov:{}};openModal(splitHTML(T))},
   spBy(el){UI.sp.by=el.dataset.v;openModal(splitHTML(CUR.T))},
@@ -4646,7 +4648,7 @@ const A={
     const upd={last,first,name:last+' '+first,sex:v('ep-sex'),birth:yb?String(y):'',country:v('ep-st'),city:normCity(v('ep-gr')),club:v('ep-club'),rank:v('ep-rank'),lvl:v('ep-lvl')};Object.assign(p,upd);
     const r=(c.roster||[]).find(x=>x.id===p.id);if(r)Object.assign(r,upd);save();closeModal();render();toast('Сохранено')},
   drawT(){const T=CUR.T;if(T.status!=='reg')return;const a=T.players.map((p,i)=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-    T.players.forEach((p,i)=>p.no=a[i]);T.players.sort((x,y)=>x.no-y.no);T.drawn=true;UI.psort={k:'pos',d:1};save();render();toast('Жеребьёвка проведена')},
+    T.players.forEach((p,i)=>p.no=a[i]);T.players.sort((x,y)=>x.no-y.no);unseat(T);T.drawn=true;UI.psort={k:'pos',d:1};save();render();toast('Жеребьёвка проведена')},
   schOpen(){const T=CUR.T;UI.tmenu=null;UI.sch={stop:!!T.stopAt&&!T.parent,stopN:+T.stopAt||0,third:!!T.third,format:T.format||'de',playoff:T.playoff===undefined?'auto':T.playoff,gc:(T.groups&&T.groups.count)||4,ga:(T.groups&&T.groups.advance)||2,race:isCont(T)&&(T.raceTo||0)<10?50:(T.raceTo||4)};if(UI.sch.format==='de'&&!playoffK({playoff:UI.sch.playoff},T.players.length)){UI.sch.format='de';UI.sch.playoff='auto';if(!playoffK({playoff:'auto'},T.players.length))UI.sch.format='se'}if(document.querySelector('.pop'))render();openModal(schHTML(T))},
   schIn(el){const u=UI.sch,k=el.dataset.sch;if(k==='grid'){const [f,p]=el.value.split(':');u.format=f;if(f==='de')u.playoff=+p;openModal(schHTML(CUR.T));return}u[k]=k==='third'||k==='stop'?el.checked:k==='playoff'?(el.value==='auto'?'auto':+el.value):el.value;openModal(schHTML(CUR.T))},
   schSet(el){const u=UI.sch,k=el.dataset.k,v=el.dataset.v;u[k]=k==='playoff'?(v==='auto'?'auto':+v):k==='stopN'?+v:v;openModal(schHTML(CUR.T))},
@@ -4656,7 +4658,7 @@ const A={
   schApply(){const T=CUR.T,u=UI.sch,e=document.getElementById('sch-err');if(!isOwner(T))return;if(T.status==='reg'&&(!T.drawn||T.players.some(p=>!p.no))){e.textContent='Сначала проведите жеребьёвку';return}if(Object.keys(T.results||{}).length&&T.status!=='reg'){e.textContent='Матчи уже сыграны — схему менять нельзя';return}if(T.bv===2&&!Object.keys(T.results||{}).length)T.bv=3;
     if(u.format==='gp'&&u.ga>=Math.floor(T.players.length/u.gc)){e.textContent='Из группы выходит слишком много игроков для такого состава';return}
     T.format=u.format;T.playoff=u.format==='de'?u.playoff:undefined;const pK=playoffK({playoff:u.playoff},T.players.length);const stK=u.stop&&u.format==='de'&&!T.parent&&pK?([pK,pK/2,pK/4].filter(x=>x>=4).includes(u.stopN)?u.stopN:pK):0;if(stK)T.stopAt=stK;else if(!T.parent)delete T.stopAt;T.third=!!u.third&&u.format!=='rr'&&!stK;T.groups={count:u.gc,advance:u.ga};T.raceTo=u.race;T.seedMode='list';delete T.draw;delete T.poPerm;
-    T.players.sort((x,y)=>(x.no||1e9)-(y.no||1e9));T.status='live';T.results={};UI.tab[T.id]='grid';save();closeModal();render();toast('Сетка построена')},
+    unseat(T);T.players.sort((x,y)=>(x.no||1e9)-(y.no||1e9));T.status='live';T.results={};UI.tab[T.id]='grid';save();closeModal();render();toast('Сетка построена')},
   printPlaces(){if(!CUR||!CUR.T||!isOwner(CUR.T))return;const T=CUR.T,b=CUR.b;if(!b.places)return;const c=club(T.clubId);let box=document.getElementById('printbox');if(!box){box=document.createElement('div');box.id='printbox';document.body.appendChild(box)}
     const ST={};const add=id=>ST[id]||(ST[id]={pl:0,w:0,l:0,ff:0,fa:0});
     (b.all||[]).forEach(m=>{if(m.state!=='done'||!m.res||m.a.t!=='p'||m.b.t!=='p')return;const r=m.res,A=add(m.a.id),B=add(m.b.id);A.pl++;B.pl++;A.ff+=+r.sa||0;A.fa+=+r.sb||0;B.ff+=+r.sb||0;B.fa+=+r.sa||0;
