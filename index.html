@@ -2859,10 +2859,22 @@ const zSc=e=>e.closest('.uni,.bracket')||e.parentElement;
 // Там мелкий масштаб добираем через transform (текст уменьшается вместе с сеткой), а место под сетку подрезаем отрицательными отступами.
 const SAF_Z=(()=>{try{const u=navigator.userAgent;return/Safari\//.test(u)&&/Macintosh/.test(u)&&!/Chrome|Chromium|CriOS|FxiOS|Edg\//.test(u)&&!(navigator.maxTouchPoints>0)}catch(e){return false}})();
 const Z_MIN=.7;
-function zApply(e,z){if(!SAF_Z||z>=Z_MIN){e.style.zoom=z;if(e.style.transform){e.style.transform='';e.style.transformOrigin='';e.style.marginRight='';e.style.marginBottom=''}return}
-  const zB=z/Z_MIN;e.style.transform='';e.style.marginRight='';e.style.marginBottom='';e.style.zoom=Z_MIN;
-  const r=e.getBoundingClientRect();e.style.transformOrigin='0 0';e.style.transform='scale('+zB+')';
-  e.style.marginRight=(-(r.width*(1-zB))/Z_MIN)+'px';e.style.marginBottom=(-(r.height*(1-zB))/Z_MIN)+'px'}
+// 20.12.2026: на части телефонов CSS zoom сжимает только рамки, а текст остаётся крупным (имена не влезают, подписи наезжают).
+// Проверяем браузер пробой: 0 — zoom уменьшает текст как надо; 1 — текст упирается в минимальный размер на мелком масштабе; 2 — текст не меняется вовсе (или zoom не поддержан).
+// При 1 мелкий масштаб добираем через transform, при 2 — весь масштаб через transform.
+let ZFIX=null;
+function zFix(){if(ZFIX!=null)return ZFIX;if(!document.body)return SAF_Z?1:0;let f=0;
+  try{const mk=z=>{const d=document.createElement('div');d.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:15px/1 sans-serif;zoom:'+z;const sp=document.createElement('span');sp.textContent='ННННННННННННННННННННННННН';d.appendChild(sp);document.body.appendChild(d);const w=sp.getBoundingClientRect().width;d.remove();return w};
+    const w1=mk(1),r=w1>0?mk(.4)/w1:0;f=r>.9?2:r>.47?1:0}catch(e){}
+  try{const q=/[?&]zfix=([012])/.exec(location.search);if(q)f=+q[1]}catch(e){}
+  if(SAF_Z&&!f)f=1;return ZFIX=f}
+const zPart=z=>{const f=zFix();return f===2?1:f===1?Math.max(z,Z_MIN):z};
+function zApply(e,z){const zP=zPart(z);if(zP===z){e.style.zoom=z;if(e.style.transform){e.style.transform='';e.style.transformOrigin='';e.style.marginRight='';e.style.marginBottom=''}return}
+  const zB=z/zP;e.style.transform='';e.style.marginRight='';e.style.marginBottom='';e.style.zoom=zP;
+  const r=e.getBoundingClientRect(),h0=e.offsetHeight;e.style.transformOrigin='0 0';e.style.transform='scale('+zB+')';
+  e.style.marginRight=(-(r.width*(1-zB))/zP)+'px';e.style.marginBottom=(-(r.height*(1-zB))/zP)+'px';
+  // маленькая сетка растянута по высоте области: от отступа её высота меняется — подбираем отступ так, чтобы после уменьшения она снова заняла область целиком
+  if(Math.abs(e.offsetHeight-h0)>1){e.style.marginBottom=(h0-h0/zB)+'px';const h2=e.offsetHeight;if(Math.abs(h2-h0/zB)>1)e.style.marginBottom=(-(h2*(1-zB)))+'px'}}
 function setZoom(z,cx,cy){z=Math.round(Math.min(1.5,Math.max(.4,z))*100)/100;if(z===ZOOM)return;const z0=ZOOM;ZOOM=z;
   document.querySelectorAll('.zm').forEach(e=>{const sc=zSc(e),pr=sc.getBoundingClientRect(),er=e.getBoundingClientRect();
     const vs=sc.scrollHeight>sc.clientHeight+2;
@@ -2878,14 +2890,14 @@ function setZoom(z,cx,cy){z=Math.round(Math.min(1.5,Math.max(.4,z))*100)/100;if(
   document.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();if(!inB(e))return;setZoom(ZOOM*Math.exp(-e.deltaY*.01),e.clientX,e.clientY)},{passive:false});
   // щипок: во время жеста — плавное превью (transform), после — точный зум в точке между пальцами
   let P=null,touch=false;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-  const end=()=>{if(!P)return;const p=P;P=null;p.el.style.transform='';p.el.style.transformOrigin='';p.el.style.willChange='';if(Math.abs(p.k-1)>.01)setZoom(p.z0*p.k,p.cx,p.cy)};
+  const end=()=>{if(!P)return;const p=P;P=null;p.el.style.willChange='';if(p.fx)zApply(p.el,p.z0);else{p.el.style.transform='';p.el.style.transformOrigin=''}if(Math.abs(p.k-1)>.01)setZoom(p.z0*p.k,p.cx,p.cy)};
   document.addEventListener('touchstart',e=>{touch=true;const b=inB(e);
     if(e.touches.length===2&&b){end();const el=b.classList.contains('zm')?b:(b.querySelector('.zm')||b.closest('.zm'));if(!el)return;
       const t=e.touches,cx=(t[0].clientX+t[1].clientX)/2,cy=(t[0].clientY+t[1].clientY)/2,r=el.getBoundingClientRect();
-      P={el,d0:dist(t)||1,z0:ZOOM,k:1,cx,cy};
-      el.style.transformOrigin=((cx-r.left)/r.width*100)+'% '+((cy-r.top)/r.height*100)+'%';el.style.willChange='transform'}
+      const zP=zPart(ZOOM);P={el,d0:dist(t)||1,z0:ZOOM,k:1,cx,cy,fx:zP!==ZOOM,zP,zB:ZOOM/zP,ox:cx-r.left,oy:cy-r.top};
+      if(!P.fx)el.style.transformOrigin=((cx-r.left)/r.width*100)+'% '+((cy-r.top)/r.height*100)+'%';el.style.willChange='transform'}
     else if(e.touches.length!==2)end()},{passive:true});
-  document.addEventListener('touchmove',e=>{if(P&&e.touches.length===2){e.preventDefault();P.k=Math.min(1.5,Math.max(.4,P.z0*dist(e.touches)/P.d0))/P.z0;P.el.style.transform='scale('+P.k+')'}},{passive:false});
+  document.addEventListener('touchmove',e=>{if(P&&e.touches.length===2){e.preventDefault();P.k=Math.min(1.5,Math.max(.4,P.z0*dist(e.touches)/P.d0))/P.z0;P.el.style.transform=P.fx?'translate('+(P.ox*(1-P.k)/P.zP)+'px,'+(P.oy*(1-P.k)/P.zP)+'px) scale('+(P.zB*P.k)+')':'scale('+P.k+')'}},{passive:false});
   document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!inB(e))e.preventDefault()},{passive:false});document.addEventListener('gestureend',e=>{if(!inB(e))e.preventDefault()});
   document.addEventListener('touchend',e=>{if(!e.touches||e.touches.length<2)end()},{passive:true});document.addEventListener('touchcancel',end,{passive:true});
   let g0=1;document.addEventListener('gesturestart',e=>{e.preventDefault();if(touch||!inB(e))return;g0=ZOOM});
@@ -2947,7 +2959,7 @@ function midLine(e){let ln=e.querySelector(':scope>.bk-mid');const rs=[...e.quer
   const sl=fin.querySelector('.slot'),so=offIn(sl,e),co=offIn(card,e);if(!so||!co){if(ln)ln.remove();return}
   if(!ln){ln=document.createElement('div');ln.className='bk-mid';ln.setAttribute('aria-hidden','true');e.prepend(ln)}
   ln.style.top=(so.y+sl.offsetHeight/2-.5).toFixed(1)+'px';ln.style.width=Math.max(0,Math.round(co.x))+'px'}
-function ztFit(e){if(SAF_Z&&e.classList.contains('zm'))zApply(e,ZOOM);midLine(e)}
+function ztFit(e){if(zFix()&&e.classList.contains('zm'))zApply(e,ZOOM);midLine(e)}
 function uniInit(){const el=document.querySelector('.uni');if(!el)return;el.querySelectorAll('.uni .bracket').forEach(bk=>{const rs=[...bk.children].filter(c=>c.classList.contains('round'));if(rs.length)bk.style.width=(rs.reduce((x,c)=>x+c.offsetWidth,0)+28*(rs.length-1))+'px'});el.querySelectorAll('.zt').forEach(ztFit);const k=el.dataset.id;if(UNI_X[k]==null){const ub=el.querySelector('.ub');UNI_X[k]=Math.max(0,ub.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft-130*ZOOM)}el.scrollLeft=UNI_X[k];el.onscroll=()=>{UNI_X[k]=el.scrollLeft}}
 function uniHTML(T,b){const f=flow(T);const L=b.lb.length;const pl=[];let p=b.K+1;for(let i=L-1;i>=0;i--){const n=b.lb[i].matches.length;pl[i]=n>1?p+'–'+(p+n-1):''+p;p+=n}
   const dests=new Set();b.wb.forEach((rd,i)=>{if(i>=1)rd.matches.forEach(m=>{if(f.l[m.no])dests.add(f.l[m.no])})});
