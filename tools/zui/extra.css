@@ -30,3 +30,44 @@
 .z .tb-w .np-top .lt-p>.row2{grid-row:3}
 .z .tb-w .np-top .lt-p>.lt-go{grid-column:2;grid-row:3;margin:0;width:auto}
 @media(max-width:760px){.z .tb-w .np-top .lt-p>.lt-go{grid-column:1;grid-row:4;width:100%;margin-top:12px}}
+
+/* 20.12.2026: ход идущего турнира в строке списка — полоска с процентом */
+.z .z-lr .r.lvr{gap:12px}
+.z .z-prg{display:flex;flex-direction:column;gap:6px;flex:1 1 0;min-width:0;max-width:140px}
+.z .z-prg .pl-pb{width:100%}
+.z .z-prg .z-pr{font-size:12px;line-height:14px;white-space:nowrap}
+.z .z-prg .z-pr b{font-weight:600;color:var(--ink)}.z .z-prg .z-pr i{font-style:normal}
+@media(min-width:761px) and (max-width:1020px){.z .z-prg .z-pr i{display:none}.z .z-prg{max-width:90px}}
+@media(max-width:760px){
+.z .z-lr.tr{grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-areas:"d n c" "t t t" "p p p" "r r r"}
+.z .z-lr.tr.cb-r{grid-template-areas:"d n c" "t t t" "r r r"!important}
+.z .z-lr.tr .d,.z .z-lr.tr .n{align-self:center}
+.z .z-lr.tr .r.lvr{display:contents}
+.z .z-lr.tr .r.lvr>.z-chip{grid-area:c;align-self:center;margin-left:10px}
+.z .z-lr.tr .r.lvr>.z-prg{grid-area:r;margin-top:14px;max-width:none;flex-direction:row;align-items:center;gap:12px}
+.z .z-lr.tr .r.lvr>.z-prg .pl-pb{flex:1 1 0;width:auto;min-width:0}
+.z .z-lr.tr .r.lvr>.z-prg .z-pr{flex:none;font-size:13px}
+}
+
+/* 21.12.2026: порядок в карточке турнира на телефоне — название главное, одна серая строка, полоски одной длины; на главной «идёт» один раз, точкой в заголовке блока */
+.z .z-lr .p .ad{overflow:hidden;text-overflow:ellipsis}.z .z-lr .p .ci{flex:none}.z .z-lr .p .ad{margin-left:-6px}
+.z .z-lr .p .ds{display:none}
+.z .hm-lt .lv-dot{display:none}
+@media(max-width:760px){
+.z .hm-lt .lv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+.z .z-lr.tr{padding:14px 16px}
+.z .z-lr.tr .d b{color:var(--sub);font-weight:500}.z .z-lr.tr .d small{color:var(--mute)}
+.z .z-lr.tr .n{color:var(--mute)}
+.z .z-lr.tr .t{margin-top:6px}
+.z .z-lr.tr.hm-r .t small{display:none}
+.z .z-lr.tr .p{display:block;margin-top:4px;font-size:13px;line-height:18px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.z .z-lr.tr .p svg,.z .z-lr.tr .p .ad{display:none}
+.z .z-lr.tr .p b{font-weight:500;color:var(--sub);margin-right:4px}
+.z .z-lr.tr .p .ci,.z .z-lr.tr .p .ds{display:inline;color:var(--mute)}.z .z-lr.tr .p .ds{margin-left:4px}
+.z .hm-live .z-lr.tr{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"d n" "t t" "p p" "r r"}
+.z .hm-live .z-lr.tr .r.lvr>.z-chip{display:none}
+.z .z-lr.tr .r.lvr>.z-prg{margin-top:12px;gap:10px}
+.z .z-lr.tr .r.lvr>.z-prg .z-pr{width:40px;text-align:right;color:var(--ink)}
+.z .z-lr.tr .r.lvr>.z-prg .z-pr b{font-weight:500}.z .z-lr.tr .r.lvr>.z-prg .z-pr i{display:none}
+.z .z-lr.tr .r:not(.lvr),.z .z-lr.tr .zx{margin-top:10px}
+}

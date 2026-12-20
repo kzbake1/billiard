@@ -1,0 +1,37 @@
+{
+ "id": "/",
+ "name": "kazbilliard — турниры по бильярду",
+ "short_name": "kazbilliard",
+ "description": "Турнирные сетки для русского бильярда: удобно клубу, понятно игроку",
+ "lang": "ru",
+ "dir": "ltr",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
+ "categories": [
+  "sports"
+ ],
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
