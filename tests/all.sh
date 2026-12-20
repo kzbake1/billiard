@@ -29,6 +29,7 @@ seat_reset	seat_reset ok	python3 tests/seat_reset.py
 err_visible	err_visible ok	python3 tests/err_visible.py
 zoom_fix	zoom_fix ok	python3 tests/zoom_fix.py
 finish_race	finish_race ok	python3 tests/finish_race.py
+manifest	manifest ok	python3 tests/manifest.py
 qlinks	qlinks ok	python3 tests/qlinks.py
 save_hang	save_hang ok	python3 tests/save_hang.py
 late	deep fails 0	node tests/late.js
