@@ -71,3 +71,12 @@
 .z .z-lr.tr .r.lvr>.z-prg .z-pr b{font-weight:500}.z .z-lr.tr .r.lvr>.z-prg .z-pr i{display:none}
 .z .z-lr.tr .r:not(.lvr),.z .z-lr.tr .zx{margin-top:10px}
 }
+/* 21.12.2026 кабинет: блок «Сейчас» стоит над списком турниров, список — во всю ширину (в две колонки колонка «Турнир» сжималась до нуля: названия пропадали, заголовок наезжал на «Игроки») */
+.z .cb-w .cb-sec.cb-2c:has(.cb-hd){display:block}
+@media(min-width:900px){
+.z .cb-w .cb-b>.ch-now{max-width:none!important;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"l s a" "t s a" "m s a";align-items:center;column-gap:40px;padding:18px 24px}
+.z .cb-w .cb-b>.ch-now>.cn-l{grid-area:l}.z .cb-w .cb-b>.ch-now>b{grid-area:t;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.z .cb-w .cb-b>.ch-now>.cn-m{grid-area:m}
+.z .cb-w .cb-b>.ch-now>.cn-s,.z .cb-w .cb-b>.ch-now>.cn-w{grid-area:s;margin:0;flex-wrap:nowrap;white-space:nowrap}
+.z .cb-w .cb-b>.ch-now>.cn-a{grid-area:a;margin:0}.z .cb-w .cb-b>.ch-now>.cn-a .btn{flex:none;min-width:200px}
+}
+.z .cb-w .cb-sec.cb-2c:has(.cb-hd)>.cb-b+.cb-b{border-top:0;padding-top:4px}
