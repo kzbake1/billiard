@@ -35,6 +35,7 @@ intl_flags	intl_flags ok	python3 tests/intl_flags.py
 cab_now	cab_now ok	python3 tests/cab_now.py
 obs_hist	obs_hist ok	python3 tests/obs_hist.py
 obs_logic	obs_logic ok	python3 tests/obs_logic.py
+obs_anim	obs_anim ok	python3 tests/obs_anim.py
 qlinks	qlinks ok	python3 tests/qlinks.py
 save_hang	save_hang ok	python3 tests/save_hang.py
 late	deep fails 0	node tests/late.js
