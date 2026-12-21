@@ -33,6 +33,7 @@ manifest	manifest ok	python3 tests/manifest.py
 busy_else	busy_else ok	python3 tests/busy_else.py
 intl_flags	intl_flags ok	python3 tests/intl_flags.py
 cab_now	cab_now ok	python3 tests/cab_now.py
+obs_hist	obs_hist ok	python3 tests/obs_hist.py
 qlinks	qlinks ok	python3 tests/qlinks.py
 save_hang	save_hang ok	python3 tests/save_hang.py
 late	deep fails 0	node tests/late.js
