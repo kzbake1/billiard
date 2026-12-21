@@ -355,6 +355,22 @@ html.obs,body.obs{background:transparent!important;min-height:0}html.obs body>he
 .ob-h em{font-style:normal;font-size:1em;font-weight:600;color:#8A8A8A}
 .ob-g{display:flex;align-items:baseline;gap:.2em;font-size:1.375em;font-weight:600;color:#8A8A8A;line-height:1}.ob-g b{font-weight:600}.ob-g b.w{font-weight:700;color:#1667FF}.ob-g u{text-decoration:none;color:#B5B5B5;font-weight:500}
 .ob-h .ob-g+.ob-g{padding-left:.9em;border-left:1px solid #E4E4E4}
+.gb-z{position:absolute;left:0;top:0}.gb-ln{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 .1em .3em rgba(17,17,17,.25))}.gb-ln path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round}
+.gb-tt{position:absolute;left:50%;top:2.5em;transform:translateX(-50%);display:flex;height:4.5em;max-width:112em;border-radius:.75em;overflow:hidden;box-shadow:0 .75em 2.5em rgba(17,17,17,.14);white-space:nowrap}
+.gb-lg{display:flex;align-items:center;padding:0 1.5em;background:#1667FF;flex:none}.gb-lg svg{display:block;height:2.125em;width:auto}
+.gb-tx{display:flex;align-items:center;gap:1em;padding:0 1.75em;background:#fff;min-width:0}.gb-tx b{font-size:1.75em;font-weight:700;letter-spacing:-.01em;color:#111;overflow:hidden;text-overflow:ellipsis}.gb-tx span{font-size:1.125em;font-weight:500;color:#6E6E6E;flex:none}
+.gb-rd{position:absolute;height:2em;padding:0 1em;display:flex;align-items:center;border-radius:999px;background:#fff;font-size:1em;font-weight:600;color:#4D4D4D;box-shadow:0 .25em 1em rgba(17,17,17,.12);white-space:nowrap}.gb-rd.f{background:#1667FF;color:#fff}
+.gb-m{position:absolute;width:26em;height:5em;display:grid;grid-template-columns:2.25em minmax(0,1fr);grid-template-rows:1fr 1fr;border-radius:.625em;overflow:hidden;background:#fff;box-shadow:0 .5em 1.75em rgba(17,17,17,.16)}
+.gb-no{grid-row:1/3;display:flex;align-items:center;justify-content:center;background:#F1F3F7;font-style:normal;font-size:.9375em;font-weight:600;color:#6E6E6E}
+.gb-r{display:flex;align-items:center;gap:.75em;padding-left:.875em;min-width:0}.gb-r+.gb-r{border-top:1px solid #E4E4E4}
+.gb-f{width:1.875em;height:1.40625em;border-radius:.2em;box-shadow:0 0 0 1px #E4E4E4;flex:none;display:block}.gb-f.no{box-shadow:none}
+.gb-n{flex:1;min-width:0;font-size:1.3125em;font-weight:600;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gb-n.by{font-weight:500;color:#9AA1AC}
+.gb-s{flex:none;width:2.2em;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:1.375em;font-weight:700;color:#111;background:#F1F3F7}.gb-s em{font-style:normal;font-size:.72em}
+.gb-m.live{box-shadow:0 0 0 .1875em #D93A26,0 .5em 1.75em rgba(17,17,17,.16)}.gb-m.live .gb-no{background:#FDECEA;color:#C4321F}
+.gb-m.done .gb-r:not(.w) .gb-n{font-weight:500;color:#6E6E6E}.gb-m.done .gb-r:not(.w) .gb-s{color:#6E6E6E;font-weight:600}.gb-m.done .gb-r.w .gb-s{background:#1667FF;color:#fff}
+.gb-m.tbd{background:rgba(255,255,255,.72);box-shadow:0 .5em 1.75em rgba(17,17,17,.10)}.gb-m.tbd .gb-no,.gb-m.tbd .gb-s{background:rgba(241,243,247,.72)}
+.gb-m.fin{box-shadow:0 0 0 .1875em #1667FF,0 .5em 1.75em rgba(17,17,17,.16)}.gb-m.fin.live{box-shadow:0 0 0 .1875em #D93A26,0 .5em 1.75em rgba(17,17,17,.16)}
+.obs-gn{margin-top:8px;font-size:13px;line-height:18px;color:var(--muted)}
 .ob-s{overflow:hidden}.ob-sc{display:flex;align-items:center;justify-content:center;gap:1.125em}
 .ob-lgo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none}.ob-lgo svg{display:block;height:2.75em;width:auto;overflow:visible}
 .ob-lc{transform-origin:50px 50px}.ob-lk path{stroke-dasharray:60;stroke-dashoffset:0}
@@ -2376,7 +2392,7 @@ let RS_AT=0;async function resyncT(){if(!sb||Date.now()-RS_AT<4000)return;RS_AT=
   if(lv.length)try{const {data}=await sb.from('tournament').select('id,r:data->_r').in('id',lv);(data||[]).forEach(x=>{if(+x.r>((REV&&REV[x.id])||0))ids.add(x.id)})}catch(e){}
   /* 21.12.2026: табло трансляции сверяет все турниры своего клуба — и ещё не начатые, и созданные после открытия страницы. Раньше при обрыве живого соединения такой турнир на табло не появлялся до перезагрузки */
   const oh=location.hash.startsWith('#tablo-')?location.hash.slice(7):'';
-  if(oh)try{const mm=oh.startsWith('m-'),key=mm?oh.slice(2):oh.slice(0,oh.lastIndexOf('-'));if(key){const byClub=!mm&&S.clubs.some(z=>z.id===key);
+  if(oh)try{const mm=/^[mg]-/.test(oh),key=mm?oh.slice(2):oh.slice(0,oh.lastIndexOf('-'));if(key){const byClub=!mm&&S.clubs.some(z=>z.id===key);
     let q=sb.from('tournament').select('id,r:data->_r').is('deleted_at',null);q=byClub?q.eq('club_id',key):q.eq('id',key);const {data}=await q;
     (data||[]).forEach(x=>{if(!S.tournaments.some(t=>t.id===x.id)||+x.r>((REV&&REV[x.id])||0))ids.add(x.id)})}}catch(e){}
   if(!ids.size)return;
@@ -2518,7 +2534,7 @@ function render(){if(BOOTING)return;RENDER_N++;syncPath();setTimeout(()=>{tabsIn
    pt.innerHTML=on?`<div class="ptabs-in">${TB}</div>`:'';{const hn=document.getElementById('hnav');if(hn)hn.innerHTML=ADM?'':TB}document.body.classList.toggle('hm3',cur==='home'&&!ADM);pt.style.display=on?'':'none';if(on){const w=pt.querySelector('.ptabs-in'),a=pt.querySelector('a.on');if(w&&a){w.scrollTop=0;w.scrollLeft=Math.max(0,a.offsetLeft+a.offsetWidth-w.clientWidth+16)}}}
   const app=document.getElementById('app');
   document.body.classList.remove('gonly','sbd','ctb','obs','admv');document.body.classList.toggle('z',typeof zOn==='function'&&zOn(h));document.documentElement.classList.remove('obs');
-  if(h.startsWith('tablo-')){app.innerHTML=renderObs(h.slice(6));setTimeout(fitObs,0);return}
+  if(h.startsWith('tablo-')){app.innerHTML=renderObs(h.slice(6));setTimeout(fitObs,0);setTimeout(fitGb,0);return}
   if(h.startsWith('s-')){const x=h.slice(2),i=x.indexOf('-');const T=tById(x.slice(0,i));if(T){app.innerHTML=renderBoard(T,x.slice(i+1));return}}
   if(h.startsWith('g-')){const T=tById(h.slice(2));if(T){app.innerHTML=renderGridOnly(T);return}}
   if(h.startsWith('t-')){const T=tById(h.slice(2));if(T&&!isPub(T)&&!isOwner(T)){app.innerHTML='<div class="empty">Турнир ещё не опубликован. <a href="#home">Все турниры</a></div>';return}if(T){app.innerHTML=renderT(T);renderRoster();if(isOwner(T))refreshPlayers();return}}
@@ -4272,6 +4288,7 @@ function obsName(T,s){if(s.t!=='p')return pname(T,s);const p=T.players.find(x=>x
 function renderObs(x){document.body.classList.add('gonly','obs');document.documentElement.classList.add('obs');
   const i=x.lastIndexOf('-');const cid=x.slice(0,i),k=+x.slice(i+1);const oT=!x.startsWith('m-')&&!S.clubs.some(z=>z.id===cid)?tById(cid):null;const c=oT?tc(oT):S.clubs.find(z=>z.id===cid);
   const logo='';/* 21.12.2026: логотип kazbilliard с табло трансляции убран по решению владельца */
+  if(x.startsWith('g-'))return obsGrid(tById(x.slice(2)));
   if(x.startsWith('m-')){const T=tById(x.slice(2));const m=T&&T.status!=='reg'&&build(T).all[0];if(!m||m.a.t!=='p'||m.b.t!=='p')return`<div class="ob">${logo}</div>`;return obsCard(T,m,club(T.clubId)||{},logo)}
   if(!c||!k)return`<div class="ob">${logo}</div>`;
   /* 21.12.2026: если на одном столе незавершённые встречи двух турниров клуба (остался старый незакрытый) — показываем ту, с которой работали позже всех, а не первую по списку */
@@ -4294,11 +4311,37 @@ const OB_LOGO='<div class="ob-lgo" aria-hidden="true"><svg xmlns="http://www.w3.
 function obsAnim(){if(!location.hash.startsWith('#tablo-'))return;const s=document.querySelector('.ob-s');if(!s)return;OB_AN=Date.now();s.classList.remove('an');s.style.setProperty('--obd','0ms');void s.offsetWidth;s.classList.add('an');
   setTimeout(()=>{if(Date.now()-OB_AN<OB_AD-50)return;const e=document.querySelector('.ob-s');if(e){e.classList.remove('an');e.style.removeProperty('--obd')}},OB_AD+40)}
 setInterval(obsAnim,OB_EVERY);
+/* 21.12.2026: «сетка для трансляции» — отдельный прозрачный кадр 16:9 со всей сеткой турнира: полные имена, флаги, счёт; идущие встречи в красной рамке, у сыгранных победитель жирным и счёт на синем. Пока только олимпийская система до 16 участников. Ссылка: #tablo-g-<id турнира>, берётся в окне «Табло для трансляции». Сетку на страницах сайта этот кадр не трогает */
+const obsGridFit=T=>!!T&&T.format==='se'&&!T.stages&&!T.match&&!T.parent&&(T.players||[]).length>=2&&(T.players||[]).length<=16;
+const obsGridUrl=T=>location.origin+'/#tablo-g-'+T.id;
+function obsGridMsg(T){return`Сетка турнира для трансляции — ${T.title}\n${obsGridUrl(T)}\n\nКак добавить в OBS Studio:\n1. Внизу, в окне «Источники», нажмите «+» и выберите «Браузер».\n2. Назовите, например «Сетка турнира», нажмите ОК.\n3. В поле «URL» вставьте ссылку выше.\n4. Ширина — 1920, высота — 1080. Нажмите ОК.\n5. Включайте этот источник, когда нужно показать сетку, и выключайте, когда идёт игра.\n\nСчёт в сетке меняется сам, когда судья вносит его на kazbilliard.`}
+function obsGrid(T){
+  if(!obsGridFit(T)||T.status==='reg')return'<div class="ob"></div>';
+  const b=build(T),R=b.rounds||[],n=R.length;if(!n||n>4)return'<div class="ob"></div>';
+  /* маленькая сетка (8, 4, 2 участника) рисуется крупнее, чтобы читалась с экрана: Z — увеличение, VW×VH — размер кадра в увеличенных единицах */
+  const Z=n>=4?1:n===3?1.3:1.5,VW=120/Z,VH=67.5/Z;
+  const N0=R[0].matches.length,CW=26,CH=5,GAP=n>1?Math.min(6,(VW-6-n*CW)/(n-1)):0,X0=(VW-(n*CW+(n-1)*GAP))/2,PITCH=Math.min(9,(52/Z)/N0),TOP=38.5/Z-PITCH*N0/2;
+  const pos=(r,i)=>[X0+r*(CW+GAP),TOP+PITCH*(2**r)*(i+.5)];const f3=v=>(Math.round(v*1000)/1000);
+  const fl=p=>{const k=p&&CTRY[String(p.country||'').trim().toLowerCase()];return k?`<img class="gb-f" src="/flags/${k}.svg" alt="">`:'<i class="gb-f no"></i>'};
+  const card=(m,x,cy,fin)=>{const r=m.res||{};const st=m.state==='done'?'done':m.state==='live'?'live':(m.a.t==='p'&&m.b.t==='p')?'next':(m.state==='bye'&&(m.a.t==='p'||m.b.t==='p'))?'next':'tbd';
+    const row=(s,k)=>{if(s.t==='p'){const p=T.players.find(q=>q.id===s.id);const win=m.state==='done'&&m.winner&&m.winner.t==='p'&&m.winner.id===s.id;const sc=m.state==='done'||m.state==='live'?scTxt(r,k):'';
+        return`<div class="gb-r${win?' w':''}">${fl(p)}<span class="gb-n">${esc(pname(T,s))}</span><b class="gb-s">${sc==null?'':sc}</b></div>`}
+      return`<div class="gb-r"><i class="gb-f no"></i><span class="gb-n by">${s.t==='bye'&&m.state==='bye'&&(m.a.t==='p'||m.b.t==='p')?'без соперника':''}</span><b class="gb-s"></b></div>`};
+    return`<div class="gb-m ${st}${fin?' fin':''}" style="left:${f3(x)}em;top:${f3(cy-CH/2)}em"><i class="gb-no">${m.no||''}</i>${row(m.a,'a')}${row(m.b,'b')}</div>`};
+  let d='',cards='',rd='';
+  R.forEach((rr,r)=>{const [x]=pos(r,0);rd+=`<div class="gb-rd${r===n-1?' f':''}" style="left:${f3(x)}em;top:${f3(Math.max(8/Z,TOP-3.5))}em">${esc(rr.title)}</div>`;
+    rr.matches.forEach((m,i)=>{const [mx,cy]=pos(r,i);cards+=card(m,mx,cy,r===n-1)});
+    if(r<n-1)for(let j=0;j<rr.matches.length/2;j++){const [xa,ya]=pos(r,2*j),[,yb]=pos(r,2*j+1),[xn,yn]=pos(r+1,j);const x1=(xa+CW)*10,xm=(xa+CW+GAP/2)*10;d+=`M${f3(x1)} ${f3(ya*10)}H${f3(xm)}V${f3(yb*10)}H${f3(x1)}M${f3(xm)} ${f3(yn*10)}H${f3(xn*10)}`}});
+  if(b.third){const [x,cy]=pos(n-1,0);const y3=Math.min(VH-5.5,cy+10.5);rd+=`<div class="gb-rd" style="left:${f3(x)}em;top:${f3(y3-CH/2-2.75)}em">За 3-е место</div>`;cards+=card(b.third,x,y3,false)}
+  const c=tc(T)||{};
+  return`<div class="ob"><div class="gb-z" style="font-size:${Z}em"><svg class="gb-ln" style="width:${f3(VW)}em;height:${f3(VH)}em" viewBox="0 0 ${f3(VW*10)} ${f3(VH*10)}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>${rd}${cards}</div><div class="gb-tt"><div class="gb-lg">${OB_LOGO.replace('<div class="ob-lgo" aria-hidden="true">','').replace(/<\/div>$/,'').replace(/ class="ob-(mv|lc|lk|wd)"/g,'')}</div><div class="gb-tx"><b>${esc(T.title||'')}</b>${c.name?`<span>${esc(c.name)}</span>`:''}</div></div></div>`}
+function fitGb(){document.querySelectorAll('.gb-n').forEach(n=>{let f=1.3125;while(n.scrollWidth>n.clientWidth+1&&f>1){f-=.0625;n.style.fontSize=f+'em'}})}
 function fitObs(){const ns=[...document.querySelectorAll('.ob-n')];if(!ns.length)return;let f=1.5625;const over=()=>ns.some(n=>n.scrollWidth>n.clientWidth+1);while(over()&&f>1){f-=.0625;ns.forEach(n=>n.style.fontSize=f+'em')}}
 function obsMsg(c,k){return`Табло счёта для трансляции — ${tlabel(c,k)}\n${obsUrl(obsKey(c),k)}\n\nКак добавить в OBS Studio:\n1. Внизу, в окне «Источники», нажмите «+» и выберите «Браузер».\n2. Назовите, например «Табло ${tlabel(c,k)}», нажмите ОК.\n3. В поле «URL» вставьте ссылку выше.\n4. Ширина — 1920, высота — 1080. Нажмите ОК.\n5. В списке источников перетащите табло выше камеры, чтобы оно было поверх видео.\n\nСчёт на табло меняется сам, когда судья вносит его на kazbilliard. Нажимать ничего не нужно.`}
 function obsLinksHTML(T){const c=tc(T);const n=c.tables||6;const map={};clubLive(T).forEach(x=>{map[x.m.res.table]=x});
   return`<div class="pm"><div class="pm-h"><div class="pm-ti"><b>Табло для трансляции</b><span>${esc(c.name)}</span></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>
   <div class="obs-h">Отправьте ссылку стола оператору трансляции. Он один раз добавляет её в OBS — дальше счёт и игроки меняются сами, и в следующих турнирах тоже.<ol class="obs-ol"><li>Источники → + → «Браузер»</li><li>Вставить ссылку, ширина 1920, высота 1080</li><li>Поставить источник выше камеры</li></ol></div>
+  <div class="obs-r obs-g" style="margin-top:14px"><div class="obs-hd"><b>Сетка турнира</b><span class="tpill">кадр на весь экран</span></div>${obsGridFit(T)?`<div class="obs-gn">Вся сетка в одном кадре: оператор включает её между встречами.</div><div class="obs-ac"><button class="btn sm obs-cp" data-act="obsGridCopy">${AIC.copy}Скопировать ссылку</button><a class="btn sm ghost" data-act="ext" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(obsGridMsg(T))}">${IC.wa}Отправить в WhatsApp</a></div>`:`<div class="obs-gn">Кадр с сеткой сейчас есть только для олимпийской системы до 16 участников.</div>`}</div>
   <div class="obs-l">${Array.from({length:n},(_,i)=>i+1).sort((p,q)=>(map[p]?0:1)-(map[q]?0:1)||p-q).map(k=>{const x=map[k];const live=x&&x.m.state==='live';const pl=(sd,sc)=>`<div class="obs-p"><span>${esc(sname(pname(x.t,sd)))}${vfS(x.t,sd)}</span>${live?`<b>${sc}</b>`:''}</div>`;
     return`<div class="obs-r${live?' live':x?' on':''}"><div class="obs-hd"><b>${esc(tlabel(c,k))}</b>${x?`<span class="tpill ${live?'live':'call'}"><i></i>${live?'Идёт':'Вызваны'}</span>`:'<span class="tpill">Свободен</span>'}${x&&x.t.id!==T.id?`<span class="obs-o">${esc(x.t.title)}</span>`:''}</div>${x?`<div class="obs-ps">${pl(x.m.a,x.m.res.sa)}${pl(x.m.b,x.m.res.sb)}</div>`:''}<div class="obs-ac"><button class="btn sm obs-cp" data-act="obsCopy" data-t="${k}">${AIC.copy}Скопировать ссылку</button><a class="btn sm ghost" data-act="ext" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(obsMsg(c,k))}">${IC.wa}Отправить в WhatsApp</a></div></div>`}).join('')}</div></div>`}
 // «Матч завершён · Отменить» — 15 секунд после завершения, на любой вкладке турнира
@@ -4558,6 +4601,8 @@ const A={
   obsMatch(){if(!CUR||!isOwner(CUR.T))return;const T=CUR.T;const u=location.origin+'/#tablo-m-'+T.id;const t=`Табло счёта для трансляции — ${T.title}\n${u}\n\nКак добавить в OBS Studio:\n1. Внизу, в окне «Источники», нажмите «+» и выберите «Браузер».\n2. Назовите, например «Табло встречи», нажмите ОК.\n3. В поле «URL» вставьте ссылку выше.\n4. Ширина — 1920, высота — 1080. Нажмите ОК.\n5. В списке источников перетащите табло выше камеры, чтобы оно было поверх видео.\n\nСчёт на табло меняется сам, когда судья вносит его на kazbilliard. Нажимать ничего не нужно.`;
     const ok=()=>toast('Ссылка для OBS скопирована — с инструкцией');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>prompt('Ссылка для OBS',u));else prompt('Ссылка для OBS',u)},
   obsLinks(){if(!CUR||!isOwner(CUR.T))return;openModal(obsLinksHTML(CUR.T))},
+  obsGridCopy(){if(!CUR||!isOwner(CUR.T)||!obsGridFit(CUR.T))return;const T=CUR.T,t=obsGridMsg(T),ok=()=>toast('Сетка турнира: ссылка скопирована');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>prompt('Ссылка на сетку',obsGridUrl(T)));else prompt('Ссылка на сетку',obsGridUrl(T))},
   obsCopy(el){if(!CUR)return;const c=club(CUR.T.clubId);const k=+el.dataset.t;const t=obsMsg(c,k);const ok=()=>toast(tlabel(c,k)+': ссылка скопирована');
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>prompt('Ссылка на табло',obsUrl(obsKey(c),k)));else prompt('Ссылка на табло',obsUrl(obsKey(c),k))},
   close(){closeModal()},
