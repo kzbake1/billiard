@@ -168,7 +168,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cap{position:absolute;left:2px;right:0;top:100%;margin-top:3px;font-size:11px;line-height:14px;color:#6E6E6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .uni{position:relative;overflow-x:auto;padding:4px 4px 18px}
 .uni-in{display:flex;align-items:stretch;gap:28px;width:max-content}
-.bk-in{display:flex;gap:28px;flex:0 0 auto;margin:0 auto}.de-h+.bracket .bk-in{margin-left:0}
+.bk-in{display:flex;gap:28px;flex:0 0 auto;margin:0 auto}
+/* 21.12.2026: на телефоне окно сетки ограничено высотой экрана; без этой строки в олимпийке, которая выше окна, круги сжимались в высоту окна — встречи второго круга вставали не напротив своих пар, средняя линия уезжала */
+.bracket>.bk-in{align-self:flex-start}.de-h+.bracket .bk-in{margin-left:0}
 .uni-in{margin:0 auto}
 .uni .bracket{overflow:visible;flex:0 0 auto;padding:0}
 .uni .slot{padding:26px 0}
