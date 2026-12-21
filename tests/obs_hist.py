@@ -38,4 +38,14 @@ with sync_playwright() as p:
         gl=run(vw,vh,{'race':13,'fr':[[8,i%8] if i%2 else [i%8,8] for i in range(20)]});ck(t+'длинная встреча: последние 12 партий, всё помещается',len(gl['items'])==13 and gl['items'][0]=='…' and gl['fit'] and gl['inCard'],[len(gl['items']),gl['fit']])
         g13=run(vw,vh,{'race':7,'fr':[[8,7] if i%2 else [7,8] for i in range(13)]});ck(t+'встреча до 7 побед целиком: 13 партий помещаются',len(g13['items'])==13 and g13['items'][0]!='…' and g13['fit'] and g13['inCard'],[len(g13['items']),g13['fit']])
         gc=run(vw,vh,{'cont':True,'fr':[[8,4]]});ck(t+'пирамида с продолжением — строки нет',gc.get('has') is False)
+    # заставка с анимацией логотипа: на табло её нет совсем, на остальном сайте есть
+    INIT="window.__ld=0;window.__top=0;new MutationObserver(()=>{if(document.querySelector('.ld'))window.__ld=1;const t=document.querySelector('header.top');if(t&&document.body&&getComputedStyle(t).display!=='none'&&t.getBoundingClientRect().height>0&&!document.querySelector('.ld'))window.__top=1}).observe(document,{childList:true,subtree:true});"
+    for hash_,want in (('#tablo-c-1-1',0),('#home',1)):
+        pg=b.new_context(viewport={'width':1280,'height':720}).new_page();pg.on('pageerror',lambda e:errs.append(str(e)));pg.add_init_script(INIT)
+        pg.route('**/supabase-js@*/**',lambda r:r.fulfill(body=mock,content_type='application/javascript'))
+        pg.goto('http://localhost:8765/index.html'+hash_);pg.wait_for_timeout(1200)
+        r=pg.evaluate("()=>({ld:window.__ld,top:window.__top,obs:document.documentElement.classList.contains('obs'),bg:getComputedStyle(document.body).backgroundColor,card:!!document.querySelector('.ob')})")
+        if want==0:ck('табло: заставки нет, шапка сайта не мелькает, фон прозрачный',r['ld']==0 and r['top']==0 and r['obs'] and r['bg'] in('rgba(0, 0, 0, 0)','transparent') and r['card'],r)
+        else:ck('главная: заставка осталась',r['ld']==1 and not r['obs'],r)
+        pg.context.close()
     print(('obs_hist ok' if not bad else 'OBS_HIST FAIL '+'; '.join(bad)),errs);b.close()
