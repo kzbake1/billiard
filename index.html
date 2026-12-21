@@ -2361,6 +2361,11 @@ let RS_AT=0;async function resyncT(){if(!sb||Date.now()-RS_AT<4000)return;RS_AT=
   // 08.12.2026: идущие турниры других клубов (главная, списки) тоже сверяем — сначала только номер версии, целиком качаем лишь изменившиеся
   const lv=S.tournaments.filter(t=>t.status==='live'&&!t.deleted&&!ids.has(t.id)&&!tFin(t)).map(t=>t.id).slice(0,30);
   if(lv.length)try{const {data}=await sb.from('tournament').select('id,r:data->_r').in('id',lv);(data||[]).forEach(x=>{if(+x.r>((REV&&REV[x.id])||0))ids.add(x.id)})}catch(e){}
+  /* 21.12.2026: табло трансляции сверяет все турниры своего клуба — и ещё не начатые, и созданные после открытия страницы. Раньше при обрыве живого соединения такой турнир на табло не появлялся до перезагрузки */
+  const oh=location.hash.startsWith('#tablo-')?location.hash.slice(7):'';
+  if(oh)try{const mm=oh.startsWith('m-'),key=mm?oh.slice(2):oh.slice(0,oh.lastIndexOf('-'));if(key){const byClub=!mm&&S.clubs.some(z=>z.id===key);
+    let q=sb.from('tournament').select('id,r:data->_r').is('deleted_at',null);q=byClub?q.eq('club_id',key):q.eq('id',key);const {data}=await q;
+    (data||[]).forEach(x=>{if(!S.tournaments.some(t=>t.id===x.id)||+x.r>((REV&&REV[x.id])||0))ids.add(x.id)})}}catch(e){}
   if(!ids.size)return;
   try{const {data,error}=await sb.from('tournament').select('id,club_id,data,deleted_at,rating').in('id',[...ids]);if(error||!data)return;data.forEach(r=>onRemote({new:r}))}catch(e){}}
 const NAMES=['Ержан Сагындыков','Данияр Омаров','Алексей Ким','Нурлан Жумабаев','Руслан Ахметов','Сергей Петренко','Тимур Касымов','Арман Нуртаев','Виктор Ли','Бауыржан Есенов','Олжас Абдрахманов','Дмитрий Соколов','Айдос Мухамеджанов','Максим Волков','Ильяс Тулегенов','Канат Бекмуратов','Асхат Иманов','Павел Никитин','Ербол Сейткали','Марат Исмаилов','Азамат Калиев','Евгений Морозов','Жандос Ахмедьяров','Андрей Цой'];
@@ -4256,7 +4261,9 @@ function renderObs(x){document.body.classList.add('gonly','obs');document.docume
   const logo='';/* 21.12.2026: логотип kazbilliard с табло трансляции убран по решению владельца */
   if(x.startsWith('m-')){const T=tById(x.slice(2));const m=T&&T.status!=='reg'&&build(T).all[0];if(!m||m.a.t!=='p'||m.b.t!=='p')return`<div class="ob">${logo}</div>`;return obsCard(T,m,club(T.clubId)||{},logo)}
   if(!c||!k)return`<div class="ob">${logo}</div>`;
-  const L=clubLive(oT||cid).filter(z=>z.m.res.table===k);const z=L.find(y=>y.m.state==='live')||L[0];
+  /* 21.12.2026: если на одном столе незавершённые встречи двух турниров клуба (остался старый незакрытый) — показываем ту, с которой работали позже всех, а не первую по списку */
+  const obAt=y=>Math.max(+y.m.res.et||0,+y.m.res.start||0,+y.m.res.ts||0);
+  const L=clubLive(oT||cid).filter(z=>z.m.res.table===k).sort((x,y)=>obAt(y)-obAt(x)||String(y.t.date||'').localeCompare(String(x.t.date||'')));const z=L[0];
   if(!z)return`<div class="ob">${logo}</div>`;
   return obsCard(z.t,z.m,c,logo)}
 function obsCard(T,m,c,logo){const r=m.res||{},live=m.state==='live'||m.state==='done';const pa=T.players.find(p=>p.id===m.a.id),pb=T.players.find(p=>p.id===m.b.id);
