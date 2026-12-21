@@ -4411,7 +4411,11 @@ const A={
     save();render();refreshPult()},
   pmScore(el){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);if(!m||!m.res)return;const r=T.results[m.id];if(r.paused||r.done)return;const R=r.race||T.raceTo;const prev=Object.assign({},r);r['s'+el.dataset.side]=Math.max(0,Math.min(R,Math.floor(+el.value||0)));r.et=Date.now();if(!isCont(T))syncFr(r);save();render();refreshPult()},
   bl(el){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);if(!m||!m.res)return;const r=T.results[m.id];if(r.paused||r.done)return;const sd=el.dataset.side,k='b'+sd;const prev=JSON.parse(JSON.stringify(r));if(r.call){r.call=false;r.live=true}
-    const TG=tgt(T,m,sd);r.ba=r.ba||0;r.bb=r.bb||0;r[k]=Math.max(0,Math.min(TG,r[k]+(+el.dataset.d)));r.et=Date.now();
+    const TG=tgt(T,m,sd);r.ba=r.ba||0;r.bb=r.bb||0;
+    // 21.12.2026: «−» в начале новой партии (шары 0:0) у игрока, выигравшего прошлую партию, отменяет её закрытие: партия −1, шары как до последнего шара
+    const lf=r.fr&&r.fr.length?r.fr[r.fr.length-1]:null;
+    if(+el.dataset.d<0&&!r.ba&&!r.bb&&lf&&lf.w===sd&&lf.a!=null&&lf.b!=null){r.fr.pop();r['s'+sd]=Math.max(0,(r['s'+sd]||0)-1);r.ba=lf.a;r.bb=lf.b;r[k]=Math.max(0,r[k]-1);r.et=Date.now();toast(`Партия ${r.fr.length+1} отменена · ${r.ba} : ${r.bb}`);save();render();refreshPult();return}
+    r[k]=Math.max(0,Math.min(TG,r[k]+(+el.dataset.d)));r.et=Date.now();
     if(r[k]>=TG){r.fr=r.fr||[];r.fr.push({w:sd,a:r.ba,b:r.bb});r['s'+sd]=Math.min(mrace(T,m),(r['s'+sd]||0)+1);r.ba=0;r.bb=0;toast(`Партия ${r.fr.length}: ${r.fr[r.fr.length-1].a} : ${r.fr[r.fr.length-1].b}`);
       }
     save();render();refreshPult()},
