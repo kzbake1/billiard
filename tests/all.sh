@@ -28,6 +28,7 @@ undraw	undraw ok	python3 tests/undraw.py
 seat_reset	seat_reset ok	python3 tests/seat_reset.py
 err_visible	err_visible ok	python3 tests/err_visible.py
 zoom_fix	zoom_fix ok	python3 tests/zoom_fix.py
+bracket_tall_phone	bracket_tall_phone ok	python3 tests/bracket_tall_phone.py
 finish_race	finish_race ok	python3 tests/finish_race.py
 manifest	manifest ok	python3 tests/manifest.py
 busy_else	busy_else ok	python3 tests/busy_else.py
