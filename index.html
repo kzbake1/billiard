@@ -4253,7 +4253,7 @@ const obsUrl=(cid,k)=>location.origin+'/#tablo-'+cid+'-'+k;const obsKey=c=>c.obs
 function obsName(T,s){if(s.t!=='p')return pname(T,s);const p=T.players.find(x=>x.id===s.id);if(!p)return'?';return p.last&&p.first?p.first+' '+p.last[0]+'.':sname(fio(p))}
 function renderObs(x){document.body.classList.add('gonly','obs');document.documentElement.classList.add('obs');
   const i=x.lastIndexOf('-');const cid=x.slice(0,i),k=+x.slice(i+1);const oT=!x.startsWith('m-')&&!S.clubs.some(z=>z.id===cid)?tById(cid):null;const c=oT?tc(oT):S.clubs.find(z=>z.id===cid);
-  const logo='<img class="ob-lg" src="logo-video.svg" alt="kazbilliard">';
+  const logo='';/* 21.12.2026: логотип kazbilliard с табло трансляции убран по решению владельца */
   if(x.startsWith('m-')){const T=tById(x.slice(2));const m=T&&T.status!=='reg'&&build(T).all[0];if(!m||m.a.t!=='p'||m.b.t!=='p')return`<div class="ob">${logo}</div>`;return obsCard(T,m,club(T.clubId)||{},logo)}
   if(!c||!k)return`<div class="ob">${logo}</div>`;
   const L=clubLive(oT||cid).filter(z=>z.m.res.table===k);const z=L.find(y=>y.m.state==='live')||L[0];

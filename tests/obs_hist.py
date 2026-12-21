@@ -11,7 +11,7 @@ SET="""(o)=>{save=()=>{};const P=[{id:'a1',first:'Арсен',last:'Калыбе
 GEO="""()=>{const h=document.querySelector('.ob-h'),c=document.querySelector('.ob-c'),w=document.querySelector('.ob-w');if(!c)return{nocard:1};const R=e=>{const r=e.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom,h:r.height,w:r.width}};
  return {has:!!h,items:h?[...h.querySelectorAll('.ob-g')].map(g=>g.textContent):[],win:h?[...h.querySelectorAll('.ob-g')].map(g=>[...g.querySelectorAll('b')].map(b=>b.classList.contains('w')?1:0).join('')):[],
   lab:h?h.querySelector('em').textContent:'',card:R(c),row:h?R(h):null,m:R(document.querySelector('.ob-m')),fit:h?h.scrollWidth<=h.clientWidth+1:true,inCard:h?R(h).b<=R(c).b+.5&&[...h.children].every(x=>R(x).l>=R(h).l-.5&&R(x).r<=R(h).r+.5):true,
-  wc:h?[...h.querySelectorAll('b.w')].map(b=>getComputedStyle(b).color)[0]:'',score:document.querySelector('.ob-s').textContent,vh:innerHeight,bottom:R(c).b,names:[...document.querySelectorAll('.ob-n')].map(n=>n.textContent)}}"""
+  logo:document.querySelectorAll('.ob img.ob-lg,.ob img[src*=logo]').length,wc:h?[...h.querySelectorAll('b.w')].map(b=>getComputedStyle(b).color)[0]:'',score:document.querySelector('.ob-s').textContent,vh:innerHeight,bottom:R(c).b,names:[...document.querySelectorAll('.ob-n')].map(n=>n.textContent)}}"""
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');bad=[];errs=[]
     def ck(n,ok,info=''):
@@ -33,6 +33,7 @@ with sync_playwright() as p:
         ck(t+'строка под названием, внутри карточки',g['row'] and abs(g['row']['t']-g['m']['b'])<1 and g['inCard'] and g['fit'],[g['row'],g['m']])
         ck(t+'карточка выросла вверх, низ на месте',abs(g['bottom']-g0['bottom'])<1 and g['card']['h']>g0['card']['h'],[g['bottom'],g0['bottom']])
         ck(t+'карточка в кадре',g['card']['b']<=vh and g['card']['t']>=0)
+        ck(t+'логотипа kazbilliard на табло нет',g['logo']==0 and g0['logo']==0,[g['logo'],g0['logo']])
         gm=run(vw,vh,{'fr':[[8,4],{'w':'b'},[8,7]]});ck(t+'партия без шаров — прочерк на своём месте',gm['items']==['8:4','—','8:7'],gm['items'])
         gn=run(vw,vh,{'fr':[{'w':'a'},{'w':'b'}],'balls':False});ck(t+'шары не считались — строки нет',gn['has'] is False)
         gl=run(vw,vh,{'race':13,'fr':[[8,i%8] if i%2 else [i%8,8] for i in range(20)]});ck(t+'длинная встреча: последние 12 партий, всё помещается',len(gl['items'])==13 and gl['items'][0]=='…' and gl['fit'] and gl['inCard'],[len(gl['items']),gl['fit']])
