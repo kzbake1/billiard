@@ -80,3 +80,32 @@
 .z .cb-w .cb-b>.ch-now>.cn-a{grid-area:a;margin:0}.z .cb-w .cb-b>.ch-now>.cn-a .btn{flex:none;min-width:200px}
 }
 .z .cb-w .cb-sec.cb-2c:has(.cb-hd)>.cb-b+.cb-b{border-top:0;padding-top:4px}
+
+/* 23.12.2026: «Завершённые» на телефоне — каждый день отдельным блоком (макет «Завершённые · телефон · по дням») */
+.z .dn-l{display:none}.z .z-more i{font-style:normal}
+@media(max-width:760px){
+.z .hm-dn{background:none}
+.z .hm-dn>.z-lr,.z .hm-dn>.z-lh,.z .hm-dn>.z-more i{display:none}
+.z .dn-l{display:block}
+.z .dn-g{background:#fff;border-radius:14px}
+.z .dn-g:first-child{border-radius:0 0 14px 14px}
+.z .dn-g+.dn-g,.z .hm-dn>.z-more{margin-top:8px}
+.z .hm-dn>.z-more{background:#fff;border-radius:14px;border-top:0}
+.z .dn-d{display:flex;align-items:baseline;gap:6px;padding:16px 16px 0;font-size:13px;line-height:18px;color:var(--mute)}
+.z .dn-d b{font-weight:600;color:var(--sub)}
+.z .dn-c{display:block;position:relative;padding:16px 16px 18px}
+.z .dn-d+.dn-c{padding-top:8px}
+.z .dn-c+.dn-c::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--line)}
+.z .dn-t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.z .dn-t b{min-width:0;overflow-wrap:anywhere;font-size:17px;line-height:23px;font-weight:600;letter-spacing:-.005em;color:var(--ink)}
+.z .dn-t>svg{flex:none;width:16px;height:16px;margin:4px -4px 0 0;color:#A6AEBB}
+.z .dn-r{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px;line-height:24px;font-weight:500;color:var(--ink)}
+.z .dn-r>span{min-width:0;overflow-wrap:anywhere}
+.z .dn-r img{flex:none;display:block;width:18px;height:13.5px;border-radius:2px}
+.z .dn-r.q{margin-top:5px;font-size:14px;line-height:20px;font-weight:400;color:var(--sub)}
+.z .dn-p{display:flex;justify-content:space-between;gap:16px;margin-top:8px;font-size:13px;line-height:18px;color:var(--mute);white-space:nowrap}
+.z .dn-r.q+.dn-p{margin-top:5px}
+.z .dn-p>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.z .dn-p .z-num{flex:none}.z .dn-p .z-num i{display:inline-flex;align-items:center;gap:5px;font-style:normal}
+.z .dn-p .z-num svg{width:15px;height:15px}
+}
