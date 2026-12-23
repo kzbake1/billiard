@@ -30,6 +30,18 @@ function zTRow(T,b,kind,o){o=o||{};const c=club(T.clubId);const kg=clubCtry({cit
   return`<a class="z-lr tr ${o.cls||''}" href="#t-${T.id}">${zTDate(T)}<span class="t"><b>${fl}${esc(T.title||'Без названия')}${rTag(T)||''}</b><small>${esc(ds)}</small></span>${pl}<span class="n z-num">${T.match&&T.status!=='reg'?mScoreH(T):T.players.length+ZI.ppl}</span>${zTRes(T,b,kind,o)}${o.go?`<span class="zgo">${ZI.chev}</span>`:''}</a>`}
 const zTHead=(last,cls,place)=>`<div class="z-lh ${cls||''}"><span>Дата</span><span>Турнир</span>${place?'<span>Место</span>':''}<span>Игроки</span><span>${last}</span></div>`;
 
+/* 23.12.2026: «Завершённые» на телефоне — по дням: название, победитель (у отбора — сколько вышло), место и число игроков. На компьютере остаётся таблица */
+function zDone(list){
+  const sub=x=>!!(x.b.stop||x.T.stopAt),k=x=>(x.T.date||'')+'|'+(x.T.dateEnd&&x.T.dateEnd!==x.T.date?x.T.dateEnd:'');
+  const gs=new Map();list.forEach(x=>{const g=k(x);if(!gs.has(g))gs.set(g,[]);gs.get(g).push(x)});
+  return[...gs.values()].map(g=>{const T0=g[0].T,rng=T0.dateEnd&&T0.dateEnd!==T0.date,n=rng?Math.round((new Date(T0.dateEnd)-new Date(T0.date))/864e5)+1:0;
+    const day=T0.date?`<b>${esc(fdates(T0).replace(' '+zYr(),''))}</b><span>${rng?zPl(n,['день','дня','дней']):WDL[new Date(T0.date+'T00:00').getDay()].toLowerCase()}</span>`:'<b>Без даты</b>';
+    return`<div class="dn-g"><div class="dn-d">${day}</div>${[...g].sort((x,y)=>sub(x)-sub(y)).map(({T,b})=>{const c=club(T.clubId),v=tVen(T),cy=T.city||c.city;
+      let r='';if(sub({T,b})){const q=+T.stopAt||stQuals(T).length;if(q)r=`<span class="dn-r q">Отбор: ${q} ${plW(q,['вышел','вышли','вышли'])} в финал</span>`}
+      else{const w=b.places&&b.places[0]&&b.places[0].ids[0],W=w&&(T.players.find(p=>p.id===w)||{});if(W){const cc=T.category==='Международный'&&CTRY[String(W.country||'').trim().toLowerCase()];
+        r=`<span class="dn-r"><i class="z-tro">${ZI.trophy}</i><span>${esc(pname(T,P(w)))}</span>${cc?`<img src="/flags/${cc}.svg" alt="${esc(W.country)}" width="18" height="14">`:''}</span>`}}
+      return`<a class="dn-c" href="#t-${T.id}"><span class="dn-t"><b>${clubCtry({city:cy})==='KG'?'<img class="h-fl" src="/flags/kg.svg" alt="Кыргызстан" width="20" height="15">':''}${esc(T.title||'Без названия')}${rTag(T)||''}</b>${ZI.chev}</span>${r}<span class="dn-p"><span>${esc([(v&&v.name)||c.name,cy].filter(Boolean).join(', '))}</span><span class="z-num">${T.match?mScoreH(T):`<i role="img" aria-label="${partW(T,T.players.length)}">${ZI.ppl}${T.players.length}</i>`}</span></span></a>`}).join('')}</div>`}).join('')}
+
 /* ---------- Главная ---------- */
 renderHome=function(){
   const all=S.tournaments.filter(inList).map(T=>({T,b:T.status==='reg'?null:build(T)}));
@@ -45,10 +57,10 @@ renderHome=function(){
   <div class="hm-st"><span><b>${nT}</b> ${plW(nT,['турнир','турнира','турниров'])}</span><span><b>${nPl}</b> ${plW(nPl,['игрок','игрока','игроков'])}</span><a href="#clubs"><b>${nClubs}</b> клуб${plural(nClubs)}</a></div></div></section>`;
   const join=S.session?'':zCta('Проводите бильярдные турниры?','Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.');
   const spons=`<section class="hm-sp"><p>Спонсоры</p><div><img src="/sponsors/chimba.svg" alt="Chimba" loading="lazy"><img src="/sponsors/pro-billiards-kazakhstan.png" alt="Pro Billiards Kazakhstan" loading="lazy"></div></section>`;
-  const card=(t,n,head,rows,extra,live)=>`<section class="z-card hm-c${live?' hm-live':''}"><div class="hm-lt"><b>${live?'<i class="lv-dot"></i>':''}${t}</b><span>${n}</span></div>${head==null?'':zTHead(head,'hm-r',1)}${rows}${extra||''}</section>`; /* head==null — без строки с названиями столбцов (короткие блоки) */
+  const card=(t,n,head,rows,extra,live)=>`<section class="z-card hm-c${live?' hm-live':''}${head==null?'':' hm-dn'}"><div class="hm-lt"><b>${live?'<i class="lv-dot"></i>':''}${t}</b><span>${n}</span></div>${head==null?'':zTHead(head,'hm-r',1)}${rows}${extra||''}</section>`; /* head==null — без строки с названиями столбцов (короткие блоки) */
   const cards=[live.length?card('Сейчас идут',live.length,null,live.map(x=>zTRow(x.T,x.b,'live',{place:1,cls:'hm-r'})).join(''),'',1):'',
     soon.length?card('Скоро',soon.length,null,soon.map(x=>zTRow(x.T,null,'soon',{place:1,cls:'hm-r'})).join('')):'',
-    done.length?card('Завершённые',done.length,'Победитель',dn.map(x=>zTRow(x.T,x.b,'done',{place:1,cls:'hm-r'})).join(''),done.length>10?`<button class="z-more" data-act="homeMore">${more?'Свернуть':'Показать все · '+done.length}</button>`:''):''].filter(Boolean);
+    done.length?card('Завершённые',done.length,'Победитель',dn.map(x=>zTRow(x.T,x.b,'done',{place:1,cls:'hm-r'})).join('')+`<div class="dn-l">${zDone(dn)}</div>`,done.length>10?`<button class="z-more" data-act="homeMore">${more?'Свернуть':`Показать все<i> · ${done.length}</i>`}</button>`:''):''].filter(Boolean);
   if(!cards.length)cards.push(`<section class="z-card hm-c hm-e">${S.session?'Турниров пока нет.<br><br><button class="z-btn" data-act="newT">'+ZI.plus+'Создать первый турнир</button>':'Турниров пока нет. Они появятся здесь, когда клубы их создадут.'}</section>`);
   return hero+`<div class="z-w hm-w">${cards.join('')}${rkBanner()}${join}${spons}</div>`};
 
