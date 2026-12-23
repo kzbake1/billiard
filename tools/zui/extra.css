@@ -88,13 +88,14 @@
 .z .hm-dn>.z-lr,.z .hm-dn>.z-lh,.z .hm-dn>.z-more i{display:none}
 .z .dn-l{display:block}
 .z .dn-g{background:#fff;border-radius:14px}
-.z .dn-g:first-child{border-radius:0 0 14px 14px}
-.z .dn-g+.dn-g,.z .hm-dn>.z-more{margin-top:8px}
+.z .hm-dn>.hm-lt{border-radius:14px}
+.z .hm-w>.hm-dn:first-child .dn-d:first-child{padding-top:34px} /* блок первый на странице: дата ниже края синей шапки */
+.z .hm-dn>.z-more{margin-top:16px}
 .z .hm-dn>.z-more{background:#fff;border-radius:14px;border-top:0}
-.z .dn-d{display:flex;align-items:baseline;gap:6px;padding:16px 16px 0;font-size:13px;line-height:18px;color:var(--mute)}
-.z .dn-d b{font-weight:600;color:var(--sub)}
+.z .dn-d{display:flex;align-items:baseline;gap:8px;padding:24px 16px 10px;font-size:14px;line-height:22px;color:var(--sub)}
+.z .hm-lt+.dn-d,.z .dn-d:first-child{padding-top:18px}
+.z .dn-d b{font-size:16px;font-weight:600;color:var(--ink)}
 .z .dn-c{display:block;position:relative;padding:16px 16px 18px}
-.z .dn-d+.dn-c{padding-top:8px}
 .z .dn-c+.dn-c::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--line)}
 .z .dn-t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .z .dn-t b{min-width:0;overflow-wrap:anywhere;font-size:17px;line-height:23px;font-weight:600;letter-spacing:-.005em;color:var(--ink)}

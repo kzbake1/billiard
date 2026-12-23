@@ -18,7 +18,7 @@ with sync_playwright() as p:
         pg.goto('http://localhost:8765/index.html#home');pg.wait_for_timeout(900);pg.evaluate(SEED);pg.wait_for_timeout(200)
         r=pg.evaluate("""()=>{const q=s=>[...document.querySelectorAll('.hm-dn '+s)],vis=e=>e.getClientRects().length>0;const g=q('.dn-g');
           return {phone:q('.dn-l').some(vis),table:q('.z-lr').some(vis),sw:document.documentElement.scrollWidth,xss:!!window.__h,
-           days:g.map(x=>x.querySelector('.dn-d').innerText.replace(/\\s+/g,' ')),first:g[0].innerText,ids:[...g[0].querySelectorAll('.dn-c')].map(a=>a.getAttribute('href')),flags:g[0].querySelectorAll('.dn-r img').length,n:q('.dn-c').length,more:q('.z-more')[0].innerText}}""")
+           days:q('.dn-d').map(x=>x.innerText.replace(/\\s+/g,' ')),first:g[0].innerText,ids:[...g[0].querySelectorAll('.dn-c')].map(a=>a.getAttribute('href')),flags:g[0].querySelectorAll('.dn-r img').length,n:q('.dn-c').length,more:q('.z-more')[0].innerText}}""")
         ph=w<=760
         ok=r['phone']==ph and r['table']==(not ph) and r['sw']<=w and not r['xss'] and not errs and r['n']==10
         if ph:
