@@ -30,5 +30,6 @@ with sync_playwright() as p:
         pg.click('tr.ped[data-id=r2] b');pg.wait_for_timeout(250);pg.click('#modal [data-act=askRmP]');pg.wait_for_timeout(200)
         ck(t+'из карточки тоже спрашивает','Номер3' in pg.evaluate(TXT) and pg.evaluate(N)=='r0,r2,r3')
         pg.click('#modal [data-act=rmP]');pg.wait_for_timeout(300);ck(t+'из карточки убирает',pg.evaluate(N)=='r0,r3',pg.evaluate(N))
+        w=pg.evaluate("()=>[1,3,5,11,21,22,27].map(n=>n+' матч'+pluralM(n)).join()");ck(t+'матчей',w=='1 матч,3 матча,5 матчей,11 матчей,21 матч,22 матча,27 матчей',w)
         pg.context.close()
     print(('ask_rmp ok' if not bad else 'ASK_RMP FAIL '+'; '.join(bad)),errs);b.close()
