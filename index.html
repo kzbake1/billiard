@@ -1960,19 +1960,15 @@ body.z .cb-bb{display:none!important}}
 }
 .z .cb-w .cb-sec.cb-2c:has(.cb-hd)>.cb-b+.cb-b{border-top:0;padding-top:4px}
 
-/* 23.12.2026: «Завершённые» — каждый день отдельным блоком (макеты «Завершённые · компьютер / телефон · по дням») */
-.z .hm-dn{background:none}
-.z .hm-dn>.hm-lt{border-radius:14px}
-.z .dn-g{background:#fff;border-radius:14px;overflow:hidden}
-.z .hm-dn>.z-more{margin-top:16px;background:#fff;border-radius:14px;border-top:0}
+/* 23.12.2026: «Завершённые» — одна карточка с голубой шапкой, как «Сейчас идут»; дни внутри, между днями линия во всю ширину */
+.z .dn-g+.dn-d,.z .hm-dn>.z-more{border-top:1px solid var(--line)}
+.z .dn-l:last-child>.dn-g:last-child{border-radius:0 0 14px 14px;overflow:hidden}
 .z .dn-r img{flex:none;display:block;width:18px;height:13.5px;border-radius:2px}
 .z .dn-r>span{min-width:0;overflow-wrap:anywhere}
 .z .dn-p .z-num i{display:inline-flex;align-items:center;gap:5px;font-style:normal}
 @media(min-width:761px){
-.z .dn-d{display:flex;align-items:baseline;gap:8px;padding:28px 20px 12px;font-size:14px;line-height:22px;color:var(--sub)}
-.z .dn-d:first-child{padding-top:22px}
-.z .hm-w>.hm-dn:first-child .dn-d:first-child{padding-top:44px} /* блок первый на странице: дата ниже края синей шапки */
-.z .dn-d b{font-size:17px;font-weight:600;color:var(--ink)}
+.z .dn-d{display:flex;align-items:baseline;gap:8px;padding:20px 20px 2px;font-size:14px;line-height:22px;color:var(--sub)}
+.z .dn-d b{font-size:16px;font-weight:600;color:var(--blue-i)}
 .z .dn-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) 60px 18px;grid-template-areas:"t r n c" "p r n c";align-items:center;gap:3px 24px;position:relative;min-height:76px;padding:14px 20px}
 .z .dn-c:hover{background:#FAFBFC}
 .z .dn-c+.dn-c::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--line)}
@@ -1985,11 +1981,10 @@ body.z .cb-bb{display:none!important}}
 .z .dn-r.q{font-weight:400;color:var(--sub)}
 }
 @media(max-width:760px){
-.z .hm-w>.hm-dn:first-child .dn-d:first-child{padding-top:34px} /* блок первый на странице: дата ниже края синей шапки */
-.z .dn-d{display:flex;align-items:baseline;gap:8px;padding:24px 16px 10px;font-size:14px;line-height:22px;color:var(--sub)}
-.z .hm-lt+.dn-d,.z .dn-d:first-child{padding-top:18px}
-.z .dn-d b{font-size:16px;font-weight:600;color:var(--ink)}
+.z .dn-d{display:flex;align-items:baseline;gap:8px;padding:18px 16px 0;font-size:14px;line-height:22px;color:var(--sub)}
+.z .dn-d b{font-size:15px;font-weight:600;color:var(--blue-i)}
 .z .dn-c{display:block;position:relative;padding:16px 16px 18px}
+.z .dn-d+.dn-g>.dn-c:first-child{padding-top:10px}
 .z .dn-c+.dn-c::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--line)}
 .z .dn-t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .z .dn-t b{min-width:0;overflow-wrap:anywhere;font-size:17px;line-height:23px;font-weight:600;letter-spacing:-.005em;color:var(--ink)}
