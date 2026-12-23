@@ -36,7 +36,7 @@ function zDone(list){
   const gs=new Map();list.forEach(x=>{const g=k(x);if(!gs.has(g))gs.set(g,[]);gs.get(g).push(x)});
   return[...gs.values()].map(g=>{const T0=g[0].T,rng=T0.dateEnd&&T0.dateEnd!==T0.date,n=rng?Math.round((new Date(T0.dateEnd)-new Date(T0.date))/864e5)+1:0;
     const day=T0.date?`<b>${esc(fdates(T0).replace(' '+zYr(),''))}</b><span>${rng?zPl(n,['день','дня','дней']):WDL[new Date(T0.date+'T00:00').getDay()].toLowerCase()}</span>`:'<b>Без даты</b>';
-    return`<div class="dn-g"><div class="dn-d">${day}</div>${[...g].sort((x,y)=>sub(x)-sub(y)).map(({T,b})=>{const c=club(T.clubId),v=tVen(T),cy=T.city||c.city;
+    return`<div class="dn-d">${day}</div><div class="dn-g">${[...g].sort((x,y)=>sub(x)-sub(y)).map(({T,b})=>{const c=club(T.clubId),v=tVen(T),cy=T.city||c.city;
       let r='';if(sub({T,b})){const q=+T.stopAt||stQuals(T).length;if(q)r=`<span class="dn-r q">Отбор: ${q} ${plW(q,['вышел','вышли','вышли'])} в олимпийку</span>`}
       else{const w=b.places&&b.places[0]&&b.places[0].ids[0],W=w&&(T.players.find(p=>p.id===w)||{});if(W){const cc=T.category==='Международный'&&CTRY[String(W.country||'').trim().toLowerCase()];
         r=`<span class="dn-r"><i class="z-tro">${ZI.trophy}</i><span>${esc(pname(T,P(w)))}</span>${cc?`<img src="/flags/${cc}.svg" alt="${esc(W.country)}" width="18" height="14">`:''}</span>`}}
