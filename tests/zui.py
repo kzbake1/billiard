@@ -30,9 +30,9 @@ with sync_playwright() as p:
         T("window.__sh=null;navigator.share=d=>{window.__sh=d;return Promise.resolve()};try{navigator.clipboard.writeText=x=>{window.__cp=x;return Promise.resolve()}}catch(e){}")
         pg.click('[data-act=shareP]');W(300);sh=T("JSON.stringify(window.__sh||'')");ck(t+'поделиться игроком: имя в заголовке',(not sh or sh=='""') or (nm and nm in sh),(nm,sh))
         # страховка: новый экран упал — вместо пустой страницы короткое сообщение (прежней главной больше нет)
-        T("window.__zt=zTRow;zTRow=function(){throw new Error('zui-test')};location.hash='#home'");W(400)
+        T("window.__zt=zDone;zDone=function(){throw new Error('zui-test')};location.hash='#home'");W(400)
         ck(t+'страховка: при ошибке на главной — сообщение, не пустая страница',T("/Не удалось показать страницу/.test(document.getElementById('app').innerText)&&window.__zErr>0"),T("document.getElementById('app').innerText.slice(0,80)"))
-        T("zTRow=window.__zt;window.__zErr=0;render()");W(300);ck(t+'после ошибки новый вид возвращается',T("document.body.classList.contains('z')&&!!document.querySelector('.hm-b')"))
+        T("zDone=window.__zt;window.__zErr=0;render()");W(300);ck(t+'после ошибки новый вид возвращается',T("document.body.classList.contains('z')&&!!document.querySelector('.hm-b')"))
         # клуб: значок в шапке -> меню с «Выйти»
         T("location.hash='#cabinet'");W(400);pg.fill('#lg-email','club@x.kz');pg.fill('#lg-pass','12345678');pg.press('#lg-pass','Enter');W(1400)
         ck(t+'кабинет в новом виде',T("!!S.session&&!!document.querySelector('.z-band .z-tabs button[data-act=cbGo]')"))
