@@ -37,7 +37,7 @@ function zDone(list){
   return[...gs.values()].map(g=>{const T0=g[0].T,rng=T0.dateEnd&&T0.dateEnd!==T0.date,n=rng?Math.round((new Date(T0.dateEnd)-new Date(T0.date))/864e5)+1:0;
     const day=T0.date?`<b>${esc(fdates(T0).replace(' '+zYr(),''))}</b><span>${rng?zPl(n,['день','дня','дней']):WDL[new Date(T0.date+'T00:00').getDay()].toLowerCase()}</span>`:'<b>Без даты</b>';
     return`<div class="dn-g"><div class="dn-d">${day}</div>${[...g].sort((x,y)=>sub(x)-sub(y)).map(({T,b})=>{const c=club(T.clubId),v=tVen(T),cy=T.city||c.city;
-      let r='';if(sub({T,b})){const q=+T.stopAt||stQuals(T).length;if(q)r=`<span class="dn-r q">Отбор: ${q} ${plW(q,['вышел','вышли','вышли'])} в финал</span>`}
+      let r='';if(sub({T,b})){const q=+T.stopAt||stQuals(T).length;if(q)r=`<span class="dn-r q">Отбор: ${q} ${plW(q,['вышел','вышли','вышли'])} в олимпийку</span>`}
       else{const w=b.places&&b.places[0]&&b.places[0].ids[0],W=w&&(T.players.find(p=>p.id===w)||{});if(W){const cc=T.category==='Международный'&&CTRY[String(W.country||'').trim().toLowerCase()];
         r=`<span class="dn-r"><i class="z-tro">${ZI.trophy}</i><span>${esc(pname(T,P(w)))}</span>${cc?`<img src="/flags/${cc}.svg" alt="${esc(W.country)}" width="18" height="14">`:''}</span>`}}
       return`<a class="dn-c" href="#t-${T.id}"><span class="dn-t"><b>${clubCtry({city:cy})==='KG'?'<img class="h-fl" src="/flags/kg.svg" alt="Кыргызстан" width="20" height="15">':''}${esc(T.title||'Без названия')}${rTag(T)||''}</b>${ZI.chev}</span>${r}<span class="dn-p"><span>${esc([(v&&v.name)||c.name,cy].filter(Boolean).join(', '))}</span><span class="z-num">${T.match?mScoreH(T):`<i role="img" aria-label="${partW(T,T.players.length)}">${ZI.ppl}${T.players.length}</i>`}</span></span></a>`}).join('')}</div>`}).join('')}
@@ -231,7 +231,7 @@ renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createEleme
   const meta=`<span>${ZI.cal}${date}</span>${pl}${T.match||T.status==='reg'?'':`<span>${ZI.net}${esc(tFmt(T,b))}</span>`}${ql}<span>${ZI.target}${esc(T.discipline||'')}${T.pair?' · парный':''}${T.match?' · до '+raceW(T,T.raceTo):''}</span>`;
   /* победитель и ход турнира */
   const champ=b.finished&&!b.stop&&b.places&&b.places[0]&&b.places[0].ids[0]?pname(T,P(b.places[0].ids[0])):'';
-  const win=b.stop&&b.finished?`<div class="tb-win q"><div><small>Вышли в финал</small><b>${stQuals(T).map(p=>esc(surname(fio(p)))).join(', ')}</b></div></div>`:champ?`<div class="tb-win"><i>${ZI.trophy}</i><div><small>Победитель</small><b>${esc(champ)}</b></div></div>`:'';
+  const win=b.stop&&b.finished?`<div class="tb-win q"><div><small>Вышли в олимпийку</small><b>${stQuals(T).map(p=>esc(surname(fio(p)))).join(', ')}</b></div></div>`:champ?`<div class="tb-win"><i>${ZI.trophy}</i><div><small>Победитель</small><b>${esc(champ)}</b></div></div>`:'';
   const done=b.all.filter(m=>m.state==='done').length,tot=b.all.filter(m=>m.state!=='bye').length,lvN=b.all.filter(m=>m.state==='live').length,n=T.players.length;
   const pw=T.pair?pairW(n).replace(/^\d+ /,''):plW(n,['игрок','игрока','игроков']);
   const prog=!T.match&&!T.stages&&T.status!=='reg'&&tot?`<div class="tb-st"><span><b>${done}</b> сыграно из ${tot}</span>${b.finished||!lvN?'':`<span><b>${lvN}</b> играют сейчас</span>`}<span><b>${n}</b> ${pw}</span></div>`:'';
