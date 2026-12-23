@@ -22,7 +22,7 @@ with sync_playwright() as p:
         ph=w<=760
         ok=r['phone']==ph and r['table']==(not ph) and r['sw']<=w and not r['xss'] and not errs and r['n']==10
         if ph:
-            ok=ok and r['days'][0]=='10 декабря четверг' and '5–7 декабря 3 дня' in [d.replace(' – ','–') for d in r['days']] and r['ids']==['#t-wa','#t-wb','#t-qa'] and 'Отбор: 4 вышли в финал' in r['first'] and r['flags']==1 and r['more'].strip()=='Показать все'
+            ok=ok and r['days'][0]=='10 декабря четверг' and '5–7 декабря 3 дня' in [d.replace(' – ','–') for d in r['days']] and r['ids']==['#t-wa','#t-wb','#t-qa'] and 'Отбор: 4 вышли в олимпийку' in r['first'] and r['flags']==1 and r['more'].strip()=='Показать все'
             pg.click('.hm-dn .z-more');pg.wait_for_timeout(200)
             z=pg.evaluate("[document.querySelectorAll('.dn-c').length,document.querySelector('.dn-l').innerText.includes('2025'),document.querySelector('.hm-dn .z-more').innerText]")
             ok=ok and z==[12,True,'Свернуть']
