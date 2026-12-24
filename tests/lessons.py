@@ -22,7 +22,7 @@ with sync_playwright() as p:
         ck(t+'адрес /lessons',pg.evaluate("H2P('lessons')+P2H('/lessons')")=='/lessonslessons')
         ck(t+'нет сдвига вбок',pg.evaluate('document.documentElement.scrollWidth')<=vw)
         pg.evaluate("document.querySelectorAll('.ls-ph img').forEach(i=>i.loading='eager')");pg.wait_for_timeout(500)
-        ck(t+'картинки загрузились',pg.evaluate("[...document.querySelectorAll('.ls-ph img')].every(i=>i.naturalWidth===800)"))
+        ck(t+'картинки загрузились',pg.evaluate("[...document.querySelectorAll('.ls-ph img')].every(i=>i.naturalWidth===960)"))
         if os.environ.get('SHOT'):pg.screenshot(path=f"{os.environ['SHOT']}/ls_{vw}.png",full_page=True)
         pg.locator('.ls-c').first.click();pg.wait_for_timeout(300)
         for i,v in enumerate(IDS):
