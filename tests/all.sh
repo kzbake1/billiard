@@ -25,6 +25,7 @@ zui	zui ok	python3 tests/zui.py
 capname	capname ok	python3 tests/capname.py
 pl_diff	pl_diff ok	python3 tests/pl_diff.py
 unbuild	unbuild ok	python3 tests/unbuild.py
+lessons	lessons ok	python3 tests/lessons.py
 ask_rmp	ask_rmp ok	python3 tests/ask_rmp.py
 undraw	undraw ok	python3 tests/undraw.py
 seat_reset	seat_reset ok	python3 tests/seat_reset.py
