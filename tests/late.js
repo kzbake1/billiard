@@ -1,6 +1,6 @@
 // опоздавший игрок: встаёт в свободное место, сыгранное не меняется, турнир доигрывается
 globalThis.location={hostname:'test.kazbilliard.com',hash:'',origin:'https://test.kazbilliard.com'};const fs=require('fs');const h=fs.readFileSync(__dirname+'/../index.html','utf8');
-let js=h.split('<script>')[1].split('/* ============ helpers')[0];js=js.replace(/function save\(\)\{[^\n]*\n/,'function save(){}\n');
+let js=h.split('<script>').find(x=>x.includes('/* ============ helpers')).split('/* ============ helpers')[0];js=js.replace(/function save\(\)\{[^\n]*\n/,'function save(){}\n');
 eval(js+';globalThis.E={build,simulate,lateSpots};');
 const BV=+process.env.BV||4;let fails=0,cases=0,added=0;
 const snap=b=>Object.fromEntries(b.all.filter(m=>m.state==='done').map(m=>[m.id,m.a.id+'|'+m.b.id+'|'+m.res.sa+':'+m.res.sb]));

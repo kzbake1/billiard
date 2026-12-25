@@ -1,5 +1,5 @@
 globalThis.location={hostname:'test.kazbilliard.com',hash:'',origin:'https://test.kazbilliard.com'};const fs=require('fs');const h=fs.readFileSync('/home/claude/site/index.html','utf8');
-let js=h.split('<script>')[1].split('/* ============ helpers')[0];
+let js=h.split('<script>').find(x=>x.includes('/* ============ helpers')).split('/* ============ helpers')[0];
 js=js.replace(/function save\(\)\{[^\n]*\n/,'function save(){}\n');
 eval(js+';globalThis.E={build,simulate,demo,mkPlayers,uid};');
 let fails=0;
