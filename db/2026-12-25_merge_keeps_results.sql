@@ -1,0 +1,6 @@
+-- 25.12.2026: результаты круговых и групповых турниров не теряются при объединении карточек игроков.
+-- Применено миграцией merge_keeps_results (полный текст — в истории миграций Supabase):
+--  1) public.result_ids_rename(data, drop, keep) — переводит ключи встреч «r<a>-<b>», «g0-<a>-<b>» на оставленную карточку;
+--  2) вызов добавлен в admin_merge_players и в триггер tournament_fix_merged;
+--  3) бакеты club-logo, player-photo, ad-image принимают image/png и image/jpeg (Safari не сохраняет в WebP).
+-- Данные: в «Абсолютке» (abspara) возвращены 39 результатов; копия до правки — tournament_backup, id=abspara.

@@ -1,6 +1,6 @@
 // Редкие случаи: ТП (одному и обоим), отбор с остановкой. Ожидается «edge fails 0».
 globalThis.location={hostname:'test.kazbilliard.com',hash:'',origin:'https://test.kazbilliard.com'};const fs=require('fs');const h=fs.readFileSync(__dirname+'/../index.html','utf8');
-let js=h.split('<script>')[1].split('/* ============ helpers')[0];js=js.replace(/function save\(\)\{[^\n]*\n/,'function save(){}\n');
+let js=h.split('<script>').find(x=>x.includes('/* ============ helpers')).split('/* ============ helpers')[0];js=js.replace(/function save\(\)\{[^\n]*\n/,'function save(){}\n');
 eval(js+';globalThis.E={build,simulate,maybeDraw};');
 const P=n=>[...Array(n)].map((_,i)=>({id:'p'+i,name:'p'+i}));let fails=0;const F=(...a)=>{fails++;console.log('FAIL',...a)};
 const open=b=>b.all.filter(m=>['ready','wait','live'].includes(m.state)).length;
