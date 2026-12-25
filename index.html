@@ -2387,13 +2387,23 @@ async function loadSession(){
   if(mc.data){let c=S.clubs.find(x=>x.id===mc.data);if(!c){const q=await sb.from('club').select('id,name,city,tables,floors,address,phone,instagram,tiktok,logo,is_test,created_at,kind,youtube').eq('id',mc.data).maybeSingle();if(q.data){c=Object.assign({roster:[]},cleanData(q.data));S.clubs.push(c)}}if(c){S.session=c.id;const pl=await loadPlayers();PL_T=Date.now();c.roster=pl||[];SNAP.players=pl?Object.fromEntries(pl.map(p=>[p.id,JSON.stringify(pub(p))])):null;
     SNAP.club=JSON.stringify([c.name,c.city,c.tables,c.address,c.phone,c.instagram,c.tiktok,c.logo,c.floors||[],c.youtube||'']);}}
   // 09.12.2026: турниры грузятся до входа (как гость) — после входа подтягиваем закрытые (неопубликованные) турниры своего клуба, иначе их не видно в кабинете, а их столы при этом заняты
-  if(S.session&&!BOOTING)try{const q=await sb.from('tournament').select('id,club_id,data,rating').eq('club_id',S.session).is('deleted_at',null);(q.data||[]).forEach(r=>{if(!S.tournaments.some(t=>t.id===r.id))onRemote({new:r})})}catch(e){}
+  // 26.12.2026: и при открытии страницы, если турниров больше одной пачки, — свои нужны клубу все сразу
+  if(S.session&&(!BOOTING||T_CUR))try{const q=await sb.from('tournament').select('id,club_id,data,rating').eq('club_id',S.session).is('deleted_at',null);addRows(q.data,1);if(!BOOTING)softRender()}catch(e){}
   SNAP.own={};S.tournaments.forEach(T=>{if(T.clubId===S.session)SNAP.own[T.id]=1});
 }
+/* 26.12.2026: раньше сайт брал только 300 последних турниров — остальные выпадали бы из списков и статистики игроков.
+   Теперь первые T_PG приходят сразу, остальные догружаются следом, пачками, не задерживая показ страницы */
+const T_PG=200;let T_CUR='';
+function addRows(rows,own){let n=0;(rows||[]).forEach(r=>{if(!r||!r.id||r.deleted_at||S.tournaments.some(t=>t.id===r.id))return;
+    // турниры своего клуба загружены при входе целиком: если такого нет в списке — его только что удалили, не возвращаем
+    if(!own&&S.session&&r.club_id===S.session)return;
+    const T=tFromRow(r);own?S.tournaments.unshift(T):S.tournaments.push(T);SNAP.t[T.id]=jsq(tData(T));n++});return n}
+async function loadRest(){for(let k=0;T_CUR&&k<60;k++){let q;for(let a=0;a<4;a++){try{q=await sb.from('tournament').select('id,club_id,data,rating,created_at').is('deleted_at',null).order('created_at',{ascending:false}).lte('created_at',T_CUR).limit(T_PG)}catch(e){q=null}if(q&&!q.error)break;await new Promise(z=>setTimeout(z,3000*(a+1)))}
+    if(!q||q.error)return;const d=q.data||[],last=d.length?d[d.length-1].created_at:'';if(addRows(d))softRender();T_CUR=d.length>=T_PG&&last&&last!==T_CUR?last:''}}
 async function load(){
-  const [c,t,ae,hp]=await Promise.all([sb.from('club').select('id,name,city,tables,floors,address,phone,instagram,tiktok,logo,is_test,created_at,kind,youtube').is('deleted_at',null).order('created_at'),sb.from('tournament').select('id,club_id,data,rating').is('deleted_at',null).order('created_at',{ascending:false}).limit(300),sb.rpc('admin_exists'),sb.rpc('hidden_players').then(r=>r,()=>null)]);if(hp&&Array.isArray(hp.data))HIDP=new Set(hp.data);
+  const [c,t,ae,hp]=await Promise.all([sb.from('club').select('id,name,city,tables,floors,address,phone,instagram,tiktok,logo,is_test,created_at,kind,youtube').is('deleted_at',null).order('created_at'),sb.from('tournament').select('id,club_id,data,rating,created_at').is('deleted_at',null).order('created_at',{ascending:false}).limit(T_PG),sb.rpc('admin_exists'),sb.rpc('hidden_players').then(r=>r,()=>null)]);if(hp&&Array.isArray(hp.data))HIDP=new Set(hp.data);
   if(c.error||t.error)throw (c.error||t.error);
-  TESTC=new Set(c.data.filter(x=>x.is_test===true).map(x=>x.id));sb.rpc('current_ads').then(r=>{if(r&&Array.isArray(r.data)){S.rk=r.data;softRender()}}).catch(()=>{});svHit();loadCal();sb.rpc('verified_players').then(r=>{if(r&&Array.isArray(r.data)){VF=new Set(r.data);softRender()}}).catch(()=>{});S.clubs=c.data.map(x=>Object.assign({roster:[]},cleanData(x)));S.tournaments=t.data.map(tFromRow);S.adminExists=ae.data!==false;
+  TESTC=new Set(c.data.filter(x=>x.is_test===true).map(x=>x.id));sb.rpc('current_ads').then(r=>{if(r&&Array.isArray(r.data)){S.rk=r.data;softRender()}}).catch(()=>{});svHit();loadCal();sb.rpc('verified_players').then(r=>{if(r&&Array.isArray(r.data)){VF=new Set(r.data);softRender()}}).catch(()=>{});S.clubs=c.data.map(x=>Object.assign({roster:[]},cleanData(x)));S.tournaments=t.data.map(tFromRow);T_CUR=t.data.length>=T_PG?String(t.data[t.data.length-1].created_at||''):'';S.adminExists=ae.data!==false;
   SNAP.t={};S.tournaments.forEach(T=>SNAP.t[T.id]=jsq(tData(T)));
   await loadSession();pendRestore();
 }
@@ -2430,6 +2440,7 @@ async function boot(){const T0BOOT=Date.now();
   try{sb=window.supabase.createClient(SB_URL,SB_KEY);sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){UI.recovery=true;if(location.hash!=='#reset')location.hash='#reset';else render()}});await load();/* заставка: сначала логотип собирается до конца (~2,8 с), потом плавно уходит и показываем сайт */if(!NOLD&&!navigator.webdriver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const left=2900-(Date.now()-T0BOOT);if(left>0)await new Promise(r=>setTimeout(r,left));const ld=app.querySelector('.ld');if(ld){ld.classList.add('out');await new Promise(r=>setTimeout(r,450))}}}
   catch(e){console.error(e);BOOTING=false;app.innerHTML='<div class="empty"><b>Не удалось загрузить данные.</b><br>Проверьте интернет.<br><br><button class="btn dark" data-act="reload">Повторить</button></div>';return}
   BOOTING=false;render();
+  loadRest();
   sb.channel('t').on('postgres_changes',{event:'*',schema:'public',table:'tournament'},onRemote).subscribe();
   // страховка от «застывших» вкладок: фоновая вкладка может потерять живое соединение — при возврате на вкладку и раз в 15 с подтягиваем свежие данные
   const rs=()=>{if(document.visibilityState==='visible')resyncT()};document.addEventListener('visibilitychange',rs);window.addEventListener('focus',rs);window.addEventListener('online',rs);setInterval(rs,15000);
@@ -2442,10 +2453,12 @@ const kzDay=d=>new Date(Date.now()+5*36e5+d*864e5).toISOString().slice(0,10);
 function tFin(t){if(t.status==='reg')return false;if(t.status==='done')return true;try{return build(t).finished}catch(e){return false}}
 function tSyncable(t){if(t.deleted)return false;if(!tFin(t))return true;return!!t.stopAt&&(t.dateEnd||t.date||'')>=kzDay(-3)}
 let RS_AT=0;async function resyncT(){if(!sb||Date.now()-RS_AT<4000)return;RS_AT=Date.now();
-  const ids=new Set(S.tournaments.filter(t=>(S.session&&t.clubId===S.session&&tSyncable(t))||(CUR&&CUR.T&&CUR.T.id===t.id)).map(t=>t.id));
+  const ids=new Set(S.tournaments.filter(t=>(S.session&&t.clubId===S.session&&(tSyncable(t)||(CUR&&CUR.T&&CUR.T.id===t.id)))).map(t=>t.id));
+  // 26.12.2026: открытый чужой турнир зритель раньше каждые 15 с качал целиком, даже завершённый — теперь тоже сначала только номер версии
+  const cu=CUR&&CUR.T&&!CUR.T.deleted&&!ids.has(CUR.T.id)&&S.tournaments.some(t=>t.id===CUR.T.id)?CUR.T.id:'';
   // 08.12.2026: идущие турниры других клубов (главная, списки) тоже сверяем — сначала только номер версии, целиком качаем лишь изменившиеся
-  const lv=S.tournaments.filter(t=>t.status==='live'&&!t.deleted&&!ids.has(t.id)&&!tFin(t)).map(t=>t.id).slice(0,30);
-  if(lv.length)try{const {data}=await sb.from('tournament').select('id,r:data->_r').in('id',lv);(data||[]).forEach(x=>{if(+x.r>((REV&&REV[x.id])||0))ids.add(x.id)})}catch(e){}
+  const lv=S.tournaments.filter(t=>t.status==='live'&&!t.deleted&&!ids.has(t.id)&&t.id!==cu&&!tFin(t)).map(t=>t.id).slice(0,30);if(cu)lv.push(cu);
+  if(lv.length)try{const {data}=await sb.from('tournament').select('id,r:data->_r,rating').in('id',lv);(data||[]).forEach(x=>{if((+x.r||0)>((REV&&REV[x.id])||0))ids.add(x.id);else if('rating' in x&&!!x.rating!==RATED.has(x.id)){x.rating?RATED.add(x.id):RATED.delete(x.id);softRender()}})}catch(e){}
   /* 21.12.2026: табло трансляции сверяет все турниры своего клуба — и ещё не начатые, и созданные после открытия страницы. Раньше при обрыве живого соединения такой турнир на табло не появлялся до перезагрузки */
   const oh=location.hash.startsWith('#tablo-')?location.hash.slice(7):'';
   if(oh)try{const mm=/^[mg]-/.test(oh),key=mm?oh.slice(2):oh.slice(0,oh.lastIndexOf('-'));if(key){const byClub=!mm&&S.clubs.some(z=>z.id===key);
