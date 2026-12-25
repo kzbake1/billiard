@@ -159,6 +159,15 @@
 .kb-r{grid-template-columns:130px minmax(0,1fr) 90px 260px}
 
 /* g1.py:CSS_COACHES */
+.ls-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.z a.ls-c{background:#fff;border-radius:14px;overflow:hidden;display:block}.ls-ph{display:block;position:relative;aspect-ratio:16/9;background:#E6EEFF;overflow:hidden}.ls-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ls-pl{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center}.ls-pl svg{width:18px;height:18px;margin-left:2px}.ls-c:hover .ls-pl{background:var(--blue-s);color:var(--blue-d)}
+.ls-b{display:block;padding:14px 16px 18px}.ls-b small{display:block;font-size:12px;font-weight:500;color:var(--blue-i)}.ls-b b{display:block;margin-top:4px;font-size:17px;line-height:23px;font-weight:600}.ls-b em{display:block;margin-top:4px;font-style:normal;font-size:14px;line-height:20px;color:var(--sub)}
+#modal:has(.lsv){align-items:center;padding:16px}#modal .dlg:has(.lsv){max-width:min(1080px,calc((100vh - 190px)*16/9));width:100%;padding:16px 20px 20px!important;border-radius:16px}
+.lsv-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.lsv-h>div{flex:1;min-width:0}.lsv-h small{display:block;font-size:12px;font-weight:500;color:#0F4FD9}.lsv-h b{display:block;font-size:18px;line-height:24px;font-weight:600}.lsv-h .x{flex:none}
+.lsv-v{aspect-ratio:16/9;background:#E6EEFF;border-radius:10px;overflow:hidden}.lsv-v iframe{width:100%;height:100%;border:0;display:block}
+.lsv-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.lsv-f a{font-size:14px;color:#0F4FD9}
+@media(max-width:760px){.ls-g{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}#modal:has(.lsv){padding:12px}#modal .dlg:has(.lsv){max-width:none;padding:12px 12px 14px!important}.lsv-h b{font-size:16px;line-height:22px}}
 .tn-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 .tn-c{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .tn-ph{display:block;aspect-ratio:1/1;margin:12px 12px 0;border-radius:10px;overflow:hidden;background:#E6EEFF}.tn-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}

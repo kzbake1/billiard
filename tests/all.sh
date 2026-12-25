@@ -21,6 +21,7 @@ name_lock	name_lock ok	python3 tests/name_lock.py
 audit2	audit2 ok	python3 tests/audit2.py
 home_ux	home_ux ok	python3 tests/home_ux.py
 done_days	done_days ok	python3 tests/done_days.py
+hide_stats	hide_stats ok	python3 tests/hide_stats.py
 zui	zui ok	python3 tests/zui.py
 capname	capname ok	python3 tests/capname.py
 pl_diff	pl_diff ok	python3 tests/pl_diff.py
