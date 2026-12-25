@@ -9,7 +9,7 @@ SET="""(o)=>{S.session=o.own?'c-1':null;save=()=>{};try{localStorage.setItem('kb
   S.tournaments.push({id:'zf',clubId:'c-1',title:'Масштаб',format:o.fmt,playoff:o.fmt==='de'?8:undefined,bv:4,raceTo:2,status:'live',drawn:true,pub:true,date:'2026-12-20',players:P,results:{'w1-1':{a:'z2',b:'z3',sa:2,sb:0,done:true}},applications:[]});
   location.hash='#t-zf';UI.tab['zf']='grid';render()}"""
 GEO="""()=>{const zm=document.querySelector('.zm');const sc=zm.closest('.uni,.bracket')||zm.parentElement;const R=e=>{const r=e.getBoundingClientRect();return [r.left+sc.scrollLeft,r.top+scrollY,r.width,r.height].map(x=>Math.round(x*10)/10)};
-  const cards=[...zm.querySelectorAll('.m')].slice(0,40).map(R);const names=[...zm.querySelectorAll('.m .n')].slice(0,40).map(R);const tt=[...zm.querySelectorAll('.round-title')].slice(0,8).map(R);
+  const cards=[...zm.querySelectorAll('.m')].slice(0,40).map(R);const names=[...zm.querySelectorAll('.m .n')].slice(0,40).map(R);/* 25.12.2026: названия раундов на телефоне закреплены — меряем их обычное место, без закрепления (само закрепление — в sticky_rounds.py) */const ns=document.createElement('style');ns.textContent='.zt .round-title{position:static!important;transform:none!important}';document.head.appendChild(ns);const tt=[...zm.querySelectorAll('.round-title')].slice(0,8).map(R);ns.remove();
   const mid=zm.querySelector('.bk-mid');return {z:ZOOM,fix:ZFIX,zoomCss:zm.style.zoom,tr:zm.style.transform,box:R(zm),sw:sc.scrollWidth,cw:sc.clientWidth,cards,names,tt,mid:mid?R(mid):null,pct:(document.querySelector('.zoomer .zv')||{}).textContent,docW:document.documentElement.scrollWidth,vw:innerWidth}}"""
 def close(a,b,tol):
     if a is None or b is None:return a==b
