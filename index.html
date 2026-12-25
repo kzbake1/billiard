@@ -894,6 +894,11 @@ body:has(.prep:not(.prep-m)){padding-bottom:124px}
 .th-top .th-ed,.th-top .tmenu .dots{height:40px!important;border:0!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important}.th-top .tmenu .dots{width:44px!important}.th-top .th-ed:hover,.th-top .tmenu .dots:hover{background:#fff!important;filter:brightness(.97)}
 .th-over{flex-wrap:wrap!important;row-gap:4px}.th-over>*{white-space:nowrap}
 @media(pointer:coarse){.uni,.bracket{max-height:calc(100dvh - 140px);overflow:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;border-radius:12px}.uni .bracket{max-height:none;overflow:visible!important}}
+/* 25.12.2026: на телефоне названия раундов остаются вверху окна сетки при прокрутке вниз. Где масштаб сделан через transform (.zfx), sticky смещается неверно — двигаем переменной --st */
+@media(pointer:coarse) and (min-height:521px){.uni,.bracket{border-top-left-radius:0;border-top-right-radius:0}
+.zt .round-title{position:sticky;top:0;z-index:4;background:#F3F4F7}
+.zt .round-title::before{content:'';position:absolute;z-index:-1;left:-14px;right:-14px;top:-20px;bottom:0;background:inherit}
+.zt.zfx .round-title{position:relative;transform:translateY(var(--st,0))}}
 .sp-nm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp-nm input{flex:1 1 140px;min-width:0}
 .sp-ov{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.sp-ov>div{display:flex;align-items:center;justify-content:space-between;gap:10px}.sp-ov span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp-ov select{flex:none;max-width:55%;height:36px}
 .sp-age{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sp-age .muted{font-size:13px;flex:1 1 200px}
@@ -3115,7 +3120,11 @@ function midLine(e){let ln=e.querySelector(':scope>.bk-mid');const rs=[...e.quer
   const sl=fin.querySelector('.slot'),so=offIn(sl,e),co=offIn(card,e);if(!so||!co){if(ln)ln.remove();return}
   if(!ln){ln=document.createElement('div');ln.className='bk-mid';ln.setAttribute('aria-hidden','true');e.prepend(ln)}
   ln.style.top=(so.y+sl.offsetHeight/2-.5).toFixed(1)+'px';ln.style.width=Math.max(0,Math.round(co.x))+'px'}
-function ztFit(e){if(zFix()&&e.classList.contains('zm'))zApply(e,ZOOM);midLine(e)}
+function ztFit(e){if(zFix()&&e.classList.contains('zm'))zApply(e,ZOOM);midLine(e);stFix(e)}
+function stFix(e){const fx=!!e.style.transform;e.classList.toggle('zfx',fx);if(!fx){e.style.removeProperty('--st');return}
+  const sc=zSc(e),rd=e.querySelector('.round'),tt=rd&&rd.querySelector('.round-title');if(!tt)return;const r=rd.getBoundingClientRect(),k=r.height/rd.offsetHeight||1;
+  e.style.setProperty('--st',(sc.scrollHeight>sc.clientHeight+2?Math.max(0,Math.min(sc.getBoundingClientRect().top-r.top,r.height-tt.getBoundingClientRect().height)/k):0).toFixed(1)+'px')}
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.querySelector&&t.classList&&(t.classList.contains('uni')||t.classList.contains('bracket')))t.querySelectorAll('.zt.zfx').forEach(stFix)},{capture:true,passive:true});
 function uniInit(){const el=document.querySelector('.uni');if(!el)return;el.querySelectorAll('.uni .bracket').forEach(bk=>{const rs=[...bk.children].filter(c=>c.classList.contains('round'));if(rs.length)bk.style.width=(rs.reduce((x,c)=>x+c.offsetWidth,0)+28*(rs.length-1))+'px'});el.querySelectorAll('.zt').forEach(ztFit);const k=el.dataset.id;if(UNI_X[k]==null){const ub=el.querySelector('.ub');UNI_X[k]=Math.max(0,ub.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft-130*ZOOM)}el.scrollLeft=UNI_X[k];el.onscroll=()=>{UNI_X[k]=el.scrollLeft}}
 function uniHTML(T,b){const f=flow(T);const L=b.lb.length;const pl=[];let p=b.K+1;for(let i=L-1;i>=0;i--){const n=b.lb[i].matches.length;pl[i]=n>1?p+'–'+(p+n-1):''+p;p+=n}
   const dests=new Set();b.wb.forEach((rd,i)=>{if(i>=1)rd.matches.forEach(m=>{if(f.l[m.no])dests.add(f.l[m.no])})});
