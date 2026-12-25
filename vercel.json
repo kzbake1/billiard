@@ -85,7 +85,7 @@
   ],
   "functions": {
     "api/og.mjs": {
-      "includeFiles": "{og/**,logo-white.svg,pattern-blue.svg}"
+      "includeFiles": "{og/**,logo-white.svg,pattern-blue.svg,index.html}"
     },
     "api/t.js": {
       "includeFiles": "index.html"

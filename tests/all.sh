@@ -23,6 +23,8 @@ home_ux	home_ux ok	python3 tests/home_ux.py
 done_days	done_days ok	python3 tests/done_days.py
 safari_img	safari_img ok	python3 tests/safari_img.py
 sticky_rounds	sticky_rounds ok	python3 tests/sticky_rounds.py
+pub_phone	pub_phone ok	python3 tests/pub_phone.py
+fin	fin fails 0	node tests/fin.js
 hide_stats	hide_stats ok	python3 tests/hide_stats.py
 zui	zui ok	python3 tests/zui.py
 capname	capname ok	python3 tests/capname.py

@@ -249,7 +249,7 @@ renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createEleme
   const prog=!T.match&&!T.stages&&T.status!=='reg'&&tot?`<div class="tb-st"><span><b>${done}</b> сыграно из ${tot}</span>${b.finished||!lvN?'':`<span><b>${lvN}</b> играют сейчас</span>`}<span><b>${n}</b> ${pw}</span></div>`:'';
   /* кнопки под названием: запись, трансляция */
   const lk=q('.th-links');let links='';if(lk){lk.querySelectorAll('.th-reg').forEach(x=>x.className='z-btn th-reg');lk.querySelectorAll('.tv').forEach(x=>x.className='z-btn g tv');links=`<div class="tb-lk">${lk.innerHTML}</div>`}
-  const dr=q('.th-draft');const draft=dr?`<div class="z-note" style="margin-top:20px">${ZI.eye}<span>Черновик — виден только вам</span><button class="z-btn s" data-act="pubT">Опубликовать</button></div>`:'';
+  const dr=q('.th-draft');const draft=dr&&dr.matches('.th-noph')?`<div class="z-note" style="margin-top:20px">${ZI.eye}<span>Не указан телефон — игроки не могут записаться</span><button class="z-btn s" data-act="phAsk">Указать телефон</button></div>`:dr?`<div class="z-note" style="margin-top:20px">${ZI.eye}<span>Черновик — виден только вам</span><button class="z-btn s" data-act="pubT">Опубликовать</button></div>`:'';
   /* вкладки */
   const tbs=[...d.querySelectorAll('.tabs button')];const tabs=tbs.length>1?`<div class="z-tabs tb-tabs">${tbs.map(x=>{const cn=x.querySelector('.cnt');const t=cn?x.textContent.slice(0,-cn.textContent.length):x.textContent;return`<button class="${x.className}" data-act="tab" data-id="${T.id}" data-tab="${x.dataset.tab}">${esc(t)}${cn?`<em>${esc(cn.textContent)}</em>`:''}</button>`}).join('')}</div>`:'';
   tb.remove();

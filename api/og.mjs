@@ -1,5 +1,6 @@
 import { readFile } from 'fs/promises';
 import { ImageResponse } from '@vercel/og';
+import stOf from './_fin.js';
 const SB='https://dhsrklircobualygdacz.supabase.co',KEY='sb_publishable_CoPq83PXPQWtfTzMECB7jg_VI-tjPyM';
 const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
@@ -14,7 +15,7 @@ export async function GET(req){
   // рисуем только существующий турнир и только по одному «правильному» адресу — лишние хвостики в адресе не заставят сервер рисовать заново
   const [t]=id?await get('tournament?select=data,club_id&deleted_at=is.null&id=eq.'+id):[];
   if(!t||!t.data)return new Response(null,{status:302,headers:{Location:base+'/og.png','Cache-Control':'public, s-maxage=300'}});
-  const want=id+'-'+(String(t.data.status||'').replace(/[^a-z]/g,'')||'x')+'.png',keys=[...u.searchParams.keys()];
+  const sk=stOf(t.data,id);const want=id+'-'+(sk||'x')+'.png',keys=[...u.searchParams.keys()];
   const extra=keys.filter(k=>!(k==='n'||(k==='name'&&u.searchParams.get('name')===nm)));
   if(nm!==want||extra.length)return new Response(null,{status:302,headers:{Location:base+'/p/'+want,'Cache-Control':'public, s-maxage=60'}});
   {
@@ -25,7 +26,7 @@ export async function GET(req){
       const ip=[];if(c&&c.name)ip.push(c.name);const n=(d.players||[]).length;
       if(n)ip.push(d.pair?n+' '+pl(n,'пара','пары','пар'):n+' '+pl(n,'участник','участника','участников'));
       if(d.discipline)ip.push(d.discipline);info=ip.join(' · ');
-      if(d.status==='reg'){st='Идёт регистрация';stc='#1667FF'}else if(d.status==='live'||d.status==='paused'){st='Идёт игра';stc='#D93A26'}else if(d.status==='done'||d.status==='archived'){st='Завершён';stc='#0B7A47'}}}
+      if(sk==='reg'){st='Идёт регистрация';stc='#1667FF'}else if(sk==='live'){st='Идёт игра';stc='#D93A26'}else if(sk==='done'){st='Завершён';stc='#0B7A47'}}}
   const [f1,f3,logo,pat]=await Promise.all([readFile(new URL('../og/inter-500.ttf',import.meta.url)),readFile(new URL('../og/inter-600.ttf',import.meta.url)),readFile(new URL('../logo-white.svg',import.meta.url),'utf8'),readFile(new URL('../pattern-blue.svg',import.meta.url),'utf8')]);
   const patU='data:image/svg+xml;base64,'+b64(pat),logoU='data:image/svg+xml;base64,'+b64(logo);
   const fs=title.length>48?56:title.length>32?64:72;
