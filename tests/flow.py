@@ -25,7 +25,7 @@ def run(mobile):
         pg.evaluate("S.pwOk=true;(club(S.session).roster=club(S.session).roster||[]).push({id:'base1',first:'Олжас',last:'Базовый',name:'Базовый Олжас',city:'Алматы'});render()")
         step[0] = 'новый турнир'
         pg.click('.btn.blue:has-text("Новый турнир")'); W(500)
-        pg.fill('[data-w=title]', 'Сквозной тест'); pg.click('[data-act=wSave]'); W(700)
+        pg.fill('[data-w=title]', 'Сквозной тест'); pg.fill('[data-w=clubPhone]', '+7 700 111 22 33'); pg.click('[data-act=wSave]'); W(700)
         ok(pg.evaluate("CUR&&CUR.T&&CUR.T.title==='Сквозной тест'"), 'турнир не создался')
         step[0] = 'игроки'
         pg.evaluate("UI.tab[CUR.T.id]='people';render()"); W()

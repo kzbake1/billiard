@@ -14,7 +14,7 @@ with sync_playwright() as p:
     R={}
     R['form']=pg.evaluate("()=>!!document.getElementById('w-tables')&&!!document.getElementById('w-venue')")
     pg.fill('[data-w=title]','Кубок Pro Billiards');pg.select_option('#w-city','Алматы');pg.fill('#w-tables','6');pg.fill('#w-venue','Клуб Шымкент')
-    pg.dispatch_event('#w-venue','input');pg.click('[data-act=wSave]');pg.wait_for_timeout(600)
+    pg.dispatch_event('#w-venue','input');pg.fill('[data-w=clubPhone]','+7 700 111 22 33');pg.click('[data-act=wSave]');pg.wait_for_timeout(600)
     R['T']=pg.evaluate("()=>{const T=S.tournaments.find(t=>t.title==='Кубок Pro Billiards');return T?[T.city,T.tables,T.venueId,T.venue]:null}")
     # второй турнир — в другом городе, своё место
     pg.evaluate("""()=>{const T=S.tournaments.find(t=>t.title==='Кубок Pro Billiards');const P=[...Array(4)].map((_,i)=>({id:'q'+i,name:'И'+i}));
