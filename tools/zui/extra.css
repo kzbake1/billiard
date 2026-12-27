@@ -118,3 +118,15 @@
 .z .dn-p .z-num{flex:none}
 .z .dn-p .z-num svg{width:15px;height:15px}
 }
+
+/* 28.12.2026: точки клуба */
+.pt-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ptc{display:flex;flex-direction:column;padding:20px;background:#fff;border-radius:14px;min-width:0}.z .ptc h3{margin:0;font-size:16px;line-height:22px;font-weight:600;overflow-wrap:anywhere}
+.pt-l{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--sub);overflow-wrap:anywhere}.pt-l svg{width:15px;height:15px;color:var(--mute);flex:none}.pt-n{margin-bottom:16px;flex:1;align-items:flex-start}
+.pt-z{margin:16px 0 20px;padding-top:4px;border-top:1px solid var(--line);flex:1}.pt-z div{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:14px}.pt-z span{color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}.pt-z .all{font-weight:600}.pt-z .all span{color:var(--ink)}
+.z .ptc .z-btn{align-self:flex-start;width:auto;margin:0;flex:none}.z .pt-d{margin:-4px 0 14px!important;font-size:13px;color:var(--sub)}.z .z-btn.pt-add{margin-top:16px;width:auto;background:var(--blue);color:#fff!important}
+.ptw{border:1px solid #D5DAE3;border-radius:10px;overflow:hidden;background:#fff}.field .ptw label{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:12px;margin:0;padding:11px 14px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--ink)}.ptw label+label{border-top:1px solid #E7EAF0}
+.field .ptw input{width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--blue)}.ptw label:has(:checked){background:#E8F0FF}
+.ptw b{display:block;font-size:14px;font-weight:600}.field .ptw small{display:block;margin:1px 0 0;font-size:13px;font-weight:400;color:#5B6475}.ptw em{font-style:normal;font-size:13px;font-weight:400;color:#5B6475;white-space:nowrap}
+@media(min-width:761px){.kb-r.kb-p{grid-template-columns:130px minmax(0,1fr) 190px 64px 220px}}
+@media(max-width:900px){.pt-g{grid-template-columns:1fr;gap:12px}.ptc{padding:16px}}
