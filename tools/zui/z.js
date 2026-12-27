@@ -26,9 +26,10 @@ function zTRow(T,b,kind,o){o=o||{};const c=club(T.clubId);const kg=clubCtry({cit
   const fl=kg?'<img class="h-fl" src="/flags/kg.svg" alt="Кыргызстан" title="Кыргызстан" width="20" height="15">':'';
   const ds=[T.match?'Встреча':'',T.discipline].filter(Boolean).join(' · ');
   /* 21.12.2026: на телефоне под названием одна серая строка «клуб · город · дисциплина» (улица и значок — только на компьютере) */
-  let pl='';if(o.place){const v=tVen(T),cy=T.city||c.city;const st=v&&v.id?(club(v.id).address||''):v?'':(c.address||'');pl=`<span class="p">${ZI.pin}<b>${esc((v&&v.name)||c.name||'—')}</b>${cy||st?`<span class="ci">· ${esc(cy||st)}</span>`:''}${cy&&st?`<span class="ad">, ${esc(st)}</span>`:''}${ds?`<span class="ds">· ${esc(ds)}</span>`:''}</span>`}
+  let pl='';if(o.place){const v=tVen(T),cy=T.city||c.city;const st=v&&v.id?(club(v.id).address||''):v?'':tAddr(T);pl=`<span class="p">${ZI.pin}<b>${esc((v&&v.name)||c.name||'—')}</b>${cy||st?`<span class="ci">· ${esc(cy||st)}</span>`:''}${cy&&st?`<span class="ad">, ${esc(st)}</span>`:''}${ds?`<span class="ds">· ${esc(ds)}</span>`:''}</span>`}
+  if(o.pt){const p=ptOf(T);pl=`<span class="p">${ZI.pin}<span>${esc(p?p.name:'—')}</span></span>`}
   return`<a class="z-lr tr ${o.cls||''}" href="#t-${T.id}">${zTDate(T)}<span class="t"><b>${fl}${esc(T.title||'Без названия')}${rTag(T)||''}</b><small>${esc(ds)}</small></span>${pl}<span class="n z-num">${T.match&&T.status!=='reg'?mScoreH(T):T.players.length+ZI.ppl}</span>${zTRes(T,b,kind,o)}${o.go?`<span class="zgo">${ZI.chev}</span>`:''}</a>`}
-const zTHead=(last,cls,place)=>`<div class="z-lh ${cls||''}"><span>Дата</span><span>Турнир</span>${place?'<span>Место</span>':''}<span>Игроки</span><span>${last}</span></div>`;
+const zTHead=(last,cls,place)=>`<div class="z-lh ${cls||''}"><span>Дата</span><span>Турнир</span>${place?`<span>${place==='pt'?'Точка':'Место'}</span>`:''}<span>Игроки</span><span>${last}</span></div>`;
 
 /* 23.12.2026: «Завершённые» — по дням: название, победитель (у отбора — сколько вышло), место и число игроков. Разметка одна: на компьютере турнир в одну строку, на телефоне столбиком */
 function zDone(list){
@@ -65,14 +66,14 @@ renderHome=function(){
   return hero+`<div class="z-w hm-w">${cards.join('')}${rkBanner()}${join}${spons}</div>`};
 
 /* ---------- Клубы ---------- */
-function zClubCard(c){const ts=S.tournaments.filter(t=>t.clubId===c.id&&!t.parent&&isPub(t));
+function zClubCard(c){const ps=ptsOf(c);const ts=S.tournaments.filter(t=>t.clubId===c.id&&!t.parent&&isPub(t));
   const nx=ts.filter(t=>(t.status==='reg'&&(t.date||'9')>=kzDay(0))||(t.status==='live'&&!build(t).finished)).sort((a,b)=>(a.date||'').localeCompare(b.date||''))[0];
   const nDone=ts.filter(t=>t.status==='done'||build(t).finished).length;
   const meta=[c.tables?zPl(c.tables,['стол','стола','столов']):'',nDone?zPl(nDone,['турнир','турнира','турниров']):''].filter(Boolean).join(' · ');
   const tel=c.phone?'tel:'+esc(c.phone.replace(/[^+\d]/g,'')):'';const X=' target="_blank" rel="noopener"';
-  const a=(c.phone?`<a class="cl-wa" href="${waLink(c.phone)}"${X}>${ZI.wa}WhatsApp</a><a class="cl-i" href="${tel}" aria-label="Позвонить" title="Позвонить">${ZI.phone}</a>`:'')+(c.address?`<a class="cl-i" href="${gisLink(c)}"${X} aria-label="Открыть в 2ГИС" title="Открыть в 2ГИС">${ZI.map}</a>`:'')+(c.instagram?`<a class="cl-i" href="${esc(instaLink(c.instagram))}"${X} aria-label="Instagram" title="Instagram">${ZI.ig}</a>`:'');
+  const a=(c.phone?`<a class="cl-wa" href="${waLink(c.phone)}"${X}>${ZI.wa}WhatsApp</a><a class="cl-i" href="${tel}" aria-label="Позвонить" title="Позвонить">${ZI.phone}</a>`:'')+(c.address&&!ps?`<a class="cl-i" href="${gisLink(c)}"${X} aria-label="Открыть в 2ГИС" title="Открыть в 2ГИС">${ZI.map}</a>`:'')+(c.instagram?`<a class="cl-i" href="${esc(instaLink(c.instagram))}"${X} aria-label="Instagram" title="Instagram">${ZI.ig}</a>`:'');
   return`<div class="cl-c"><a class="cl-nm" href="#c-${c.id}"><i class="z-av${c.logo?' im':''}">${avHTML(c)}</i><span><b>${esc(c.name)}</b>${meta?`<em>${esc(meta)}</em>`:''}</span>${ZI.chev}</a>
-  ${c.address||c.city?`<a class="cl-pl" href="${gisLink(c)}"${X}>${ZI.pin}<b>${esc(c.city||'')}</b>${c.address?`<span>· ${esc(c.address)}</span>`:''}</a>`:''}
+  ${ps?`<a class="cl-pl" href="#c-${c.id}">${ZI.pin}<b>${esc(c.city||'')}</b><span>· ${zPl(ps.length,['адрес','адреса','адресов'])}</span></a>`:c.address||c.city?`<a class="cl-pl" href="${gisLink(c)}"${X}>${ZI.pin}<b>${esc(c.city||'')}</b>${c.address?`<span>· ${esc(c.address)}</span>`:''}</a>`:''}
   ${nx?`<a class="cl-nx${nx.status==='live'?' lv':''}" href="#t-${nx.id}"><em>${nx.status==='live'?'Идёт':'Скоро'}</em><span>${esc(nx.title)}</span></a>`:''}
   ${a?`<div class="cl-a">${a}</div>`:'<div class="cl-no">Контакты не указаны</div>'}</div>`}
 renderClubs=function(){const all0=clubOrd(S.clubs.filter(c=>c.name&&!isOrg(c)&&!testHidden(c.id)));const ctrs=['KZ','KG'].filter(k=>all0.some(c=>clubCtry(c)===k));const ct=ctrs.includes(UI.cctry)?UI.cctry:'';const all=all0.filter(c=>!ct||clubCtry(c)===ct);
@@ -85,20 +86,21 @@ renderClubs=function(){const all0=clubOrd(S.clubs.filter(c=>c.name&&!isOrg(c)&&!
   `<div class="z-w">${cs.length?`<div class="cl-g">${cs.map(zClubCard).join('')}</div>`:'<div class="z-card p zm-e">Клубов пока нет</div>'}${zCta('Вашего клуба нет в списке?','Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.')}</div>`};
 
 /* ---------- Страница клуба ---------- */
-renderClub=function(c){const org=isOrg(c);
+renderClub=function(c){const org=isOrg(c),ps=ptsOf(c);
   const all=S.tournaments.filter(t=>inList(t)&&(t.clubId===c.id||(!org&&t.venueId===c.id&&isOrg(club(t.clubId))))).map(T=>({T,b:T.status==='reg'?null:build(T)}));
   const live=all.filter(x=>x.T.status==='live'&&!x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
   const soon=all.filter(x=>x.T.status==='reg'&&(x.T.date||'9')>=kzDay(0)).sort((x,y)=>(x.T.date||'').localeCompare(y.T.date||''));
   const gone=all.filter(x=>x.T.status==='reg'&&(x.T.date||'9')<kzDay(0)).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
   const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
-  const fl=floorRanges(c);const nt=org?0:c.tables||0;const ad=[c.city,org?'':c.address].filter(Boolean).join(', ');
-  const meta=[org?'<span>Организатор турниров</span>':'',ad?`<span>${ZI.pin}${esc(ad)}</span>`:'',nt?`<span>${zPl(nt,['стол','стола','столов'])}</span>`:'',fl&&fl.length>1?`<span>${zalW(fl.length)}</span>`:'',all.length?`<span>${zPl(all.length,['турнир','турнира','турниров'])}</span>`:''].join('');
+  const fl=floorRanges(c);const nt=org?0:c.tables||0;const ad=[c.city,org||ps?'':c.address].filter(Boolean).join(', ');
+  const meta=[org?'<span>Организатор турниров</span>':'',ad?`<span>${ZI.pin}${esc(ad)}</span>`:'',ps?`<span>${zPt(ps.length)}</span>`:'',nt?`<span>${zPl(nt,['стол','стола','столов'])}</span>`:'',fl&&fl.length>1?`<span>${zalW(fl.length)}</span>`:'',all.length?`<span>${zPl(all.length,['турнир','турнира','турниров'])}</span>`:''].join('');
   const tel=c.phone?c.phone.replace(/[^+\d]/g,''):'';const X=' target="_blank" rel="noopener"';const sq=(h,i,t,x)=>`<a class="z-btn g sq" href="${h}"${x?X:''} aria-label="${t}" title="${t}">${i}</a>`;
-  const acts=(c.phone?`<a class="z-btn" href="${waLink(c.phone)}"${X}>${ZI.wa}WhatsApp</a>`+sq('tel:'+esc(tel),ZI.phone,'Позвонить'):'')+(c.instagram?sq(esc(instaLink(c.instagram)),ZI.ig,'Instagram',1):'')+(c.tiktok?sq(esc(ttLink(c.tiktok)),ZI.tt,'TikTok',1):'')+(c.youtube&&okUrl(c.youtube)?sq(esc(c.youtube),ZI.play,'YouTube',1):'')+(c.address&&!org?sq(gisLink(c),ZI.map,'Открыть в 2ГИС',1):'');
-  const sec=(t,L,kind,head)=>L.length?`<section class="z-sec"><h2 class="z-h">${t} <span>${L.length}</span></h2><div class="z-card">${zTHead(head,'kb-r')}${L.map(x=>zTRow(x.T,x.b,kind,{cls:'kb-r'})).join('')}</div></section>`:'';
+  const acts=(c.phone?`<a class="z-btn" href="${waLink(c.phone)}"${X}>${ZI.wa}WhatsApp</a>`+sq('tel:'+esc(tel),ZI.phone,'Позвонить'):'')+(c.instagram?sq(esc(instaLink(c.instagram)),ZI.ig,'Instagram',1):'')+(c.tiktok?sq(esc(ttLink(c.tiktok)),ZI.tt,'TikTok',1):'')+(c.youtube&&okUrl(c.youtube)?sq(esc(c.youtube),ZI.play,'YouTube',1):'')+(c.address&&!org&&!ps?sq(gisLink(c),ZI.map,'Открыть в 2ГИС',1):'');
+  const sec=(t,L,kind,head)=>L.length?`<section class="z-sec"><h2 class="z-h">${t} <span>${L.length}</span></h2><div class="z-card">${zTHead(head,ps?'kb-r kb-p':'kb-r',ps?'pt':'')}${L.map(x=>zTRow(x.T,x.b,kind,ps?{cls:'kb-r kb-p',pt:1}:{cls:'kb-r'})).join('')}</div></section>`:'';
+  const pts=ps?`<section class="z-sec"><h2 class="z-h">Адреса <span>${ps.length}</span></h2><div class="pt-g">${ps.map(p=>`<div class="ptc"><h3>${esc(p.name)}</h3>${p.address?`<div class="pt-l">${ZI.pin}${esc(p.address)}</div>`:''}${p.phone?`<a class="pt-l" href="tel:${esc(p.phone.replace(/[^+\d]/g,''))}">${ZI.phone}${esc(p.phone)}</a>`:''}<div class="pt-l pt-n">${zPl(+p.tables||0,['стол','стола','столов'])}</div>${p.address?`<a class="z-btn l2 s" href="${gisLink({city:c.city,address:p.address})}"${X}>${ZI.map}2ГИС</a>`:''}</div>`).join('')}</div></section>`:'';
   const bk=backTo('c-'+c.id);
   return zBand(zBack(bk[0],bk[1])+`<div class="z-ph"><div class="av${c.logo?' im':''}">${avHTML(c)}</div><div class="tx"><h1>${esc(c.name)}</h1>${meta?`<div class="z-meta">${meta}</div>`:''}</div>${acts?`<div class="ac">${acts}</div>`:''}</div>`)+
-  `<div class="z-w">${sec('Сейчас идут',live,'live','Статус')}${sec('Скоро',soon,'soon','')}${sec('Прошедшие',done,'done','Победитель')}${sec('Не состоялись',gone,'soon','')}${all.length?'':`<div class="z-card p zm-e" style="margin-top:24px">${org?'Организатор':'Клуб'} пока не проводил турниров на kazbilliard.</div>`}</div>`};
+  `<div class="z-w">${pts}${sec('Сейчас идут',live,'live','Статус')}${sec('Скоро',soon,'soon','')}${sec('Прошедшие',done,'done','Победитель')}${sec('Не состоялись',gone,'soon','')}${all.length?'':`<div class="z-card p zm-e" style="margin-top:24px">${org?'Организатор':'Клуб'} пока не проводил турниров на kazbilliard.</div>`}</div>`};
 
 /* ---------- Обучение: видеоуроки для клубов (YouTube, доступ по ссылке) ---------- */
 const LESSONS=[['Как создать турнир','Название, дата, дисциплина и сетка','0:49','9FvgZFAsRCU'],['Участники','Игроки из базы, новые игроки и лист ожидания','0:45','34yBVnUS9Ec'],['Жеребьёвка и сетка','Как провести, отменить и выбрать вид сетки','1:20','hN1TtbBk6KY'],['Столы и матч','Вызов пары, счёт и опоздавший игрок','1:45','6p23zA-KdhI'],['Итоги турнира','Места, картинка с итогами и закрытие турнира','0:57','CD8X51C-rgQ'],['Два отбора, финал и фора','Когда в турнире игроки разного уровня','2:30','8UZGmQfpHBg']];
@@ -239,7 +241,7 @@ renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createEleme
   const rt=[...d.querySelectorAll('.th-rt')].map(x=>x.outerHTML).join('');
   const date=liveSince(T)?'Идёт '+liveSince(T).since:fdates(T)+(T.time?' · '+esc(T.time):'');
   const ql=(u=>{u.innerHTML=qLinksLi(T)||'';u.querySelectorAll('span').forEach(x=>{const e=document.createElement('i');e.className='zqt';e.innerHTML=x.innerHTML;x.replaceWith(e)});return[...u.children].map(li=>`<span class="zql">${li.innerHTML}</span>`).join('')})(document.createElement('ul'));
-  const pl=isOrg(c)?(v=>`<span>${ZI.pin}${esc(T.city||'')}${v?(T.city?', ':'')+(v.id?`<a href="#c-${v.id}">${esc(v.name)}</a>`:esc(v.name)):''}</span><span>${ZI.users}Организатор — <a href="#c-${c.id}">${esc(c.name)}</a></span>`)(tVen(T)):c.name?`<span>${ZI.pin}${c.id?`<a href="#c-${c.id}">${esc(c.name)}</a>`:esc(c.name)}</span>`:'';
+  const pl=isOrg(c)?(v=>`<span>${ZI.pin}${esc(T.city||'')}${v?(T.city?', ':'')+(v.id?`<a href="#c-${v.id}">${esc(v.name)}</a>`:esc(v.name)):''}</span><span>${ZI.users}Организатор — <a href="#c-${c.id}">${esc(c.name)}</a></span>`)(tVen(T)):c.name?`<span>${ZI.pin}${c.id?`<a href="#c-${c.id}">${esc(c.name)}</a>`:esc(c.name)}${ptOf(T)&&tAddr(T)?`<a href="${gisLink({city:c.city,address:tAddr(T)})}" target="_blank" rel="noopener">${esc(tAddr(T))}</a>`:''}</span>`:'';
   const meta=`<span>${ZI.cal}${date}</span>${pl}${T.match||T.status==='reg'?'':`<span>${ZI.net}${esc(tFmt(T,b))}</span>`}${ql}<span>${ZI.target}${esc(T.discipline||'')}${T.pair?' · парный':''}${T.match?' · до '+raceW(T,T.raceTo):''}</span>`;
   /* победитель и ход турнира */
   const champ=b.finished&&!b.stop&&b.places&&b.places[0]&&b.places[0].ids[0]?pname(T,P(b.places[0].ids[0])):'';
