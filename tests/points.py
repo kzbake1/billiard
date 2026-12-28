@@ -52,7 +52,7 @@ with sync_playwright() as p:
     ck('выбор не сбился',pg.evaluate("ptSel('e-pt')===ptsOf(club(S.session))[2].id"));pg.evaluate("A.saveT()");w(400)
     ck('точка сменилась',pg.evaluate("tAddr("+T%'Отбор 3'+")"),'ул. Толе би, 30')
     # страница клуба и карточка
-    pg.evaluate("location.hash='#c-'+S.session;render()");w();shot('club');ck('адреса на странице клуба',pg.locator('.ptc').count(),3);ck('точка у турнира',pg.locator('.kb-p .p').count(),3)
+    pg.evaluate("location.hash='#c-'+S.session;render()");w();shot('club');ck('адреса на странице клуба',pg.locator('.cv-ad>div').count(),3);ck('точка у турнира',pg.evaluate("['Точка Абая','Точка Сатпаева','Точка Толе би'].every(n=>[...document.querySelectorAll('.cv-lv p')].some(p=>p.textContent.includes(n)))"))
     pg.evaluate("location.hash='#clubs';render()");w();ck('карточка клуба',pg.locator('.cl-pl',has_text='3 адреса').count(),1);pg.evaluate("location.hash='#home';render()");w();shot('home')
     # удаление
     pg.evaluate("location.hash='#cabinet';UI.cabTab='z';UI.cabEdit=null;render()");w();pg.locator('.ptc [data-act=ptEdit]').nth(1).click();w();pg.click('[data-act=ptAsk]');ck('с идущим турниром не удалить',pg.inner_text('#cl-err').startswith('На этой точке есть'))
