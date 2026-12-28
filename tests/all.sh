@@ -17,6 +17,7 @@ qsrc	qsrc ok	python3 tests/qsrc.py
 tbl_fresh	tbl_fresh ok	python3 tests/tbl_fresh.py
 org	org ok	python3 tests/org.py
 points	points ok	python3 tests/points.py
+hours	hours ok	python3 tests/hours.py
 sync_fin	sync_fin ok	python3 tests/sync_fin.py
 name_lock	name_lock ok	python3 tests/name_lock.py
 audit2	audit2 ok	python3 tests/audit2.py

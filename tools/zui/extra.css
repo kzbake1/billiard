@@ -130,3 +130,25 @@
 .ptw b{display:block;font-size:14px;font-weight:600}.field .ptw small{display:block;margin:1px 0 0;font-size:13px;font-weight:400;color:#5B6475}.ptw em{font-style:normal;font-size:13px;font-weight:400;color:#5B6475;white-space:nowrap}
 @media(min-width:761px){.kb-r.kb-p{grid-template-columns:130px minmax(0,1fr) 190px 64px 220px}}
 @media(max-width:900px){.pt-g{grid-template-columns:1fr;gap:12px}.ptc{padding:16px}}
+
+/* 28.12.2026: часы работы и цены клуба */
+.wh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.wh.one{grid-template-columns:1fr}.wh>div{padding:20px 24px;min-width:0}.wh>div+div{border-left:1px solid var(--line)}
+.z .wh h3{margin:0;font-size:13px;line-height:18px;font-weight:500;color:var(--sub)}
+.wh-o{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:20px;line-height:26px;font-weight:600;color:var(--ink)}.wh-o i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.wh-t{margin-top:6px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.z p.wh-n{margin:14px 0 0;font-size:12px;line-height:17px;color:var(--mute)}
+.wh-p{margin-top:4px}.wh-p div{display:flex;align-items:baseline;gap:10px;padding:10px 0;font-size:14px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.wh-p div:first-child{border-top:0}
+.wh-p em{font-style:normal;font-size:12px;font-weight:500;color:var(--blue-i);background:var(--blue-s);border-radius:6px;padding:2px 7px}.wh-p b{margin-left:auto;font-size:15px;font-weight:600;white-space:nowrap}
+.wh-s{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--sub)}.wh-s i{flex:none;width:6px;height:6px;margin:0 4px;border-radius:50%;background:var(--green)}.wh-o.no i,.wh-s.no i{background:#B9C1CF}
+.wh-c{margin:0 0 16px;padding-top:6px;border-top:1px solid var(--line)}.wh-c .wh-t{font-size:13px;margin-top:4px}
+.ptc:has(.wh-c) .pt-n{flex:none}.ptc .wh-c{flex:1}
+.wh-f{max-width:760px;padding:24px}.z .wh-f h3{margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600}.wh-f hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.wh-f input{height:44px;width:100%;min-width:0;padding:0 14px;border:1px solid #D5DAE3;border-radius:10px;background:#fff;font:inherit;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.wh-f .z-seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--sub);padding:5px 12px;border-radius:8px;cursor:pointer}.wh-f .z-seg button.on{background:#fff;color:var(--ink)}
+.wh-pt{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.wh-pt button{height:36px;padding:0 14px;border:0;border-radius:10px;background:#EEF0F4;font:inherit;font-size:14px;font-weight:500;color:var(--sub);cursor:pointer}.wh-pt button.on{background:var(--blue-s);color:var(--blue-i)}
+.wh-h{display:grid;grid-template-columns:140px 16px 140px minmax(0,1fr);align-items:center;gap:10px;font-size:14px;color:var(--sub)}.wh-h+.wh-h{margin-top:10px}
+.wh-l{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--blue-i);cursor:pointer}.wh-l svg{width:16px;height:16px}
+.wh-r,.wh-r0{display:grid;grid-template-columns:minmax(0,1fr) 120px 120px 36px;gap:10px;align-items:center}.wh-r+.wh-r{margin-top:10px}.wh-r0{font-size:12px;color:var(--mute);margin-bottom:6px}
+.wh-x{display:flex;align-items:center;justify-content:center;height:44px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}.wh-a{display:flex;gap:8px;margin-top:20px}.z .wh-a .z-btn{background:var(--blue);color:#fff!important}
+@media(max-width:760px){.wh{grid-template-columns:1fr}.wh>div{padding:16px}.wh>div+div{border-left:0;border-top:1px solid var(--line)}
+.wh-f{padding:16px}.wh-f input{font-size:16px}.wh-h{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.wh-h>:last-child{grid-column:1/-1}.wh-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:8px}.wh-r>:first-child{grid-column:1/-1}.wh-r+.wh-r{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.wh-r0{display:none}.wh-a .z-btn{width:100%}}
