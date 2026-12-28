@@ -2025,14 +2025,11 @@ body.z .cb-bb{display:none!important}}
 @media(max-width:900px){.pt-g{grid-template-columns:1fr;gap:12px}.ptc{padding:16px}}
 
 /* 28.12.2026: часы работы и цены клуба */
-.wh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.wh.one{grid-template-columns:1fr}.wh>div{padding:20px 24px;min-width:0}.wh>div+div{border-left:1px solid var(--line)}
-.z .wh h3{margin:0;font-size:13px;line-height:18px;font-weight:500;color:var(--sub)}
-.wh-o{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:20px;line-height:26px;font-weight:600;color:var(--ink)}.wh-o i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}
 .wh-t{margin-top:6px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
 .z p.wh-n{margin:14px 0 0;font-size:12px;line-height:17px;color:var(--mute)}
 .wh-p{margin-top:4px}.wh-p div{display:flex;align-items:baseline;gap:10px;padding:10px 0;font-size:14px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.wh-p div:first-child{border-top:0}
 .wh-p em{font-style:normal;font-size:12px;font-weight:500;color:var(--blue-i);background:var(--blue-s);border-radius:6px;padding:2px 7px}.wh-p b{margin-left:auto;font-size:15px;font-weight:600;white-space:nowrap}
-.wh-s{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--sub)}.wh-s i{flex:none;width:6px;height:6px;margin:0 4px;border-radius:50%;background:var(--green)}.wh-o.no i,.wh-s.no i{background:#B9C1CF}
+.wh-s{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--sub)}.wh-s i{flex:none;width:6px;height:6px;margin:0 4px;border-radius:50%;background:var(--green)}.wh-s.no i{background:#B9C1CF}
 .wh-c{margin:0 0 16px;padding-top:6px;border-top:1px solid var(--line)}.wh-c .wh-t{font-size:13px;margin-top:4px}
 .ptc:has(.wh-c) .pt-n{flex:none}.ptc .wh-c{flex:1}
 .wh-f{max-width:760px;padding:24px}.z .wh-f h3{margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600}.wh-f hr{border:0;border-top:1px solid var(--line);margin:22px 0}
@@ -2043,8 +2040,30 @@ body.z .cb-bb{display:none!important}}
 .wh-l{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--blue-i);cursor:pointer}.wh-l svg{width:16px;height:16px}
 .wh-r,.wh-r0{display:grid;grid-template-columns:minmax(0,1fr) 120px 120px 36px;gap:10px;align-items:center}.wh-r+.wh-r{margin-top:10px}.wh-r0{font-size:12px;color:var(--mute);margin-bottom:6px}
 .wh-x{display:flex;align-items:center;justify-content:center;height:44px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}.wh-a{display:flex;gap:8px;margin-top:20px}.z .wh-a .z-btn{background:var(--blue);color:#fff!important}
-@media(max-width:760px){.wh{grid-template-columns:1fr}.wh>div{padding:16px}.wh>div+div{border-left:0;border-top:1px solid var(--line)}
-.wh-f{padding:16px}.wh-f input{font-size:16px}.wh-h{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.wh-h>:last-child{grid-column:1/-1}.wh-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:8px}.wh-r>:first-child{grid-column:1/-1}.wh-r+.wh-r{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.wh-r0{display:none}.wh-a .z-btn{width:100%}}
+@media(max-width:760px){.wh-f{padding:16px}.wh-f input{font-size:16px}.wh-h{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.wh-h>:last-child{grid-column:1/-1}.wh-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:8px}.wh-r>:first-child{grid-column:1/-1}.wh-r+.wh-r{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.wh-r0{display:none}.wh-a .z-btn{width:100%}}
+
+/* 28.12.2026: страница клуба — «визитка» */
+.cv-pg{padding-top:20px}.cv-pg .z-bk{color:var(--sub)}
+.cv-2{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start;margin-top:16px}
+.cv-side{padding:24px;min-width:0}.cv-logo{width:72px;height:72px;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden}.cv-logo.im{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.cv-logo img{width:100%;height:100%;object-fit:cover}
+.z .cv-side h1{margin:16px 0 0;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}.z .cv-side h3{margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;font-weight:600}.cv-or{margin-top:4px;font-size:14px;color:var(--sub)}
+.cv-op{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:14px;font-weight:500;color:var(--green)}.cv-op i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}.cv-op.no{color:var(--sub)}.cv-op.no i{background:#B9C1CF}
+.cv-in{display:grid;gap:12px;margin:20px 0}.cv-in:empty{display:none}.cv-in div{display:flex;gap:10px;font-size:14px;line-height:20px;overflow-wrap:anywhere}.cv-in svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--mute)}
+.cv-ad{margin:20px 0;border-top:1px solid var(--line)}.cv-ad>div{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.cv-ad>div>svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--mute)}.cv-ad>div>span{flex:1;min-width:0;overflow-wrap:anywhere}.cv-ad span>b{display:block;font-size:14px;line-height:20px;font-weight:600}.cv-ad small{display:block;margin-top:1px;font-size:13px;line-height:18px;color:var(--sub)}.cv-ad a{font-size:13px;font-weight:500;color:var(--blue-i)}.cv-ad a.g{flex:none;padding:2px 0 2px 8px}.cv-ad .wh-c{margin:8px 0 0;padding:0;border:0}.cv-ad .wh-s{margin-top:4px}.cv-ad .wh-s i{margin-left:0}.cv-ad .wh-p div{padding:6px 0;font-size:13px}.cv-ad .wh-p b{font-size:13px}
+.z .cv-side .cv-full{display:flex;width:100%;box-sizing:border-box}.cv-lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.z .cv-lk .z-btn{flex:1 1 auto;width:auto;padding:0 10px}
+.cv-main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;min-width:0}
+.cv-av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--amber-s);color:var(--amber-i);font-size:20px;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden}.cv-av img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.cv-win{display:flex;align-items:center;gap:18px;padding:20px 24px}.cv-win>div{flex:1;min-width:0}.cv-win small{display:block;font-size:13px;color:var(--sub)}.cv-win b,.cv-lv b{display:block;margin-top:2px;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere}.cv-win div span{display:block;margin-top:2px;font-size:14px;color:var(--sub)}
+.cv-lv{padding:20px 24px}.cv-lv .h{display:flex;align-items:center;gap:16px}.cv-lv .h>div{flex:1;min-width:0}.cv-lv .s{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--red)}.cv-lv .s i{width:8px;height:8px;border-radius:50%;background:var(--red)}.z .cv-lv p{margin:2px 0 0;font-size:14px;color:var(--sub)}.z .cv-lv .z-btn{background:var(--blue);color:#fff!important}.cv-lv .br{height:6px;margin-top:18px;border-radius:3px;background:#E7EAF0;overflow:hidden}.cv-lv .br i{display:block;height:100%;border-radius:3px;background:var(--blue)}.cv-lv .bt{margin-top:8px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.cv-ls>a{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(0,190px) 56px 16px;gap:0 16px;align-items:center;min-height:68px;padding:8px 20px;color:var(--ink)}.cv-ls>a+a{border-top:1px solid var(--line)}.cv-ls>a:hover{background:#FAFBFC}.cv-ls>a:first-child{border-radius:14px 14px 0 0}.cv-ls>a:last-child{border-radius:0 0 14px 14px}.cv-ls>a:only-child{border-radius:14px}
+.cv-ls .t b{display:block;font-size:15px;line-height:20px;font-weight:600;overflow-wrap:anywhere}.cv-ls .d b{display:block;font-size:15px;line-height:20px;font-weight:500}.cv-ls small{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
+.cv-ls .w{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;line-height:19px;font-weight:500}.cv-ls .w span{min-width:0;overflow-wrap:anywhere}.cv-ls .w.q,.cv-ls .w.pl{font-weight:400;font-size:13px;color:var(--sub)}.cv-ls .w.pl svg{flex:none;width:16px;height:16px;color:var(--mute)}
+.cv-ls .n{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:14px;color:var(--sub);white-space:nowrap}.cv-ls .n svg{width:15px;height:15px;color:var(--mute)}.cv-ls .cv-go{display:flex;color:var(--mute)}.cv-ls .cv-go svg{width:16px;height:16px}
+.z .cv-more{margin-top:12px;background:#fff;color:var(--ink)!important;font-weight:500}
+.cv-play{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px}.z .cv-play{background:var(--blue-s)}.cv-play b{display:block;font-size:16px;font-weight:600}.cv-play div span{display:block;margin-top:2px;font-size:14px;color:var(--sub)}
+@media(max-width:860px){.cv-2{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:760px){.cv-side{padding:20px}.cv-win{flex-wrap:wrap;gap:14px;padding:16px}.cv-win b,.cv-lv b{font-size:20px;line-height:26px}.z .cv-win .z-btn,.z .cv-lv .z-btn,.z .cv-play .z-btn,.z .cv-more{width:100%;box-sizing:border-box}.cv-lv{padding:16px}.cv-lv .h{flex-wrap:wrap}.cv-lv .h>div{flex-basis:100%}
+.cv-ls>a{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 16px}.cv-ls .d{display:flex;align-items:baseline;gap:6px;order:1}.cv-ls .d b{font-size:14px;color:var(--blue-i)}.cv-ls .d small{margin:0}.cv-ls .n{order:2}.cv-ls .t{order:3;grid-column:1/-1}.cv-ls .w{order:4;grid-column:1/-1}.cv-ls .w.e,.cv-ls .cv-go{display:none}.cv-play{flex-direction:column;align-items:stretch;padding:16px}}
 
 /*/Z-CSS*/
 </style>
@@ -3235,6 +3254,8 @@ function ptOf(T){const c=club(T.clubId),ps=ptsOf(c);if(ps){const p=ps.find(x=>x.
 function ptKey(T){const p=ptOf(T);return p?p.id:''}
 function ptPut(T,id){const p=(ptsOf(club(T.clubId))||[]).find(x=>x.id===id);if(p)Object.assign(T,{ptId:p.id,ptName:p.name||'',ptAddr:p.address||''});return!!p}
 function ptC(c,p){const o=Object.create(c);o.tables=Math.max(1,+p.tables||6);o.floors=p.floors||[];o.address=p.address||'';o.obsId=c.id+'_'+p.id;return o}
+// «GaBer Мамыр» на странице клуба GaBer — просто «Мамыр»
+const ptShort=(c,p)=>{const n=String(p.name||''),k=String((c&&c.name)||'')+' ';return n.length>k.length&&n.toLowerCase().startsWith(k.toLowerCase())?n.slice(k.length):n||'—'};
 const tAddr=T=>{const p=ptOf(T);return p?p.address||'':(club(T.clubId)||{}).address||''};
 const tPhone=T=>{const p=ptOf(T);return T.orgPhone||(p&&p.phone)||(club(T.clubId)||{}).phone||''};
 // общие поля клуба считаем по точкам: столов всего, адрес — первой точки
@@ -3609,8 +3630,6 @@ function whHit(c,t){const m=/^\s*(\d{1,2}:\d{2})\s*[–—-]\s*(\d{1,2}:\d{2})\s
 const whPr=y=>y.hi?fMoney(y.lo).replace(/\s*₸$/,'')+'–'+fMoney(y.hi):fMoney(y.lo);
 const whPrices=(c,x,on)=>`<div class="wh-p">${x.p.map(y=>`<div>${esc(y.t)}${on&&whHit(c,y.t)?'<em>сейчас</em>':''}<b>${whPr(y)}</b></div>`).join('')}</div>`;
 const whAt=c=>/^\d{4}-\d{2}-\d{2}$/.test((c.hours||{}).at||'')?c.hours.at:'';
-function whBlock(c){if(whOwn(c))return'';const x=whOf(c);if(!x)return'';const st=whSt(c,x);
-  return`<section class="z-sec"><h2 class="z-h">${x.h&&x.p.length?'Часы и цены':x.h?'Часы работы':'Цены'}</h2><div class="z-card wh${x.h&&x.p.length?'':' one'}">${x.h?`<div><h3>Часы работы</h3><div class="wh-o${st.on?'':' no'}"><i></i>${st.t}</div><div class="wh-t">${whTxt(x)}</div></div>`:''}${x.p.length?`<div><h3>Цена за час</h3>${whPrices(c,x,!st||st.on)}<p class="wh-n">${ptsOf(c)?'Одинаково на всех точках. ':''}${whAt(c)?'Обновлено '+fdate(whAt(c)):''}</p></div>`:''}</div></section>`}
 // у каждой точки свои — строки прямо в карточке точки
 function whCard(c,pid){if(!whOwn(c))return'';const x=whOf(c,pid);if(!x)return'';const st=whSt(c,x);return`<div class="wh-c">${st?`<div class="wh-s${st.on?'':' no'}"><i></i>${st.t}</div><div class="wh-t">${whTxt(x)}</div>`:''}${x.p.length?whPrices(c,x,!st||st.on):''}</div>`}
 // строка в списке клубов — только часы, без цен
@@ -4838,6 +4857,7 @@ const A={
     if(D.same||!ps){const b=bad(D.all,'');if(b){e.textContent=up(b);return}const o=out(D.all);if(o)H.all=o}
     else{H.same=false;H.pts={};for(const p of ps){const x=D.pts[p.id]||whEmpty();const b=bad(x,p.name);if(b){D.pt=p.id;render();document.getElementById('wh-err').textContent=b;return}const o=out(x);if(o)H.pts[p.id]=o}if(!Object.keys(H.pts).length)delete H.pts}
     c.hours=H.all||H.pts?H:{};UI.whD=null;save();render();toast('Сохранено')},
+  cvAll(el){UI.cvAll=el.dataset.id;render()},
   ptNew(){UI.cabTab='z';UI.cabEdit='pt';UI.ptE='';UI.confirm=null;render();const i=document.getElementById('pt-name');i&&i.focus()},
   ptEdit(el){UI.cabTab='z';UI.cabEdit='pt';UI.ptE=el.dataset.id;UI.confirm=null;render();scrollTo(0,0)},
   ptAsk(el){const e=document.getElementById('cl-err'),id=el.dataset.id;const L=S.tournaments.filter(t=>t.clubId===S.session&&!t.parent&&tStatus(t)!=='done'&&ptKey(t)===id);
@@ -5312,21 +5332,42 @@ renderClubs=function(){const all0=clubOrd(S.clubs.filter(c=>c.name&&!isOrg(c)&&!
   `<div class="z-w">${cs.length?`<div class="cl-g">${cs.map(zClubCard).join('')}</div>`:'<div class="z-card p zm-e">Клубов пока нет</div>'}${zCta('Вашего клуба нет в списке?','Подключите клуб — сетка, счёт и столы онлайн. Первый месяц бесплатно.')}</div>`};
 
 /* ---------- Страница клуба ---------- */
+/* 28.12.2026: «визитка» — слева карточка клуба (адрес, часы, цены, контакты), справа турниры. Вид — макет, вариант 1 */
+function cvRow(x,kind,ps,org){const{T,b}=x,c=club(T.clubId),v=tVen(T),p=ps?ptOf(T):null;
+  const pn=p?ptShort(c,p):v?[v.name,T.city].filter(Boolean).join(', '):org?T.city||'':'';
+  let r='';if(kind==='done'){const w=b.places&&b.places[0]&&b.places[0].ids[0];const q=b.stop||T.stopAt?+T.stopAt||stQuals(T).length:0;
+    r=q?`<span class="w q">Отбор: ${q} ${plW(q,['вышел','вышли','вышли'])} в олимпийку</span>`:w?`<span class="w"><i class="z-tro">${ZI.trophy}</i><span>${esc(pname(T,P(w)))}</span></span>`:''}
+  else if(pn)r=`<span class="w pl">${ZI.pin}<span>${esc(pn)}</span></span>`;
+  const ds=[T.match?'Встреча':'',T.discipline,kind==='done'?pn:''].filter(Boolean).join(' · ');
+  return`<a href="#t-${T.id}">${zTDate(T)}<span class="t"><b>${esc(T.title||'Без названия')}${rTag(T)||''}</b><small>${esc(ds)}</small></span>${r||'<span class="w e"></span>'}<span class="n z-num">${T.match&&T.status!=='reg'?mScoreH(T):T.players.length+ZI.ppl}</span><span class="cv-go">${ZI.chev}</span></a>`}
+// +77477049193 → +7 747 704 91 93; другие номера — как записаны
+const telF=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===11&&(d[0]==='8'||d[0]==='7'))d=d.slice(1);else if(d.length!==10)return String(p||'');return`+7 ${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6,8)} ${d.slice(8)}`};
 renderClub=function(c){const org=isOrg(c),ps=ptsOf(c);
   const all=S.tournaments.filter(t=>inList(t)&&(t.clubId===c.id||(!org&&t.venueId===c.id&&isOrg(club(t.clubId))))).map(T=>({T,b:T.status==='reg'?null:build(T)}));
   const live=all.filter(x=>x.T.status==='live'&&!x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
   const soon=all.filter(x=>x.T.status==='reg'&&(x.T.date||'9')>=kzDay(0)).sort((x,y)=>(x.T.date||'').localeCompare(y.T.date||''));
   const gone=all.filter(x=>x.T.status==='reg'&&(x.T.date||'9')<kzDay(0)).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
-  const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
-  const fl=floorRanges(c);const nt=org?0:c.tables||0;const ad=[c.city,org||ps?'':c.address].filter(Boolean).join(', ');
-  const meta=[org?'<span>Организатор турниров</span>':'',ad?`<span>${ZI.pin}${esc(ad)}</span>`:'',ps?`<span>${zPt(ps.length)}</span>`:'',nt?`<span>${zPl(nt,['стол','стола','столов'])}</span>`:'',fl&&fl.length>1?`<span>${zalW(fl.length)}</span>`:'',all.length?`<span>${zPl(all.length,['турнир','турнира','турниров'])}</span>`:''].join('');
-  const tel=c.phone?c.phone.replace(/[^+\d]/g,''):'';const X=' target="_blank" rel="noopener"';const sq=(h,i,t,x)=>`<a class="z-btn g sq" href="${h}"${x?X:''} aria-label="${t}" title="${t}">${i}</a>`;
-  const acts=(c.phone?`<a class="z-btn" href="${waLink(c.phone)}"${X}>${ZI.wa}WhatsApp</a>`+sq('tel:'+esc(tel),ZI.phone,'Позвонить'):'')+(c.instagram?sq(esc(instaLink(c.instagram)),ZI.ig,'Instagram',1):'')+(c.tiktok?sq(esc(ttLink(c.tiktok)),ZI.tt,'TikTok',1):'')+(c.youtube&&okUrl(c.youtube)?sq(esc(c.youtube),ZI.play,'YouTube',1):'')+(c.address&&!org&&!ps?sq(gisLink(c),ZI.map,'Открыть в 2ГИС',1):'');
-  const sec=(t,L,kind,head)=>L.length?`<section class="z-sec"><h2 class="z-h">${t} <span>${L.length}</span></h2><div class="z-card">${zTHead(head,ps?'kb-r kb-p':'kb-r',ps?'pt':'')}${L.map(x=>zTRow(x.T,x.b,kind,ps?{cls:'kb-r kb-p',pt:1}:{cls:'kb-r'})).join('')}</div></section>`:'';
-  const pts=ps?`<section class="z-sec"><h2 class="z-h">Адреса <span>${ps.length}</span></h2><div class="pt-g">${ps.map(p=>`<div class="ptc"><h3>${esc(p.name)}</h3>${p.address?`<div class="pt-l">${ZI.pin}${esc(p.address)}</div>`:''}${p.phone?`<a class="pt-l" href="tel:${esc(p.phone.replace(/[^+\d]/g,''))}">${ZI.phone}${esc(p.phone)}</a>`:''}<div class="pt-l pt-n">${zPl(+p.tables||0,['стол','стола','столов'])}</div>${whCard(c,p.id)}${p.address?`<a class="z-btn l2 s" href="${gisLink({city:c.city,address:p.address})}"${X}>${ZI.map}2ГИС</a>`:''}</div>`).join('')}</div></section>`:'';
+  // в один день финал выше отборов
+  const sub=x=>!!(x.b.stop||x.T.stopAt);const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||'')||sub(x)-sub(y));
+  const X=' target="_blank" rel="noopener"',tel=p=>esc(String(p||'').replace(/[^+\d]/g,''));const fl=floorRanges(c),nt=org?0:+c.tables||0;
+  const tb=n=>zPl(n,['стол','стола','столов']).replace(' ','\u00a0');const own=whOwn(c),wx=whOf(c),st=own?null:whSt(c,wx);
+  const ln=(i,t)=>`<div>${i}<span>${t}</span></div>`;
+  const info=[c.city||(c.address&&!org&&!ps)?ln(ZI.pin,esc([c.city,org||ps?'':c.address].filter(Boolean).join(', '))):'',c.phone?ln(ZI.phone,esc(telF(c.phone))):'',nt?ln(IC.tbl,tb(nt)+(ps?' в '+zPt(ps.length).replace('точка','точке').replace(/точ(ки|ек)$/,'точках'):fl&&fl.length>1?', '+zalW(fl.length):'')):'',wx&&wx.h&&!own?ln(WHI,whTxt(wx)):''].join('');
+  const adr=ps?`<div class="cv-ad">${ps.map(p=>`<div>${ZI.pin}<span><b>${esc(ptShort(c,p))}</b><small>${esc([p.address,tb(+p.tables||0)].filter(Boolean).join(' · '))}</small>${p.phone?`<a href="tel:${tel(p.phone)}">${esc(telF(p.phone))}</a>`:''}${whCard(c,p.id)}</span>${p.address?`<a class="g" href="${gisLink({city:c.city,address:p.address})}"${X}>2ГИС</a>`:''}</div>`).join('')}</div>`:'';
+  const wa=k=>`<a class="z-btn ${k||''}" href="${waLink(c.phone)}"${X}>${ZI.wa}Написать в WhatsApp</a>`;
+  const lk=(h,i,t,x)=>`<a class="z-btn l2 s" href="${h}"${x?X:''}>${i}${t}</a>`;
+  const links=(c.phone?lk('tel:'+tel(c.phone),ZI.phone,'Позвонить'):'')+(c.instagram?lk(esc(instaLink(c.instagram)),ZI.ig,'Instagram',1):'')+(c.tiktok?lk(esc(ttLink(c.tiktok)),ZI.tt,'TikTok',1):'')+(c.youtube&&okUrl(c.youtube)?lk(esc(c.youtube),ZI.play,'YouTube',1):'')+(c.address&&!org&&!ps?lk(gisLink(c),ZI.map,'2ГИС',1):'');
+  const prices=wx&&wx.p.length&&!own?`<h3>Цена за час</h3>${whPrices(c,wx,!st||st.on)}${whAt(c)?`<p class="wh-n">Обновлено ${fdate(whAt(c))}</p>`:''}`:'';
+  const side=`<aside class="z-card cv-side"><div class="cv-logo${c.logo?' im':''}">${avHTML(c)}</div><h1>${esc(c.name)}</h1>${org?'<div class="cv-or">Организатор турниров</div>':''}${st?`<div class="cv-op${st.on?'':' no'}"><i></i>${st.t}</div>`:''}<div class="cv-in">${info}</div>${adr}${c.phone?wa('cv-full'):''}${links?`<div class="cv-lk">${links}</div>`:''}${prices}</aside>`;
+  const sec=(t,L,kind)=>{if(!L.length)return'';const lim=kind==='done'&&UI.cvAll!==c.id&&L.length>12?10:L.length;return`<section><h2 class="z-h">${t} <span>${L.length}</span></h2><div class="z-card cv-ls">${L.slice(0,lim).map(x=>cvRow(x,kind,ps,org)).join('')}</div>${lim<L.length?`<button class="z-btn cv-more" data-act="cvAll" data-id="${c.id}">Показать все ${zPl(L.length,['турнир','турнира','турниров'])}</button>`:''}</section>`};
+  const pr=x=>{const pl=x.b.all.filter(m=>m.state!=='bye');return[pl.filter(m=>m.state==='done').length,pl.length]};
+  const liveC=live.map(x=>{const{T}=x,[d,n]=pr(x),p=ps?ptOf(T):null,v=tVen(T);const ls=liveSince(T);return`<div class="z-card cv-lv"><div class="h"><div><span class="s"><i></i>Сейчас идёт${ls?' '+esc(ls.since):''}</span><b>${esc(T.title||'Без названия')}</b><p>${esc([T.match?'Встреча':'',T.discipline,p?ptShort(c,p):v?v.name:'',T.match?'':partW(T,T.players.length)].filter(Boolean).join(' · '))}</p></div><a class="z-btn" href="#t-${T.id}">${T.match?'Открыть':'Смотреть сетку'}</a></div>${n&&!T.match?`<div class="br"><i style="width:${Math.round(d*100/n)}%"></i></div><div class="bt">Сыграно ${d} из ${zPl(n,['встречи','встреч','встреч'])}</div>`:''}</div>`}).join('');
+  const lw=live.length?null:done.find(x=>!sub(x)&&!x.T.match&&x.b.places&&x.b.places[0]&&x.b.places[0].ids[0]);let win='';
+  if(lw){const T=lw.T,w=lw.b.places[0].ids[0],W=T.players.find(p=>p.id===w)||{},nm=pname(T,P(w));win=`<div class="z-card cv-win"><span class="cv-av">${pAv(W,nm)}</span><div><small>Последний победитель</small><b>${esc(nm)}</b><span>${esc(T.title||'')} · ${esc(fdates(T).replace(' '+zYr(),'').replace(/ /g,'\u00a0'))}</span></div><a class="z-btn l2" href="#t-${T.id}">Смотреть сетку</a></div>`}
+  const play=!live.length&&!soon.length&&c.phone?`<div class="z-card cv-play"><div><b>${org?'Хотите сыграть в турнире?':'Хотите сыграть в этом клубе?'}</b><span>Напишите, и вам подскажут, когда следующий турнир</span></div>${wa()}</div>`:'';
+  const none=!all.length&&!play?`<div class="z-card p zm-e">${org?'Организатор':'Клуб'} пока не проводил турниров на kazbilliard.</div>`:'';
   const bk=backTo('c-'+c.id);
-  return zBand(zBack(bk[0],bk[1])+`<div class="z-ph"><div class="av${c.logo?' im':''}">${avHTML(c)}</div><div class="tx"><h1>${esc(c.name)}</h1>${meta?`<div class="z-meta">${meta}</div>`:''}</div>${acts?`<div class="ac">${acts}</div>`:''}</div>`)+
-  `<div class="z-w">${whBlock(c)}${pts}${sec('Сейчас идут',live,'live','Статус')}${sec('Скоро',soon,'soon','')}${sec('Прошедшие',done,'done','Победитель')}${sec('Не состоялись',gone,'soon','')}${all.length?'':`<div class="z-card p zm-e" style="margin-top:24px">${org?'Организатор':'Клуб'} пока не проводил турниров на kazbilliard.</div>`}</div>`};
+  return`<div class="z-w cv-pg">${zBack(bk[0],bk[1])}<div class="cv-2">${side}<div class="cv-main">${liveC}${win}${none}${sec('Скоро',soon,'soon')}${sec('Прошедшие',done,'done')}${sec('Не состоялись',gone,'gone')}${play}</div></div></div>`};
 
 /* ---------- Обучение: видеоуроки для клубов (YouTube, доступ по ссылке) ---------- */
 const LESSONS=[['Как создать турнир','Название, дата, дисциплина и сетка','0:49','9FvgZFAsRCU'],['Участники','Игроки из базы, новые игроки и лист ожидания','0:45','34yBVnUS9Ec'],['Жеребьёвка и сетка','Как провести, отменить и выбрать вид сетки','1:20','hN1TtbBk6KY'],['Столы и матч','Вызов пары, счёт и опоздавший игрок','1:45','6p23zA-KdhI'],['Итоги турнира','Места, картинка с итогами и закрытие турнира','0:57','CD8X51C-rgQ'],['Два отбора, финал и фора','Когда в турнире игроки разного уровня','2:30','8UZGmQfpHBg']];

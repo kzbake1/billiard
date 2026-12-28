@@ -18,7 +18,7 @@ with sync_playwright() as p:
     N={'h':['12:00','02:00'],'w':['12:00','06:00']};ck('ночь на понедельник — по часам воскресенья',st('2026-12-28T05:00+05:00',N),'Открыто до 06:00');ck('ночь на субботу — по часам пятницы',st('2026-12-26T05:00+05:00',N),'Закрыто · откроется в 12:00')
     ck('круглосуточно',st('2026-12-28T05:00+05:00',{'h':['00:00','00:00']}),'Открыто круглосуточно');ck('Бишкек +6',st('2026-12-28T21:30+05:00',D,"{city:'Бишкек'}"),'Закрыто · откроется завтра в 10:00');ck('мусор',st('2026-12-28T05:00+05:00',{'h':['99:00','x']}),'')
     # пусто — блока нет
-    go('c-'+pg.evaluate("S.session"));ck('без часов блока нет',pg.locator('.wh').count(),0)
+    go('c-'+pg.evaluate("S.session"));ck('без часов блока нет',pg.locator('.cv-op,.wh-p').count(),0)
     # форма
     go('cabinet');pg.click('[data-act=cbGo][data-to=h]');w()
     pg.fill('#wh-a','12:00');pg.click('[data-act=whSave]');ck('нужны оба времени',pg.inner_text('#wh-err'),'Укажите и открытие, и закрытие');pg.fill('#wh-b','04:00')
@@ -29,16 +29,16 @@ with sync_playwright() as p:
     r=pg.locator('.wh-r').nth(2);r.locator('.wh-rl').fill('6000');r.locator('.wh-rh').fill('12000');shot('form');pg.click('[data-act=whSave]');w(800)
     ck('в базе',pg.evaluate("JSON.stringify(__DB.club.find(c=>c.id===S.session).hours.all)"),'{"h":["12:00","04:00"],"p":[{"t":"12:00–18:00","lo":1650},{"t":"18:00–04:00","lo":3300},{"t":"VIP-кабинки","lo":6000,"hi":12000}]}')
     ck('перечитали форму',pg.locator('.wh-rt').nth(1).input_value(),'18:00–04:00')
-    go('c-'+pg.evaluate("S.session"));shot('club');tx=pg.inner_text('.wh').replace('\xa0',' ').replace('\u202f',' ');ck('на странице клуба','6 000–12 000 ₸' in tx and 'Каждый день 12:00–04:00' in tx and 'Обновлено' in tx)
+    go('c-'+pg.evaluate("S.session"));shot('club');tx=pg.inner_text('.cv-side').replace('\xa0',' ').replace('\u202f',' ');ck('на странице клуба','6 000–12 000 ₸' in tx and 'Каждый день 12:00–04:00' in tx and 'Обновлено' in tx)
     go('clubs');shot('list');ck('в списке часы без цен',[pg.locator('.cl-c .wh-s').count(),pg.locator('.cl-c .wh-p').count()],[1,0])
     # у каждой точки свои
     pg.evaluate("()=>{const c=club(S.session);c.address='А 1';ptSync(c,[{id:'p1',name:'Первая',address:'А 1',tables:5,floors:[]},{id:'p2',name:'Вторая',address:'Б 2',tables:6,floors:[]}]);save()}")
-    go('c-'+pg.evaluate("S.session"));ck('общие часы для точек',pg.locator('.wh').inner_text().count('Одинаково на всех точках'),1)
+    go('c-'+pg.evaluate("S.session"));ck('общие часы для точек',[pg.locator('.cv-side>.cv-op').count(),pg.locator('.cv-ad .wh-c').count()],[1,0])
     go('cabinet');pg.click('[data-act=cbGo][data-to=h]');w();pg.click('[data-act=whSame][data-v="0"]');w(200);pg.fill('#wh-a','09:00');pg.fill('#wh-b','09:00');pg.click('[data-act=whPt][data-id=p2]');w(200);pg.fill('#wh-a','10:00');pg.fill('#wh-b','23:00');pg.click('[data-act=whW]');w(200);shot('own');pg.click('[data-act=whPt][data-id=p1]');w(200);ck('черновик точки не потерялся',pg.input_value('#wh-a'),'09:00');pg.click('[data-act=whSave]');w(700)
-    go('c-'+pg.evaluate("S.session"));shot('club_own');ck('часы в карточках точек',[pg.locator('.ptc .wh-c').count(),pg.locator('.z-card.wh').count(),pg.locator('.ptc',has_text='Первая').inner_text().count('круглосуточно')>0],[2,0,True])
+    go('c-'+pg.evaluate("S.session"));shot('club_own');ck('часы в карточках точек',[pg.locator('.cv-ad .wh-c').count(),pg.locator('.cv-side>.cv-op').count(),pg.locator('.cv-ad>div',has_text='Первая').inner_text().count('круглосуточно')>0],[2,0,True])
     go('clubs');ck('список: сводка',pg.locator('.cl-c .wh-s').inner_text().startswith('Открыто'))
     # старые цены
-    pg.evaluate("()=>{const c=club(S.session);c.hours={at:'2026-01-10',all:{p:[{t:'<img src=x onerror=window.__x=1>',lo:'1500'}]}}}");go('cabinet');ck('напоминание',pg.locator('[data-act=whOk]').count(),1);go('c-'+pg.evaluate("S.session"));w();ck('код не выполняется',pg.evaluate("!window.__x&&!document.querySelector('.wh img')"));go('cabinet');pg.click('[data-act=whOk]');w();ck('после «верные» ушло',pg.locator('[data-act=whOk]').count(),0)
+    pg.evaluate("()=>{const c=club(S.session);c.hours={at:'2026-01-10',all:{p:[{t:'<img src=x onerror=window.__x=1>',lo:'1500'}]}}}");go('cabinet');ck('напоминание',pg.locator('[data-act=whOk]').count(),1);go('c-'+pg.evaluate("S.session"));w();ck('код не выполняется',pg.evaluate("!window.__x&&!document.querySelector('.wh-p img')"));go('cabinet');pg.click('[data-act=whOk]');w();ck('после «верные» ушло',pg.locator('[data-act=whOk]').count(),0)
     if os.environ.get('SHOT'):
         pg.set_viewport_size({'width':390,'height':844});pg.evaluate("()=>{const c=club(S.session);c.points=[];c.hours={at:'2026-12-28',all:{h:['12:00','04:00'],p:[{t:'12:00–18:00',lo:1650},{t:'18:00–04:00',lo:3300},{t:'VIP-кабинки',lo:6000,hi:12000}]}}}");go('c-'+pg.evaluate("S.session"));shot('m_club');go('cabinet');pg.evaluate("UI.cabTab='h';render()");w();shot('m_form');ck('вбок не едет',pg.evaluate("document.documentElement.scrollWidth"),390);go('clubs');shot('m_list')
     ck('ошибки',errs+([pg.evaluate("window.__zErr")] if pg.evaluate("window.__zErr") else []),[])
