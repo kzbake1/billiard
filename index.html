@@ -2237,6 +2237,12 @@ function buildGP(ctx,T,ids){
   const se=buildSE(ctx,slots,'p');
   return{groups,rounds:se.rounds,champ:se.champ,third:se.third,K};
 }
+// жребий опоздавшего: у игрока в этом турнире место одно и то же, сколько раз ни открывай окно; ушло место — следующее по его же жребию
+function lateDraw(T,p,spots){
+  const key=T.id+'|'+String(p.last||p.first?(p.last||'')+' '+(p.first||''):p.name||p.id||'').toLowerCase().replace(/ё/g,'е').split(/\s+/).filter(Boolean).sort().join(' ')+'|';
+  const h=s=>{let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619);x^=x>>>16;x=Math.imul(x,2246822507);x^=x>>>13;x=Math.imul(x,3266489909);return(x^x>>>16)>>>0};
+  let best=null,bv=-1;for(const s of spots){const v=h(key+JSON.stringify(s.extra));if(v>bv){bv=v;best=s}}return best;
+}
 // куда можно поставить опоздавшего, не трогая уже сыгранное и идущее
 function lateSpots(T){
   if(T.status!=='live'||T.stages||T.match||T.pair)return{why:'В этом формате добавить игрока после старта нельзя'};
@@ -5142,7 +5148,7 @@ const A={
     if(p.id&&T.players.some(q=>q.id===p.id)){e.textContent='Этот игрок уже в турнире';return}
     {const bz=busyElse(p.id,T);if(bz){e.textContent=busyMsg(p,bz);return}}
     const r=lateSpots(T);if(!r.spots){e.textContent=r.why;return}
-    const sp=r.spots[Math.floor(Math.random()*r.spots.length)];UI.late={p,sp};
+    const sp=lateDraw(T,p,r.spots);UI.late={p,sp};
     const op=sp.op?pname(T,P(sp.op)):'';
     const where=sp.extra.seat?`место №${sp.extra.seat} в сетке`:sp.extra.lgrp!=null?`группа ${LETTERS[sp.extra.lgrp]}`:'круговая таблица';
     openModal(`<h3>Добавить опоздавшего?</h3><p><b>${esc(fio(p))}</b> — ${where}${r.spots.length>1?` <span class="muted">(жребий среди ${r.spots.length} свободных мест)</span>`:''}.</p>${op?`<p>Первая встреча — с <b>${esc(op)}</b>.</p>`:T.bv>=3&&T.format==='de'&&sp.extra.seat?'<p>Игрок выйдет сразу во второй раунд — сыграет с победителем встречи первого раунда.</p>':''}<p class="muted" style="font-size:13px">Сыгранные встречи не меняются. Убрать игрока после добавления нельзя.</p><div class="pm-acts"><button class="btn blue" data-act="lateOk">Добавить</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
