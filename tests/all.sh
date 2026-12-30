@@ -51,6 +51,8 @@ obs_anim	obs_anim ok	python3 tests/obs_anim.py
 obs_grid	obs_grid ok	python3 tests/obs_grid.py
 qlinks	qlinks ok	python3 tests/qlinks.py
 save_hang	save_hang ok	python3 tests/save_hang.py
+wide	wide ok 348	node tests/wide.js
+wide_ui	wide_ui ok	python3 tests/wide_ui.py
 late	deep fails 0	node tests/late.js
 late_draw	fails 0	node tests/late_draw.js
 race	race ok	python3 tests/race.py
