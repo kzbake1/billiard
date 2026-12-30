@@ -55,6 +55,7 @@ wide	wide ok 348	node tests/wide.js
 wide_ui	wide_ui ok	python3 tests/wide_ui.py
 late	deep fails 0	node tests/late.js
 late_draw	fails 0	node tests/late_draw.js
+race	race ok	python3 tests/race.py
 late_old	deep fails 0	env BV=2 node tests/late.js
 late_v3	deep fails 0	env BV=3 node tests/late.js
 r1first	fails 0	node tests/r1first.js

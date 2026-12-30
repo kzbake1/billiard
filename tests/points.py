@@ -26,7 +26,7 @@ with sync_playwright() as p:
     ck('записано в базу',pg.evaluate("__DB.club.find(c=>c.id===S.session).points.map(p=>p.name).join()"),'Точка Абая,Точка Сатпаева,Точка Толе би')
     def mk(t,i):
         pg.evaluate("location.hash='#create';render()");w();pg.fill('[data-w=title]',t);pg.locator('.ptw label').nth(i).click();w(200);shot('create')
-        pg.click('[data-act=wSave]');w(700)
+        pg.fill('[data-w=race]','4');pg.click('[data-act=wSave]');w(700)
     mk('Отбор 1',0);mk('Отбор 2',1);mk('Отбор 3',1)
     T="S.tournaments.find(t=>t.title==='%s')"
     ck('адрес турнира',pg.evaluate("["+T%'Отбор 1'+","+T%'Отбор 2'+"].map(tAddr).join('|')"),'пр. Абая, 10|ул. Сатпаева, 20')

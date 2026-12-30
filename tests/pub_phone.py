@@ -11,7 +11,7 @@ with sync_playwright() as p:
         pg.route('**/supabase-js@*/**',lambda r:r.fulfill(body=mock,content_type='application/javascript'))
         pg.goto('http://localhost:8765/index.html#cabinet');pg.wait_for_timeout(900);pg.fill('#lg-email','club@x.kz');pg.fill('#lg-pass','12345678');pg.press('#lg-pass','Enter');pg.wait_for_timeout(900)
         E=pg.evaluate;W=lambda t=350:pg.wait_for_timeout(t)
-        def new(ph):E("ph=>{S.pwOk=true;club(S.session).phone=ph;UI.wiz=null;location.hash='#create';render()}",ph);W();pg.fill('[data-w=title]','Проба')
+        def new(ph):E("ph=>{S.pwOk=true;club(S.session).phone=ph;UI.wiz=null;location.hash='#create';render()}",ph);W();pg.fill('[data-w=title]','Проба');pg.fill('[data-w=race]','4')
         cnt=lambda:E("S.tournaments.filter(t=>t.title==='Проба').length")
         t='телефон: ' if mob else 'компьютер: '
         # 1. нет телефона — просит, не сохраняет; неверный — тоже; верный — сохраняет и пишет в профиль и базу
