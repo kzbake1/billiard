@@ -1383,7 +1383,7 @@ a.pl-lk{color:inherit;text-decoration:none}a.pl-lk:hover{color:var(--accent)}
 html{-webkit-tap-highlight-color:transparent}a,button,[data-act]{-webkit-tap-highlight-color:transparent}
 @media(hover:none){.fc-r:active{background:#F4F6FA}}
 .pp-hero .pp-src{margin:2px 0 6px;font-size:12.5px;line-height:1.35;color:var(--muted)}
-.rp-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FAFBFC}.rp-box b{display:block;font-size:14px}.rp-box span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}@media(max-width:560px){.rp-box{flex-direction:column;align-items:stretch}}
+.rp-box{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FAFBFC}.rp-box b{display:block;font-size:14px}.rp-box span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}.rp-bt{display:flex;gap:8px;flex:none}.rp-bt .btn{justify-content:center}@media(max-width:560px){.rp-box{flex-direction:column;align-items:stretch}.rp-bt .btn{flex:1}}
 /* 17.12.2026: карточка турнира на телефоне — дата и участники сверху, крупное название, место с иконкой */
 @media(max-width:760px){
 .hrow .hl-r:has(.hl-wl){margin-top:12px!important}
@@ -2126,7 +2126,8 @@ function seedOrder(N){let a=[1];while(a.length<N){const L=a.length*2,b=[];for(co
 function seedOrderTS(N){let a=[1];while(a.length<N){const L=a.length*2,b=[];a.forEach((x,i)=>i%2===0?b.push(x,L+1-x):b.push(L+1-x,x));a=b}return a}
 const sOrd=(N,ts)=>ts?seedOrderTS(N):seedOrder(N);
 // опоздавшие: игрок с seat встаёт в свободное место сетки (номер посева), остальные — по порядку списка
-function seatSlots(T){const base=T.players.filter(p=>!p.seat).map(p=>P(p.id));T.players.filter(p=>p.seat).forEach(p=>{base[p.seat-1]=P(p.id)});for(let i=0;i<base.length;i++)if(!base[i])base[i]=BYE;return base}
+// T.hole — места игроков, убранных из идущего турнира: остаются пустыми, остальные в сетке не сдвигаются (30.12.2026)
+function seatSlots(T){const base=[],H=new Set(T.hole||[]);{let i=0;const gap=()=>{while(H.has(i))base[i++]=BYE};T.players.forEach(p=>{if(p.seat)return;gap();base[i++]=P(p.id)});gap()}T.players.filter(p=>p.seat).forEach(p=>{base[p.seat-1]=P(p.id)});for(let i=0;i<base.length;i++)if(!base[i])base[i]=BYE;return base}
 function placeSeeds(slots,ts){const N=nextPow2(Math.max(2,slots.length));return sOrd(N,ts).map(s=>slots[s-1]||BYE)}
 
 function mk(ctx,id,a,b,meta){
@@ -2171,7 +2172,7 @@ const TSMAP={'8|4|0':{d:{2:[1,0]},p:[0,1]},'16|4|1':{d:{2:[3,2,1,0],3:[0,1]},p:[
 function buildDE(ctx,ids){
   const TSV=ctx.T.bv>=2;let raw=seatSlots(ctx.T);const N=nextPow2(Math.max(2,raw.length)),R=Math.log2(N);const K=playoffK(ctx.T,ids.length);
   // bv≥3 (с 05.12.2026): в сжатой схеме (24-16, 12-8, 48-32) сначала целиком заполняется раунд 1, во второй раунд напрямую идут только первые номера; свободные места — во втором раунде
-  if(ctx.T.bv>=3&&N>=16&&ids.length<=N*3/4&&!ctx.T.wide){const n0=ctx.T.players.filter(p=>!p.seat).length,d=Math.max(0,n0-N/2),by=[];for(let i=0;i<N*3/4;i++){const sd=i<d?i+1:i<d+N/2?N/4+1+(i-d):d+1+(i-n0);by[sd-1]=raw[i]||BYE}for(let i=0;i<by.length;i++)if(!by[i])by[i]=BYE;raw=by}
+  if(ctx.T.bv>=3&&N>=16&&ids.length<=N*3/4&&!ctx.T.wide){const n0=ctx.T.players.filter(p=>!p.seat).length+(ctx.T.hole||[]).length,d=Math.max(0,n0-N/2),by=[];for(let i=0;i<N*3/4;i++){const sd=i<d?i+1:i<d+N/2?N/4+1+(i-d):d+1+(i-n0);by[sd-1]=raw[i]||BYE}for(let i=0;i<by.length;i++)if(!by[i])by[i]=BYE;raw=by}
   const slots=placeSeeds(raw,TSV);
   const Wr=K?R-Math.log2(K)+1:R;
   const compact=N>=16&&ids.length<=N*3/4&&!ctx.T.wide,sd=sOrd(N,TSV),kept=[];const tsm=TSV?TSMAP[N+'|'+K+'|'+(compact?1:0)]:null;
@@ -2246,6 +2247,38 @@ function lateDraw(T,p,spots){
   const h=s=>{let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619);x^=x>>>16;x=Math.imul(x,2246822507);x^=x>>>13;x=Math.imul(x,3266489909);return(x^x>>>16)>>>0};
   let best=null,bv=-1;for(const s of spots){const v=h(key+JSON.stringify(s.extra));if(v>bv){bv=v;best=s}}return best;
 }
+// игрок, который ещё не начинал играть, уходит из идущего турнира: его место пустеет, соперник проходит дальше; остальная сетка обязана остаться прежней — иначе null
+function outTry(T,id){
+  if(T.status!=='live'||T.stages||T.match||T.pair||T.closed)return null;const p=T.players.find(x=>x.id===id);if(!p)return null;
+  const b0=build(T),res={};for(const k in T.results){const r=T.results[k];if(r&&(r.a===id||r.b===id)){if(r.done||r.live||r.tp)return null;continue}res[k]=r}
+  const T0=Object.assign({},T,{players:T.players.filter(x=>x.id!==id),results:res});
+  if((T.format==='se'||T.format==='de')&&!p.seat){const i=seatSlots(T).findIndex(s=>s.t==='p'&&s.id===id);if(i<0)return null;T0.hole=[...(T.hole||[]),i].sort((a,b)=>a-b)}
+  const same=b1=>{if(b0.name!==b1.name)return false;const by={};b1.all.forEach(m=>by[m.id]=m);if(T.format!=='rr'&&(b0.all.length!==b1.all.length||b0.all.some(m=>!by[m.id])))return false;
+    for(const m of b0.all){if(m.state!=='done'&&m.state!=='live')continue;const x=by[m.id];if(!x||x.state!==m.state||x.a.id!==m.a.id||x.b.id!==m.b.id)return false}
+    // готовые пары без ушедшего — те же
+    for(const m of b0.all){if(m.state!=='ready'||m.a.id===id||m.b.id===id)continue;const x=by[m.id];if(!x||x.a.id!==m.a.id||x.b.id!==m.b.id)return false}
+    const seen=new Set();b1.all.forEach(m=>[m.a,m.b].forEach(s=>{if(s.t==='p')seen.add(s.id)}));return T0.players.every(q=>seen.has(q.id))};
+  const m0=b0.all.find(m=>m.state==='ready'&&(m.a.id===id||m.b.id===id));const op=m0?(m0.a.id===id?m0.b.id:m0.a.id):null;
+  if(T0.players.length<2)return null;if(same(build(T0)))return{T:T0,op};
+  // 25 → 24: по числу игроков сетка стала бы короче — оставляем полную
+  if(T.format==='de'&&!T.wide&&deSmall(T0.players.length)&&!deSmall(T.players.length)){const T1=Object.assign({},T0,{wide:1});if(same(build(T1)))return{T:T1,op}}
+  return null}
+// победитель записан наоборот, а дальше уже сыграно: меняем двух игроков местами во всех следующих встречах, счёт остаётся
+function swapTry(T,mid,sa,sb){
+  const b=build(T),m=b.all.find(x=>x.id===mid);if(!m||m.state!=='done'||m.res.tp||T.format==='rr'||T.stages)return null;
+  const x=m.a.id,y=m.b.id,F=flow(T),no=new Set(),q=[F.w[m.no],F.l[m.no]];
+  while(q.length){const k=+q.shift();if(!k||no.has(k))continue;const n=b.all.find(z=>z.no===k);if(!n||!n.res||(n.state!=='done'&&n.state!=='live'))continue;if(![n.a.id,n.b.id].some(i=>i===x||i===y))continue;no.add(k);q.push(F.w[k],F.l[k])}
+  if(!no.size)return null;const sg=i=>i===x?y:i===y?x:i;
+  const res=Object.assign({},T.results);b.all.forEach(n=>{if(no.has(n.no)){const r=res[n.id];res[n.id]=Object.assign({},r,{a:sg(r.a),b:sg(r.b)})}});
+  {const o=Object.assign({},res[mid],{sa,sb});delete o.fr;delete o.ba;delete o.bb;res[mid]=o}
+  const T1=Object.assign({},T,{results:res}),b1=build(T1),by={};b1.all.forEach(n=>by[n.id]=n);
+  for(const n of b.all){if(n.state!=='done'&&n.state!=='live')continue;const z=by[n.id],g=no.has(n.no)?sg:i=>i;if(!z||z.state!==n.state||z.a.id!==g(n.a.id)||z.b.id!==g(n.b.id))return null}
+  return{results:res,nos:[...no].sort((a,c)=>a-c),win:sa>sb?x:y,lose:sa>sb?y:x}}
+// «Игра до побед» в идущем турнире: сыгранные встречи остаются со своей цифрой, остальные — по новой. Текст ошибки или ''
+function raceSet(T,n){const old=T.raceTo,mx=r=>Math.max(+r.sa||0,+r.sb||0);if(n===old)return'';
+  const lv=Object.values(T.results||{}).filter(r=>r&&!r.done&&!r.race&&mx(r)>n);if(lv.length)return`Сейчас идёт встреча со счётом ${lv[0].sa}:${lv[0].sb} — сначала завершите её`;
+  Object.values(T.results||{}).forEach(r=>{if(!r||!r.done||r.tp||r.race)return;const v=mx(r);if(v===n)delete r.forced;else if(v>n||!r.forced)r.race=old});
+  T.raceTo=n;return''}
 // куда можно поставить опоздавшего, не трогая уже сыгранное и идущее
 function lateSpots(T){
   if(T.status!=='live'||T.stages||T.match||T.pair)return{why:'В этом формате добавить игрока после старта нельзя'};
@@ -2357,7 +2390,7 @@ function tFromRow(r){if(r&&r.data&&+r.data._r){REV=REV||{};REV[r.id]=Math.max(RE
 const MYW={};function wTag(id){const w=uid()+Date.now().toString(36);(MYW[id]=MYW[id]||new Set()).add(w);if(MYW[id].size>200)MYW[id].delete(MYW[id].values().next().value);return w}
 function noW(d){if(d&&(d._w!==undefined||d._v!==undefined||d._r!==undefined)){d=Object.assign({},d);delete d._w;delete d._v;delete d._r}return d}
 // версия записи: база не принимает изменения турниров от старых открытых вкладок (триггер tournament_version); при обновлении поднять и тут, и в триггере
-const APP_V=6;const dataV=T=>T.wide&&!(club(T.clubId)||{}).is_test?6:5;let RELOADING=false;function staleReload(){if(RELOADING)return;RELOADING=true;toast('Сайт обновился — перезагружаем страницу');setTimeout(()=>location.reload(),1500)}
+const APP_V=7;const dataV=T=>(club(T.clubId)||{}).is_test?5:T.hole&&T.hole.length?7:T.wide?6:5;let RELOADING=false;function staleReload(){if(RELOADING)return;RELOADING=true;toast('Сайт обновился — перезагружаем страницу');setTimeout(()=>location.reload(),1500)}
 function save(){if(S.session)S.tournaments.forEach(t=>{if(t.clubId===S.session)tvSync(t);if(t.clubId===S.session&&t.draw&&!t.poPerm&&maybeDraw(t))setTimeout(()=>toast('Жеребьёвка олимпийки проведена'),50)});pendSet();pending++;svSet('saving');saveQ=saveQ.then(()=>saveTO()).catch(()=>{svSet('fail')}).then(()=>{pending--;pendSet()})}
 // 17.12.2026: запись не ответила за 12 с (телефон спал, связь, вход) — не ждём вечно: показываем «не сохранено», очередь идёт дальше; два раза подряд — предлагаем обновить страницу (несохранённое лежит в браузере и вернётся)
 let HANG=0;function saveTO(){let t;const p=doSave().then(()=>{HANG=0});return Promise.race([p,new Promise((_,rj)=>{t=setTimeout(()=>{HANG++;if(HANG>=2){svSet('hang')}rj(new Error('hang'))},12000)})]).finally(()=>clearTimeout(t))}
@@ -2572,7 +2605,7 @@ const club=id=>S.clubs.find(c=>c.id===id)||{name:'—',city:''};
 const isOwner=T=>S.session&&S.session===T.clubId;
 /* сетку можно отменить, пока турнир не начался: ни одна встреча не поставлена на стол и не имеет счёта */
 // закреплённые места опоздавших (seat, lgrp) относятся к уже построенной сетке: при отмене сетки, новой жеребьёвке и новой схеме их снимаем — иначе такой игрок вытолкнет другого из новой сетки
-const unseat=T=>(T.players||[]).forEach(p=>{delete p.seat;delete p.lgrp});
+const unseat=T=>{delete T.hole;(T.players||[]).forEach(p=>{delete p.seat;delete p.lgrp})};
 const canUndraw=T=>!!T&&T.status==='reg'&&!!T.drawn&&!T.match&&!T.parent;
 const canUnbuild=T=>!!T&&T.status==='live'&&!T.closed&&!T.match&&!T.parent&&!T.stages&&!Object.keys(T.results||{}).length;
 function tStatus(T,b){if(T.status==='reg')return'reg';return(b||build(T)).finished?'done':'live'}
@@ -2776,7 +2809,7 @@ const hTv=T=>T.video?`<span class="hl-tv">${IC.play}трансляция</span>`
 function mScoreH(T){const m=build(T).all[0];const r=m&&m.res;return r&&!r.tp?`<span class="hl-sc" title="Счёт">${r.sa||0} : ${r.sb||0}</span>`:'<span class="hl-sc">—</span>'}
 // долгий турнир (идёт не первый день, без даты окончания): «с 19 октября» вместо даты и дня недели
 function liveSince(T){const t=almatyToday();if(!T.date||T.date>=t||(T.dateEnd&&T.dateEnd!==T.date)||tStatus(T)!=='live')return null;
-  const y=T.date.slice(0,4)===t.slice(0,4);const d=fdate(T.date);return{since:'с '+(y?d.replace(/ \d{4}$/,''):d),day:(dDiff(T.date,t)+1)+'-й день'}}
+  const y=T.date.slice(0,4)===t.slice(0,4)||dDiff(T.date,t)<300;const d=fdate(T.date);return{since:'с '+(y?d.replace(/ \d{4}$/,''):d),day:(dDiff(T.date,t)+1)+'-й день'}}
 const gisLink=c=>'https://2gis.kz/search/'+encodeURIComponent([c.city,c.address].filter(Boolean).join(' '));
 const ttLink=v=>{v=(v||'').trim();return v?'https://www.tiktok.com/@'+encodeURIComponent(v.replace(/^@/,'')):''};const instaLink=v=>{v=(v||'').trim();if(!v)return'';if(/^https?:/i.test(v))return v;return'https://instagram.com/'+v.replace(/^@/,'').replace(/^instagram\.com\//i,'')};
 const cLink=c=>c&&c.id?`<a class="clk" href="#c-${c.id}">${esc(c.name)}</a>`:esc((c||{}).name||'');
@@ -3158,7 +3191,7 @@ function hlPlayer(pid){if(pid===HL)return;HL=pid;
   document.addEventListener('click',e=>{if(hov())return;if(CUR&&CUR.T&&isOwner(CUR.T)){if(HL)hlPlayer(null);return}const n=e.target.closest&&e.target.closest('.zm .m .row[data-pid] .n');if(n){e.stopPropagation();e.preventDefault();const p=n.parentElement.dataset.pid;hlPlayer(HL===p?null:p)}else if(HL&&!(e.target.closest&&e.target.closest('.zoomer')))hlPlayer(null)},true);
 })();
 const FLOW={};
-function flow(T){const key=T.id+'|'+T.players.map(p=>p.id+(p.seat?':'+p.seat:'')+(typeof p.lgrp==='number'?'g'+p.lgrp:'')).join(',')+'|'+T.playoff+'|'+(T.poPerm||'')+'|'+(T.bv||0);if(FLOW[T.id]&&FLOW[T.id].key===key)return FLOW[T.id];
+function flow(T){const key=T.id+'|'+T.players.map(p=>p.id+(p.seat?':'+p.seat:'')+(typeof p.lgrp==='number'?'g'+p.lgrp:'')).join(',')+'|'+T.playoff+'|'+(T.poPerm||'')+'|'+(T.bv||0)+'|'+(T.wide||'')+'|'+(T.hole||'');if(FLOW[T.id]&&FLOW[T.id].key===key)return FLOW[T.id];
   const b=build(Object.assign({},T,{results:{},status:'live'}));const w={},l={};
   b.all.forEach(m=>[m.a,m.b].forEach(x=>{if(x.t!=='tbd')return;const k=/^(Поб|Пр)\. №(\d+)$/.exec(x.label||'');if(k){const o=k[1]==='Поб'?w:l;if(!o[k[2]])o[k[2]]=m.no}}));
   // bv≥3: встреча «без соперника» пропускает игрока дальше — показываем, в какую встречу он выходит
@@ -3418,7 +3451,7 @@ function canRep(T,id){if(!isOwner(T)||T.status!=='live'||T.match||T.pair)return 
   return !Object.values(T.results||{}).some(r=>r&&(r.a===id||r.b===id)&&(r.done||r.live||(+r.sa||0)+(+r.sb||0)>0||r.tp))}
 function editPHTML(T,p){const reg=T.status==='reg';
   return`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>Участник</b>${p.no?`<span>жребий №${p.no}</span>`:''}</div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>
-  ${canRep(T,p.id)?`<div class="rp-box"><div><b>Не сможет играть?</b><span>Поставьте вместо него другого игрока — он займёт это место в сетке.</span></div><button class="btn ghost" data-act="repOpen" data-id="${p.id}">Заменить игрока</button></div>`:''}
+  ${canRep(T,p.id)?`<div class="rp-box"><div><b>Не сможет играть?</b><span>${outTry(T,p.id)?'Замените его другим игроком или уберите из турнира.':'Поставьте вместо него другого игрока — он займёт это место в сетке.'}</span></div><div class="rp-bt"><button class="btn ghost" data-act="repOpen" data-id="${p.id}">Заменить</button>${outTry(T,p.id)?`<button class="btn ghost" data-act="outAsk" data-id="${p.id}">Убрать</button>`:''}</div></div>`:''}
   <div class="ep-ph"><i class="ep-av${p.photo?' im':''}">${pAv(p)}</i><div class="lg-tx"><b>Фото игрока</b><span>Только с согласия игрока. Будет видно в его профиле на сайте.</span><div class="lg-bt"><label class="btn sm ghost">${p.photo?'Заменить':'Добавить фото'}<input type="file" accept="image/png,image/jpeg,image/webp" data-pphoto="${esc(p.id)}" hidden></label>${p.photo?`<button class="btn sm ghost" data-act="pPhotoDel" data-id="${esc(p.id)}">Убрать</button>`:''}</div></div></div>
   <div class="wz-row2"><div class="field"><label>Имя</label><input id="ep-first" value="${esc(p.first||p.name.split(' ').slice(1).join(' '))}"></div><div class="field"><label>Фамилия</label><input id="ep-last" value="${esc(p.last||p.name.split(' ')[0])}"></div></div>
   <div class="wz-row2"><div class="field"><label>Пол</label><select id="ep-sex"><option ${p.sex!=='Ж'?'selected':''}>М</option><option ${p.sex==='Ж'?'selected':''}>Ж</option></select></div><div class="field"><label>Год рождения</label><input id="ep-birth" type="number" inputmode="numeric" value="${esc(byear(p))}"></div></div>
@@ -4317,7 +4350,7 @@ function editTHTML(T){const pub=UI.ePub===undefined?isPub(T):UI.ePub;const kind=
   ${ptPick(club(T.clubId),'e-pt',UI.ePt||ptKey(T),'')}
   <div class="field"><label>Дисциплина</label><select id="e-disc">${DISC.map(d=>`<option ${T.discipline===d?'selected':''}>${d}</option>`).join('')}</select></div>
   <div class="wz-row2 wz-dt"><div class="field"><label>Дата</label><input id="e-date" type="date" value="${esc(T.date)}"></div><div class="field"><label>Время начала</label><div class="tm${T.time?'':' e'}"><input id="e-time" type="time" value="${esc(T.time||'')}" oninput="this.parentNode.classList.toggle('e',!this.value)"><span>--:--</span></div></div></div>
-  ${!T.match&&T.status==='reg'?`<div class="field"><label>Игра до побед</label><input id="e-race" type="number" min="1" max="999" inputmode="numeric" value="${esc(T.raceTo||4)}" style="max-width:140px"><p class="muted" style="font-size:13px;margin:6px 0 0">Сколько партий нужно выиграть в матче. Для пирамиды с продолжением — до скольких шаров.</p></div>`:''}
+  ${!T.match&&!T.stages&&!T.closed?`<div class="field"><label>${raceL(T)}</label><input id="e-race" type="number" min="1" max="999" inputmode="numeric" value="${esc(T.raceTo||4)}" style="max-width:140px"><p class="muted" style="font-size:13px;margin:6px 0 0">${Object.keys(T.results||{}).length?'Новая цифра — для следующих встреч. Счёт сыгранных не изменится.':'Сколько партий нужно выиграть в матче. Для пирамиды с продолжением — до скольких шаров.'}</p></div>`:''}
   ${isOrg(club(T.clubId))&&!T.match?orgPlaceHTML('e',T.city,T.tables,T.venue):''}
   <div class="ov-w" id="e-ov">${ovHTML(T.date,T.dateEnd,T.id,ptKey(T))}</div>
   <div class="wz-pub"><button class="pm-sw${pub?' on':''}" data-act="ePub" data-v="${pub?0:1}" role="switch" aria-checked="${!!pub}"><i></i>Показывать на сайте</button><span class="mut2">${pub?`Игроки видят ${kind} на сайте.`:`Черновик: ${kind} видите только вы.`}</span></div>
@@ -4670,7 +4703,7 @@ function openMatch(mid){
   <div class="pm-row ed"><span class="pm-n">${esc(pname(T,m.a))}${vfS(T,m.a)}</span><input class="pm-s" id="sa" type="number" min="0" inputmode="numeric" aria-label="Счёт" value="${r.sa??''}"></div>
   <div class="pm-row ed"><span class="pm-n">${esc(pname(T,m.b))}${vfS(T,m.b)}</span><input class="pm-s" id="sb" type="number" min="0" inputmode="numeric" aria-label="Счёт" value="${r.sb??''}"></div>
   <input type="hidden" id="tbl" value="${r.table??''}">
-  ${(()=>{const dp=mDeps(T,b,m);return dp.length?`<p class="pm-note">Игра до ${raceW(T,mrace(T,m))}. Дальше уже ${dp.length>1?'сыграны матчи':'сыгран матч'} ${dp.map(x=>'№'+x.no).join(' и ')} — счёт можно поправить, но победитель должен остаться тем же.</p>`:`<p class="pm-note">Игра до ${raceW(T,mrace(T,m))}. Если ошиблись — исправьте счёт. Если победитель изменится, следующий матч с его участием сбросится.</p>`})()}
+  ${(()=>{const dp=mDeps(T,b,m);return dp.length?`<p class="pm-note">Игра до ${raceW(T,mrace(T,m))}. Дальше уже ${dp.length>1?'сыграны матчи':'сыгран матч'} ${dp.map(x=>'№'+x.no).join(' и ')} — если победитель записан наоборот, исправьте счёт: сайт поменяет игроков местами и дальше.</p>`:`<p class="pm-note">Игра до ${raceW(T,mrace(T,m))}. Если ошиблись — исправьте счёт. Если победитель изменится, следующий матч с его участием сбросится.</p>`})()}
   <div class="err" id="m-err"></div>
   <div class="pm-acts"><button class="btn blue" data-act="saveRes" data-mid="${m.id}">Сохранить счёт</button><button class="btn ghost" data-act="close">Отмена</button></div>
   <div class="pm-tools"><button data-act="printM" data-mid="${m.id}">${PI.print}Протокол</button>${mDeps(T,b,m).length?'':`<button class="rs" data-act="clearRes" data-mid="${m.id}">${PI.reset}Переиграть матч</button>`}</div></div>`);
@@ -4965,8 +4998,11 @@ const A={
     if(sa===null||sb===null||sa<0||sb<0){e.textContent='Введите счёт обоих игроков';return}
     if(sa===sb){e.textContent='Ничьих нет — у одного счёт должен быть больше';return}
     {const R=(T.results[el.dataset.mid]&&T.results[el.dataset.mid].race)||T.raceTo;if(Math.max(sa,sb)>R||(Math.max(sa,sb)<R&&!(T.results[el.dataset.mid]&&T.results[el.dataset.mid].forced))){e.textContent=`Победитель должен набрать ${R}`;return}}
-    {const dp=mDeps(T,b,m);const o=T.results[m.id]||{};if(dp.length&&o.done&&(o.sa>o.sb)!==(sa>sb)){e.textContent=`Победителя изменить нельзя — дальше уже ${dp.length>1?'сыграны матчи':'сыгран матч'} ${dp.map(x=>'№'+x.no).join(' и ')}. Сначала переиграйте ${dp.length>1?'их':'его'}.`;return}}
+    {const dp=mDeps(T,b,m);const o=T.results[m.id]||{};if(dp.length&&o.done&&(o.sa>o.sb)!==(sa>sb)){const w=swapTry(T,m.id,sa,sb);if(w){A.swAsk(m,w,sa,sb);return}e.textContent=`Победителя изменить нельзя — дальше уже ${dp.length>1?'сыграны матчи':'сыгран матч'} ${dp.map(x=>'№'+x.no).join(' и ')}. Сначала переиграйте ${dp.length>1?'их':'его'}.`;return}}
     {const o=T.results[m.id]||{};T.results[m.id]=Object.assign({},o,{a:m.a.id,b:m.b.id,sa,sb,done:true,live:false,table:tb||o.table})}save();closeModal();render();toast('Результат сохранён')},
+  swAsk(m,w,sa,sb){const T=CUR.T;UI.sw={tid:T.id,mid:m.id,sa,sb};const W=esc(pname(T,P(w.win))),L=esc(pname(T,P(w.lose))),n=w.nos.length;
+    openModal(`<h3>Поменять победителя?</h3><p>В матче №${m.no} победит <b>${W}</b>, а не ${L}.</p><p>Дальше уже ${n>1?'есть встречи':'есть встреча'} ${w.nos.map(x=>'№'+x).join(', ')}. В ${n>1?'них':'ней'} ${W} и ${L} поменяются местами, счёт останется.</p><p class="muted" style="font-size:13px">Подходит, если результат записали наоборот. Если дальше на самом деле играл ${L}, сначала переиграйте ${n>1?'эти встречи':'эту встречу'}.${T.stopAt?' Если финал уже создан, проверьте в нём состав.':''}</p><div class="pm-acts"><button class="btn blue" data-act="swOk">Поменять</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
+  swOk(){const T=CUR.T,S0=UI.sw;UI.sw=null;if(!S0||S0.tid!==T.id||!isOwner(T)||T.closed)return;const w=swapTry(T,S0.mid,S0.sa,S0.sb);closeModal();if(!w){toast('Сетка изменилась — откройте встречу ещё раз');return}T.results=w.results;save();render();toast('Победитель исправлен')},
   saveLive(el){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);const sa=num('sa')||0,sb=num('sb')||0,tb=num('tbl');if(!tb){document.getElementById('m-err').textContent='Выберите стол';return}
     T.results[m.id]={a:m.a.id,b:m.b.id,sa,sb,live:true,done:false,table:tb,ts:Date.now()};save();closeModal();render();toast("Игроки вызваны к столу")},
   clearRes(el){const {T,b}=CUR;const m=b.all.find(x=>x.id===el.dataset.mid);if(m&&mDeps(T,b,m).length){toast('Дальше уже сыграны матчи — сначала переиграйте их');return}delete T.results[el.dataset.mid];save();closeModal();render();toast('Результат сброшен')},
@@ -4974,9 +5010,10 @@ const A={
     if(!Object.keys(T.results||{}).length&&(T.status!=='reg'||T.drawn)){closeModal();A.schOpen();return}openModal(edGridLockHTML(T))},
   edToPeople(){const T=CUR&&CUR.T;if(!T)return;closeModal();UI.tab[T.id]='people';render();window.scrollTo(0,0)},
   editT(){const T=CUR&&CUR.T;if(!T||!isOwner(T))return;UI.tmenu=null;UI.ePub=undefined;UI.eMore=undefined;render();openModal(editTHTML(T))},
-  ePub(el){const T=CUR.T;const keep={};['e-title','e-disc','e-cat','e-date','e-time','e-end','e-org','e-oph','e-link','e-video','e-city','e-tables','e-venue'].forEach(i=>{const x=document.getElementById(i);if(x)keep[i]=x.value});UI.ePub=el.dataset.v==='1';UI.ePt=ptSel('e-pt');openModal(editTHTML(T));UI.ePt='';Object.keys(keep).forEach(i=>{const x=document.getElementById(i);if(x)x.value=keep[i]})},
+  ePub(el){const T=CUR.T;const keep={};['e-title','e-race','e-disc','e-cat','e-date','e-time','e-end','e-org','e-oph','e-link','e-video','e-city','e-tables','e-venue'].forEach(i=>{const x=document.getElementById(i);if(x)keep[i]=x.value});UI.ePub=el.dataset.v==='1';UI.ePt=ptSel('e-pt');openModal(editTHTML(T));UI.ePt='';Object.keys(keep).forEach(i=>{const x=document.getElementById(i);if(x)x.value=keep[i]})},
   saveT(){const T=CUR&&CUR.T;if(!T||!isOwner(T))return;const v=i=>document.getElementById(i).value.trim();const e=document.getElementById('e-err');
     const er=tErr(v('e-date'),v('e-end'),v('e-link'),v('e-video'))||phErr(v('e-oph'));if(er){e.textContent=er;return}if(!v('e-title')){e.textContent='Введите название';return}
+    {const er=document.getElementById('e-race');if(er){const n=Math.floor(+er.value)||0,ct=isCont({discipline:v('e-disc')}),lo=ct?10:1,hi=ct?999:25;if(n<lo||n>hi){if(T.status!=='reg'||!n){e.textContent=`${ct?'Игра до шаров':'Игра до побед'} — от ${lo} до ${hi}`;return}}else if(T.status!=='reg'){const er2=raceSet(T,n);if(er2){e.textContent=er2;return}}}}
     const oe=document.getElementById('e-tables');if(oe){const ct=normCity(v('e-city'));if(!ct){e.textContent='Выберите город турнира';return}const n=Math.round(+v('e-tables'));if(!(n>=1&&n<=60)){e.textContent='Столов — от 1 до 60';return}const used=Math.max(0,...build(T).all.filter(m=>m.state==='live'||m.state==='call').map(m=>+m.res.table||0));if(n<used){e.textContent='Стол '+used+' сейчас занят — столов не может быть меньше';return}Object.assign(T,{city:ct,tables:n},venPick(v('e-venue')))}
     const np=ptSel('e-pt'),mv=np&&np!==ptKey(T);if(mv&&Object.keys(ownAt(T)).length){e.textContent='Сейчас идут встречи — точку можно сменить, когда столы освободятся';return}
     {const tv=[];let bad='';document.querySelectorAll('#e-tv .tvrow').forEach(w=>{const k=+w.querySelector('.tv-k').value,u=normUrl(w.querySelector('.tv-u').value);if(!okUrl(u))bad='Проверьте ссылку ТВ-стола '+k;if(tv.some(x=>x.table===k))bad='Стол '+k+' указан дважды';tv.push({table:k,video:u.slice(0,300)})});if(bad){e.textContent=bad;return}if(np){ptPut(T,np);if(mv){delete T.guestT;S.tournaments.forEach(k=>{if(k.parent===T.id)ptPut(k,np)})}}T.tv=tv.filter(x=>!mv||x.table<=(tc(T).tables||6)).sort((a,b)=>a.table-b.table)}
@@ -5160,7 +5197,11 @@ const A={
     const sp=lateDraw(T,p,r.spots);UI.late={p,sp};
     const op=sp.op?pname(T,P(sp.op)):'';
     const where=sp.extra.seat?`место №${sp.extra.seat} в сетке`:sp.extra.lgrp!=null?`группа ${LETTERS[sp.extra.lgrp]}`:'круговая таблица';
-    openModal(`<h3>Добавить опоздавшего?</h3><p><b>${esc(fio(p))}</b> — ${where}${r.spots.length>1?` <span class="muted">(жребий среди ${r.spots.length} свободных мест)</span>`:''}.</p>${op?`<p>Первая встреча — с <b>${esc(op)}</b>.</p>`:T.bv>=3&&T.format==='de'&&sp.extra.seat?'<p>Игрок выйдет сразу во второй раунд — сыграет с победителем встречи первого раунда.</p>':''}<p class="muted" style="font-size:13px">Сыгранные встречи не меняются. Убрать игрока после добавления нельзя.</p><div class="pm-acts"><button class="btn blue" data-act="lateOk">Добавить</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
+    openModal(`<h3>Добавить опоздавшего?</h3><p><b>${esc(fio(p))}</b> — ${where}${r.spots.length>1?` <span class="muted">(жребий среди ${r.spots.length} свободных мест)</span>`:''}.</p>${op?`<p>Первая встреча — с <b>${esc(op)}</b>.</p>`:T.bv>=3&&T.format==='de'&&sp.extra.seat?'<p>Игрок выйдет сразу во второй раунд — сыграет с победителем встречи первого раунда.</p>':''}<p class="muted" style="font-size:13px">Сыгранные встречи не меняются. Пока игрок не начал играть, его можно заменить или убрать.</p><div class="pm-acts"><button class="btn blue" data-act="lateOk">Добавить</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
+  outAsk(el){const T=CUR.T,p=T.players.find(x=>x.id===el.dataset.id);if(!p||!canRep(T,p.id))return;const o=outTry(T,p.id);if(!o){toast('Из этой сетки игрока не убрать — замените его');return}
+    openModal(`<h3>Убрать игрока?</h3><p><b>${esc(fio(p))}</b> уйдёт из турнира.${o.op&&T.format!=='rr'?` Соперник — <b>${esc(pname(T,P(o.op)))}</b> — пройдёт дальше без игры.`:''}</p><p class="muted" style="font-size:13px">Сыгранные встречи не меняются. Игрок останется в базе.</p><div class="pm-acts"><button class="btn blue" data-act="outOk" data-id="${p.id}">Убрать</button><button class="btn ghost" data-act="close">Отмена</button></div>`)},
+  outOk(el){const T=CUR.T,p=T.players.find(x=>x.id===el.dataset.id);if(!p||!isOwner(T))return;const o=canRep(T,p.id)&&outTry(T,p.id);if(!o){closeModal();toast('Игрок уже начал играть — убрать нельзя');return}
+    T.players=o.T.players;T.results=o.T.results;if(o.T.hole)T.hole=o.T.hole;if(o.T.wide)T.wide=o.T.wide;save();closeModal();render();toast(fio(p)+' убран из турнира')},
   repOpen(el){const T=CUR.T;const p=T.players.find(x=>x.id===el.dataset.id);if(!p||!canRep(T,p.id))return;UI.rep={old:p.id};
     openModal(`<div class="ed"><div class="pm-h"><div class="pm-ti"><b>Заменить игрока</b><span>${esc(fio(p))}${p.no?` · №${p.no}`:''}</span></div><button class="x" data-act="close" aria-label="Закрыть">×</button></div>
      <p class="muted" style="margin:0 0 12px;font-size:13px">Новый игрок займёт место ${esc(fio(p))} в сетке и сыграет его встречи. ${esc(fio(p))} уйдёт из турнира — в его статистику турнир не попадёт.</p>
