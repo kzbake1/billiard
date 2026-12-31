@@ -43,13 +43,15 @@ function zDone(list){
         r=`<span class="dn-r"><i class="z-tro">${ZI.trophy}</i><span>${esc(pname(T,P(w)))}</span>${cc?`<img src="/flags/${cc}.svg" alt="${esc(W.country)}" width="18" height="14">`:''}</span>`}}
       return`<a class="dn-c" href="#t-${T.id}"><span class="dn-t"><b>${clubCtry({city:cy})==='KG'?'<img class="h-fl" src="/flags/kg.svg" alt="Кыргызстан" width="20" height="15">':''}${esc(T.title||'Без названия')}${rTag(T)||''}</b>${ZI.chev}</span>${r}<span class="dn-p"><span>${esc([(v&&v.name)||c.name,cy].filter(Boolean).join(', '))}</span><span class="z-num">${T.match?mScoreH(T):`<i role="img" aria-label="${partW(T,T.players.length)}">${ZI.ppl}${T.players.length}</i>`}</span></span></a>`}).join('')}</div>`}).join('')}
 
+/* остановленный турнир стоит в списке по дню остановки, а не начала */
+const zEnd=T=>(T.halt&&T.dateEnd)||T.date||'';
 /* ---------- Главная ---------- */
 renderHome=function(){
   const all=S.tournaments.filter(inList).map(T=>({T,b:T.status==='reg'?null:build(T)}));
   const live=all.filter(x=>x.T.status==='live'&&!x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
   const kzToday=new Date(Date.now()+5*36e5).toISOString().slice(0,10);
   const soon=all.filter(x=>x.T.status==='reg'&&!(x.T.date&&(x.T.dateEnd||x.T.date)<kzToday)).sort((x,y)=>(x.T.date||'').localeCompare(y.T.date||''));
-  const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
+  const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>zEnd(y.T).localeCompare(zEnd(x.T)));
   const more=UI.homeMore;const dn=more?done:done.slice(0,10);
   const nClubs=S.clubs.filter(c=>c.name&&!isOrg(c)&&!testHidden(c.id)).length;
   const nPl=new Set(all.filter(x=>x.b).flatMap(x=>(x.T.players||[]).map(p=>p.id))).size,nT=all.filter(x=>x.b&&!x.T.parent).length;
@@ -102,7 +104,7 @@ renderClub=function(c){const org=isOrg(c),ps=ptsOf(c);
   const soon=all.filter(x=>x.T.status==='reg'&&(x.T.date||'9')>=kzDay(0)).sort((x,y)=>(x.T.date||'').localeCompare(y.T.date||''));
   const gone=all.filter(x=>x.T.status==='reg'&&(x.T.date||'9')<kzDay(0)).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||''));
   // в один день финал выше отборов
-  const sub=x=>!!(x.b.stop||x.T.stopAt);const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>(y.T.date||'').localeCompare(x.T.date||'')||sub(x)-sub(y));
+  const sub=x=>!!(x.b.stop||x.T.stopAt);const done=all.filter(x=>x.b&&x.b.finished).sort((x,y)=>zEnd(y.T).localeCompare(zEnd(x.T))||sub(x)-sub(y));
   const X=' target="_blank" rel="noopener"',tel=p=>esc(String(p||'').replace(/[^+\d]/g,''));const fl=floorRanges(c),nt=org?0:+c.tables||0;
   const tb=n=>zPl(n,['стол','стола','столов']).replace(' ','\u00a0');const own=whOwn(c),wx=whOf(c),st=own?null:whSt(c,wx);
   const ln=(i,t)=>`<div>${i}<span>${t}</span></div>`;
@@ -291,7 +293,7 @@ renderT=function(T){const html=zT0(T);const b=CUR.b;const d=document.createEleme
 const zResult0=renderResult;
 renderResult=function(T,b){if(!b.finished){const h=zResult0(T,b);return /class="empty"/.test(h)?`<div class="z-card p zm-e" style="margin-top:20px;text-align:center">${h.replace(/^<div class="empty">|<\/div>$/g,'')}</div>`:`<div style="margin-top:20px">${h}</div>`}
   const own=isOwner(T);
-  const cbar=own?(T.closed?`<div class="z-note b" style="margin-top:20px">${ZI.lock}<span><b>Турнир закрыт</b> — итоги окончательные, правки отключены.</span><button class="z-btn s" data-act="reopenT">Открыть для правок</button></div>`:`<div class="z-note b" style="margin-top:20px">${ZI.check}<span><b>Все матчи сыграны.</b> Проверьте итоги и закройте турнир — после этого результаты нельзя будет случайно изменить.</span><button class="z-btn s" data-act="closeAsk">Закрыть турнир</button></div>`):'';
+  const cbar=own?(T.closed?`<div class="z-note b" style="margin-top:20px">${ZI.lock}<span>${b.halt?`<b>Турнир остановлен</b> — сыграно ${b.all.filter(m=>m.state==='done').length} из ${b.all.length}, места по таблице.`:'<b>Турнир закрыт</b> — итоги окончательные, правки отключены.'}</span><button class="z-btn s" data-act="reopenT">Открыть для правок</button></div>`:`<div class="z-note b" style="margin-top:20px">${ZI.check}<span><b>Все матчи сыграны.</b> Проверьте итоги и закройте турнир — после этого результаты нельзя будет случайно изменить.</span><button class="z-btn s" data-act="closeAsk">Закрыть турнир</button></div>`):'';
   const qs=tQualsOf(T);const qsh=qShort(qs);const plN={},qOf={};b.places.forEach(pl=>pl.ids.forEach(id=>{plN[id]=pl.from}));
   qs.forEach((x,i)=>stQuals(x.q).forEach(p=>{if(!qOf[p.id])qOf[p.id]=qsh[i]}));
   const places=b.places.filter(p=>p.from<=8).map((p,i)=>`<div class="rs-p${p.from===1?' first':''}"><span class="rs-n${p.from<=3?' g'+p.from:''}">${p.from===1?ZI.trophy:''}${p.from===p.to?p.from:p.from+'–'+p.to}</span><div class="rs-l">${p.ids.map(id=>`<a href="#p-${id}">${esc(pname(T,P(id)))}${qs.length&&qOf[id]?`<small>${esc(qOf[id])}</small>`:''}</a>`).join('')}${p.label?`<small>${p.label}</small>`:''}</div></div>`).join('');

@@ -59,6 +59,7 @@ race	race ok	python3 tests/race.py
 fix	fails 0	node tests/fix.js
 fix_ui	fix_ui ok	python3 tests/fix_ui.py
 newclub	newclub ok	python3 tests/newclub.py
+halt	halt ok	python3 tests/halt.py
 late_old	deep fails 0	env BV=2 node tests/late.js
 late_v3	deep fails 0	env BV=3 node tests/late.js
 r1first	fails 0	node tests/r1first.js
